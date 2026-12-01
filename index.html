@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Zikr-i Furkan">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#072a1d;--card:#0f5a3c;--gold:#f5c04a;--ln:#1da566;--tx:#eafff3}
 *{box-sizing:border-box}
@@ -33,10 +33,10 @@ main{padding:14px 16px;max-width:760px;margin:auto}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .tag{background:#0b3d2a;color:var(--gold);padding:4px 12px;border-radius:12px;font-weight:600;font-size:14px}
 .lis{background:var(--ln);border:0;font-weight:600}
-.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl;text-align:right;line-height:2.1;margin:14px 0 8px}
+.ar{font-family:"Amiri Quran",Amiri,"Scheherazade New","Traditional Arabic",serif;direction:rtl;text-align:right;line-height:2.4;margin:14px 0 8px;text-rendering:optimizeLegibility}.ab{font-family:"Amiri Quran",Amiri,serif;direction:rtl;text-align:center;font-size:42px;color:var(--gold);margin:4px 0}.ex{background:#0b3d2a;border-radius:14px;padding:10px 12px;margin:10px 0 0;font-size:15px}
 .tl{font-style:italic;color:#7be3a8;margin:4px 0}
 .ml{margin:6px 0 0}
-.bis{font-family:Amiri,serif;font-size:30px;text-align:center;color:var(--gold);margin:6px 0 16px;direction:rtl}
+.bis{font-family:'Amiri Quran',Amiri,serif;font-size:30px;text-align:center;color:var(--gold);margin:6px 0 16px;direction:rtl}
 .c{text-align:center;opacity:.8}
 .gold{border-color:var(--gold)}
 .hs{font-size:20px;font-style:italic}.src{color:#7be3a8;text-align:right;font-weight:700}
@@ -65,10 +65,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   <div id="ayahs"></div>
 </section>
 <section id="p-yer" hidden><div id="bml"></div></section>
-<section id="p-muc" hidden><div id="mc"></div><p class="c">Başlıklar ayetin değindiği konuyu gösterir; yorum için ayetin metnine ve mealine bakın.</p></section>
+<section id="p-muc" hidden><div id="mc"></div><p class="c">Bu açıklamalar ayetlerle bilimsel bulguları ilişkilendiren yorumlardır; kesin bilimsel kanıt değil, düşünmeye çağıran okumalardır. Müfessirlerin görüşleri farklı olabilir.</p></section>
 <section id="p-kd" hidden><div id="kd1"></div><div id="kd2"></div></section>
-<section id="p-sd" hidden><p class="c">Fazileti hadis ve rivayetlerde bilinen dua ve ayetler.</p><div id="sd1"></div></section>
-<section id="p-esma" hidden><div id="es1"></div><div class="es" id="es2"></div></section>
+<section id="p-sd" hidden><p class="c">Fazileti hadis ve rivayetlerde bilinen dualar ve ayetler. Altta Havas ilmi geleneğinden zikirler yer alır.</p><div id="sd1"></div><div id="sd2" style="margin-top:18px"></div></section>
+<section id="p-esma" hidden><div id="es1"></div><div id="es3"></div><div class="es" id="es2"></div></section>
 <section id="p-sunnet" hidden><div id="sn"></div></section>
 <section id="p-hadis" hidden>
   <div class="card gold"><div class="top"><b>GÜNÜN SAHİH HADİSİ</b><button id="hn">Değiştir</button></div><p class="hs" id="ht"></p><p class="src" id="hsrc"></p></div><div id="ga"></div>
@@ -118,9 +118,9 @@ async function load(n){
   S.sure=n;save();stop();$('#sure').value=n;
   $('#ayahs').innerHTML='<p class="c">Yükleniyor…</p>';
   try{
-    const r=await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,en.transliteration,${S.meal}`);
+    const r=await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,${S.meal}`);
     const d=(await r.json()).data;
-    A=d[0].ayahs.map((a,i)=>({n:a.numberInSurah,ar:i==0&&n>1?strip(a.text):a.text,tr:d[1].ayahs[i].text,mn:d[2].ayahs[i].text}));
+    A=d[0].ayahs.map((a,i)=>{const ar=i==0&&n>1?strip(a.text):a.text;return{n:a.numberInSurah,ar,tr:okunus(ar),mn:d[1].ayahs[i].text}});
     render(n);
   }catch(e){$('#ayahs').innerHTML='<p class="c">Sure yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.</p>'}
 }
@@ -229,16 +229,16 @@ const DATE=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',yea
 const O={},K={};let VT=null;
 const DUA=['2:201','2:286','3:8','3:147','3:193','7:23','14:35','14:40','14:41','17:24','18:10','20:25','20:114','21:83','23:97','23:118','25:65','25:74','28:24','40:7','46:15','59:10','60:4','66:8','2:127','2:250','71:28'];
 const SIR=[['2:255','Âyetü’l-Kürsî'],['21:87','Yûnus duası'],['3:173','Hasbünallâh ve ni‘me’l-vekîl'],['9:129','Tevekkül duası'],['2:156','Musibet anında'],['2:285','Âmene’r-Resûlü'],['59:22','Haşr sûresi sonu'],['59:23','Haşr sûresi sonu'],['59:24','Haşr sûresi sonu'],['112:1','İhlâs sûresi'],['113:1','Felak sûresi'],['114:1','Nâs sûresi']];
-const MUC=[['21:30','Göklerin ve yerin bitişik iken ayrılması'],['51:47','Gökyüzünün genişletilmesi'],['21:33','Güneş ve ayın yörüngede akması'],['36:40','Gece, gündüz ve gök cisimlerinin düzeni'],['23:14','İnsanın rahimdeki yaratılış aşamaları'],['25:53','İki denizin yan yana akması'],['24:40','Derin denizde karanlıklar'],['39:6','Rahimde üç karanlık'],['86:6','Atılan bir sudan yaratılış'],['16:69','Balın şifa oluşu'],['41:11','Göğün duman hâlinde oluşu'],['78:7','Dağlar ve yerin dengesi']];
+const MUC=[['21:30','Göklerin ve yerin ayrılması','Ayet, göklerle yerin bitişik iken ayrıldığını bildirir. Modern kozmoloji, evrenin yaklaşık 13,8 milyar yıl önce çok sıcak ve yoğun bir hâlden genişlemeye başladığını söyler (Büyük Patlama modeli). Birçok çağdaş yorumcu ayeti bu modelle ilişkilendirir; klasik müfessirler ise genellikle göğün yağmuru, yerin bitkiyi ayırması gibi anlamlar vermiştir.'],['51:47','Gökyüzünün genişletilmesi','“Mûsi‘ûn” kelimesi “genişleten” ve “güç yetiren” anlamlarına gelir. Edwin Hubble’ın 1929 gözlemleri galaksilerin birbirinden uzaklaştığını, yani evrenin genişlediğini gösterdi. Bazı yorumcular ayeti bu keşifle ilişkilendirir; bazı müfessirler ise kelimeyi Allah’ın kudretinin genişliği olarak anlar.'],['21:33','Güneş ve ayın yörüngesi','Ayet, güneş ve ayın birer yörüngede “yüzdüğünü” söyler. Bugün güneşin Samanyolu’nun merkezi etrafında yaklaşık 225-250 milyon yılda bir tur attığı, ayın ise yerin etrafında döndüğü bilinir. “Yesbehûn” (yüzüyorlar) ifadesi hareketin düzenli ve akıcı olduğunu anlatır.'],['36:40','Gece, gündüz ve gök cisimlerinin düzeni','Ayet, güneşin aya yetişemeyeceğini ve gecenin gündüzü geçemeyeceğini, her birinin kendi yörüngesinde aktığını bildirir. Astronomi, gece-gündüzün yerin kendi ekseni etrafında dönüşüyle, ayın evrelerinin ise yer-ay-güneş konumlarıyla oluştuğunu gösterir. Ayet bir formül vermez; düzen ve dengeyi düşünmeye çağırır.'],['23:14','İnsanın rahimdeki yaratılış aşamaları','Ayet nutfe, alaka, mudğa, kemikler ve kemiklerin ete bürünmesi aşamalarını sayar. Embriyoloji, döllenmeyle başlayan hücrenin rahme tutunduğunu, sonra kemik ve kas dokularının şekillendiğini anlatır. “Alaka” kelimesi “tutunan şey” anlamına da gelir. Bu sıralamanın bilimsel anlatımla ne kadar örtüştüğü tartışmalıdır; ayeti sıkı bir embriyoloji tablosu olarak okumaktan kaçınan yorumcular da vardır.'],['25:53','İki denizin yan yana akması','Ayet iki denizin yan yana aktığını, aralarında bir engel bulunduğunu söyler. Oşinografide tuzluluğu ve sıcaklığı farklı su kütleleri birbirine hemen karışmaz; Cebelitarık Boğazı’nda Akdeniz ve Atlantik sularının farklı tabakalar oluşturması gibi örnekler verilir. Karışma zamanla gerçekleştiği için ayetin tam olarak hangi olguyu kastettiği yorumcular arasında farklıdır.'],['24:40','Derin denizde karanlıklar','Ayet, üst üste dalgalarla örtülü derin denizin karanlıklarını anlatır. Okyanus bilimi, güneş ışığının yaklaşık 200 metreden sonra hızla azaldığını, 1000 metre civarında kaybolduğunu gösterir. Ayrıca okyanus içinde farklı yoğunluktaki tabakalar arasında “iç dalgalar” bulunur. Ayetin yalnızca bu gözleme işaret ettiği iddiası bir yorumdur.'],['39:6','Rahimde üç karanlık','Ayet, anne karnında üç karanlık içinde yaratılışı anlatır. Bazı yorumcular bunu karın duvarı, rahim duvarı ve cenin zarları olarak anlar; başka yorumlar da vardır. Embriyoloji bu katmanları anlatabilir ama ayetin hangi üçlüyü kastettiği kesin değildir.'],['86:6','Atılan sudan yaratılış','Ayet, insanın atılan, fışkıran bir sudan yaratıldığını söyler. Biyolojide erkekten gelen sperm hücrelerinin semen sıvısıyla döllenmeye ulaştığı bilinir. Ayet temelde insanın küçük bir başlangıçtan yaratıldığına dikkat çeker.'],['16:69','Balın şifa oluşu','Ayet, arının çiçeklerden beslenip renkleri farklı bir içecek ürettiğini, bunda insanlar için şifa bulunduğunu söyler. Bal, antibakteriyel özellikleri ve yara bakımındaki kullanımı nedeniyle araştırılmıştır. Ayet bir tedavi tarifi değildir; sağlık sorunlarında hekime başvurmak gerekir.'],['41:11','Göğün duman hâlinde oluşu','Ayet, göğün “duman” hâlinde olduğundan söz eder. Astrofizikte yıldızların ve galaksilerin gaz ve toz bulutlarından oluştuğu bilinir; bazı yorumcular ayeti bu oluşumla ilişkilendirir. Müfessirler ise genellikle bunu göğün yaratılış aşamalarına dair bir anlatım olarak alır.'],['78:7','Dağlar ve yerin dengesi','Ayet, dağları “kazık” olarak niteler. Jeolojide kıtasal kabukta dağların altında yüzeydeki yükseltiden daha derin bir kök bulunduğu (izostazi) bilinir. Bazı yorumcular ayeti buna bağlar; tek yorum bu değildir.']];
 const KS=[['Âdem','Bakara 30-39','Allah Âdem’i yarattı ve meleklere secde emretti; İblis kibirlendi. Âdem hata edince tövbe etti, tövbesi kabul edildi.'],['Nûh','Hûd 25-48','Nûh asırlarca kavmini tevhide çağırdı; az kişi inandı. Gemiye binen müminler tufandan kurtuldu.'],['İbrâhim','Enbiyâ 51-70','İbrâhim putları kırarak kavmini düşündürdü. Ateşe atıldığında ateş ona serin ve selâmet oldu.'],['Yûsuf','Yûsuf sûresi','Kardeşlerinin kuyuya attığı Yûsuf, sabır ve iffetiyle Mısır’da yüksek makama geldi; aile yeniden bir araya geldi.'],['Mûsâ','Kasas 3-43','Mûsâ, Firavun’un zulmüne karşı elçi olarak gönderildi. Deniz yarıldı, İsrailoğulları kurtuldu.'],['Yûnus','Sâffât 139-148','Yûnus balığın karnında tövbe edip Allah’ı tesbih etti ve kurtuldu.'],['Eyyûb','Sâd 41-44','Eyyûb ağır hastalığa ve kayıplara sabretti; Allah ona sağlığını ve nimetlerini geri verdi.'],['Süleymân','Neml 15-44','Süleymân’a kuşlarla ve karıncalarla konuşma, rüzgârı yönetme gücü verildi; o hep şükretti.'],['Ashâb-ı Kehf','Kehf 9-26','İmanlarını korumak için mağaraya sığınan gençler yıllarca uyutuldu; uyandıklarında devir değişmişti.'],['Zülkarneyn','Kehf 83-98','Gittiği yerlerde adaletle hükmeden Zülkarneyn, Yecûc ve Mecûc’e karşı set yaptı ve bunu Rabbinin rahmetine bağladı.'],['Meryem','Meryem 16-34','İffetli Meryem’e Allah, Îsâ’yı müjdeledi. Îsâ daha beşikteyken konuştu.'],['Lokman','Lokman 12-19','Hikmet sahibi Lokman oğluna şirkten sakınmayı, namazı, iyiliği ve tevazuyu öğütledi.']];
 const SN=['Yemeğe besmele ile başlamak ve sağ elle yemek','Selâm vermek ve selâmı güler yüzle almak','Uyumadan önce abdest alıp sağ yanına yatmak','Misvak kullanmak veya dişleri fırçalamak','Eve girerken selâm vermek','Mescide sağ ayakla girip sol ayakla çıkmak','Tebessüm etmek','Hasta ziyaret etmek','Sabah ve akşam zikirlerini yapmak','Duha namazı kılmak','Pazartesi ve perşembe günleri oruç tutmak','Ayın 13, 14 ve 15. günlerinde oruç tutmak','Teheccüd veya vitir namazı kılmak','Yemekten sonra hamd etmek','Hapşırınca “Elhamdülillah”, duyan “Yerhamükellah” demek','Cuma günü gusül almak ve salâvat getirmek','Komşuya ikramda bulunmak','Misafire ikram etmek','Yolculuğa çıkarken dua etmek','İşlerde istişare etmek'];
 const ES=`Allah:Her şeyin ilâhı|Er-Rahmân:Çok merhametli|Er-Rahîm:Çok bağışlayan|El-Melik:Mülkün sahibi|El-Kuddûs:Her eksiklikten uzak|Es-Selâm:Selâmet veren|El-Mü’min:Güven veren|El-Müheymin:Her şeyi gözeten|El-Azîz:Galip ve güçlü|El-Cebbâr:Dilediğini yaptıran|El-Mütekebbir:Büyüklükte eşsiz|El-Hâlık:Yaratan|El-Bâri’:Yoktan var eden|El-Musavvir:Şekil veren|El-Gaffâr:Çok bağışlayan|El-Kahhâr:Her şeye galip|El-Vehhâb:Karşılıksız veren|Er-Razzâk:Rızık veren|El-Fettâh:Hayır kapılarını açan|El-Alîm:Her şeyi bilen|El-Kâbıd:Daraltan|El-Bâsıt:Genişleten|El-Hâfıd:Alçaltan|Er-Râfi’:Yükselten|El-Mu’ız:İzzet veren|El-Müzil:Zillete düşüren|Es-Semî’:Her şeyi işiten|El-Basîr:Her şeyi gören|El-Hakem:Hükmeden|El-Adl:Çok adaletli|El-Latîf:Lütuf sahibi|El-Habîr:Her şeyden haberdar|El-Halîm:Çok yumuşak, hemen cezalandırmayan|El-Azîm:Pek yüce|El-Gafûr:Çok örten ve bağışlayan|Eş-Şekûr:Az amele çok karşılık veren|El-Aliyy:Çok yüce|El-Kebîr:Pek büyük|El-Hafîz:Koruyan|El-Mukît:Güç ve rızık veren|El-Hasîb:Hesaba çeken|El-Celîl:Yüceliği tam|El-Kerîm:Çok cömert|Er-Rakîb:Gözeten|El-Mucîb:Duaya karşılık veren|El-Vâsi’:Geniş|El-Hakîm:Hikmet sahibi|El-Vedûd:Seven|El-Mecîd:Şanı yüce|El-Bâis:Dirilten|Eş-Şehîd:Her şeye şahit|El-Hak:Varlığı gerçek|El-Vekîl:Güvenilen vekil|El-Kaviyy:Çok güçlü|El-Metîn:Çok sağlam|El-Veliyy:Dost ve yardımcı|El-Hamîd:Çok övülen|El-Muhsî:Her şeyi sayan|El-Mubdi’:Başlatan|El-Mu’îd:Yeniden yaratan|El-Muhyî:Hayat veren|El-Mümît:Öldüren|El-Hayy:Daima diri|El-Kayyûm:Her şeyi ayakta tutan|El-Vâcid:Hiçbir şeyi eksik olmayan|El-Mâcid:Şanı büyük|El-Vâhid:Bir|Es-Samed:Hiçbir şeye muhtaç olmayan|El-Kâdir:Güç yetiren|El-Muktedir:Her şeye kudreti yeten|El-Mukaddim:Öne alan|El-Muahhir:Geri bırakan|El-Evvel:İlk|El-Âhir:Son|Ez-Zâhir:Delilleriyle açık|El-Bâtın:Zâtı gizli|El-Vâlî:Her şeyi yöneten|El-Müteâlî:Pek yüce|El-Berr:İyilik eden|Et-Tevvâb:Tövbeleri kabul eden|El-Müntakim:Adaletle cezalandıran|El-Afüvv:Çok affeden|Er-Raûf:Çok şefkatli|Mâlikü’l-Mülk:Mülkün gerçek sahibi|Zü’l-Celâli ve’l-İkrâm:Celâl ve ikram sahibi|El-Muksıt:Adaletle hükmeden|El-Câmi’:Bir araya getiren|El-Ganiyy:İhtiyaçsız|El-Muğnî:Zengin kılan|El-Mâni’:Engelleyen|Ed-Dârr:Zararı yaratan|En-Nâfi’:Fayda veren|En-Nûr:Nur veren|El-Hâdî:Hidayet veren|El-Bedî’:Eşsiz yaratan|El-Bâkî:Ebedî|El-Vâris:Her şeyin asıl sahibi|Er-Reşîd:Doğru yolu gösteren|Es-Sabûr:Çok sabırlı`.split('|').map(x=>x.split(':'));
 const tc=(h,t,src)=>`<article class="card gold"><p><b>${h}</b></p><p class="hs">${t}</p>${src?`<p class="src">${src}</p>`:''}</article>`;
-async function ay(ref,note){
+async function ay(ref,note,x){
   try{
     const d=(await(await fetch(`https://api.alquran.cloud/v1/ayah/${ref}/editions/quran-uthmani,${S.meal}`)).json()).data,a=d[0],s=a.surah.number;
     const ar=a.numberInSurah==1&&s>1?strip(a.text):a.text;
-    return `<article class="card gold">${note?`<p><b>${note}</b></p>`:''}<span class="tag">${a.surah.englishName} · ${a.numberInSurah}. Ayet</span><p class="ar" style="font-size:${S.fs}px">${ar}</p><p class="ml">${d[1].text}</p><button class="lis" data-r="${s}:${a.numberInSurah}">▶ Dinle</button></article>`;
+    return `<article class="card gold">${note?`<p><b>${note}</b></p>`:''}<span class="tag">${a.surah.englishName} · ${a.numberInSurah}. Ayet</span><p class="ar" style="font-size:${S.fs}px">${ar}</p><p class="tl">${okunus(ar)}</p><p class="ml">${d[1].text}</p>${x?`<p class="ex"><b>Bilimsel bakış:</b> ${x}</p>`:''}<button class="lis" data-r="${s}:${a.numberInSurah}">▶ Dinle</button></article>`;
   }catch(e){return '<p class="c">İçerik yüklenemedi. İnternet bağlantınızı kontrol edin.</p>'}
 }
 function day(id,arr,fn,title){
@@ -247,11 +247,94 @@ function day(id,arr,fn,title){
   $('#'+id).innerHTML=`<div class="top" style="margin-bottom:6px"><b style="color:var(--gold)">${title}</b><button data-o="${id}">Başka göster</button></div><div class="c">${DATE}</div><div id="${id}b"><p class="c">Yükleniyor…</p></div>`;
   Promise.resolve(fn(arr[i],i)).then(h=>{$('#'+id+'b').innerHTML=h});
 }
+
+/* Okunuş: Arapça metinden Türkçe okunuş üretir (tecvid kuralları tam yansımaz) */
+const HV1='خصضطظغقحعر',HV2='خصضطظغق',SUN='تثدذرزسشصضطظلن';
+const CM={ب:'b',ت:'t',ث:'s',ج:'c',ح:'h',خ:'h',د:'d',ذ:'z',ر:'r',ز:'z',س:'s',ش:'ş',ص:'s',ض:'d',ط:'t',ظ:'z',ع:'‘',غ:'ğ',ف:'f',ق:'k',ك:'k',ل:'l',م:'m',ن:'n',ه:'h',و:'v',ي:'y',ء:'’',أ:'’',إ:'’',ؤ:'’',ئ:'’',ة:'t'};
+function okWord(w,first,lastW){
+  w=w.replace(/[\u0640\u06D6-\u06E0\u06E2-\u06E4\u06E7-\u06ED\u0653-\u0655]/g,'').replace(/\u06E1/g,'\u0652');
+  const U=[];
+  for(const ch of w){
+    const u=U[U.length-1];
+    if((ch>='\u064B'&&ch<='\u0652')||ch=='\u0670'||ch=='\u06E5'||ch=='\u06E6'){
+      if(!u)continue;
+      if(ch=='\u0651')u.sh=1;else if(ch=='\u0652')u.sk=1;else if(ch=='\u0670')u.dg=1;
+      else if(ch=='\u06E5')u.sw='u';else if(ch=='\u06E6')u.sw='i';
+      else if(ch<='\u064D')u.tn=ch=='\u064B'?'a':ch=='\u064C'?'u':'i';
+      else u.v=ch=='\u064E'?'a':ch=='\u064F'?'u':'i';
+    }else U.push({c:ch});
+  }
+  const base=U.map(x=>x.c).join(''),ve=x=>x.v=='u'?'ü':x.v=='i'?'i':x.v=='a'?'e':'';
+  if(base=='ٱلله')return (first?'Allâh':'-llâh')+(lastW?'':ve(U[3]));
+  let out='',i=0;
+  if(U[0]&&U[0].c=='ٱ'){
+    const L=U[1],N=U[2];
+    if(L&&L.c=='ل'&&!L.v&&!L.sh){
+      const sun=N&&SUN.includes(N.c)&&N.sh;
+      out=first?(sun?'e'+CM[N.c]+'-':'el-'):(sun?'-'+CM[N.c]:'-l-');
+      if(sun)N.ns=1;i=2;
+    }else{out=first?'i':'';i=1}
+  }
+  const AL=x=>x&&(x.c=='ا'||x.c=='ى')&&!x.v&&!x.sh;
+  for(let j=i;j<U.length;j++){
+    const u=U[j],n=U[j+1],c=u.c,last=lastW&&j==U.length-1;
+    if(u.skip)continue;
+    if(c=='ٱ'){if(n&&n.c=='ل'&&!n.v&&!n.sh){if(U[j+2]&&U[j+2].sh)j++;else{out+='l-';j++}}continue}
+    if(c=='ا'||c=='ى'){out+=u.v=='a'?'e':u.v=='u'?'ü':u.v=='i'?'i':'';continue}
+    let cons=CM[c]||'';
+    if(c=='ة')cons=last?'h':'t';
+    if('ءأإؤئع'.includes(c)&&j==0)cons='';
+    const hv=HV1.includes(c);let v='';
+    if(u.v=='a'&&(AL(n)||u.dg)){v='â';if(AL(n))n.skip=1}
+    else if(u.sw)v=u.sw=='u'?'û':'î';
+    else if(u.v=='u'&&n&&n.c=='و'&&!n.v&&!n.sk&&!n.sh&&!n.tn){v='û';n.skip=1}
+    else if(u.v=='i'&&n&&n.c=='ي'&&!n.v&&!n.sk&&!n.sh&&!n.tn){v='î';n.skip=1}
+    else if(u.v){v=u.v=='a'?(hv||(n&&'قصضطظخغ'.includes(n.c))?'a':'e'):u.v=='u'?(hv?'u':'ü'):(HV2.includes(c)?'ı':'i');if(last)v=''}
+    else if(u.tn=='a'){if(AL(n)){n.skip=1;v=j+1==U.length-1&&lastW?'â':hv?'an':'en'}else v=last?'':hv?'an':'en'}
+    else if(u.tn=='u')v=last?'':hv?'un':'ün';
+    else if(u.tn=='i')v=last?'':HV2.includes(c)?'ın':'in';
+    out+=cons+(u.sh&&!u.ns?cons:'')+v;
+  }
+  return out.replace(/lle(h[eiü]?)$/,'llâ$1');
+}
+function okunus(t){
+  const ws=t.split(/\s+/).filter(w=>/[\u0621-\u064A\u0671]/.test(w));
+  let r='';ws.forEach((w,k)=>{const p=okWord(w,k==0,k==ws.length-1);r+=(p[0]=='-'||!r?'':' ')+p});
+  return r;
+}
+
+/* Ebced (hesâb-ı cümmel) */
+const AR99=`الله|الرحمن|الرحيم|الملك|القدوس|السلام|المؤمن|المهيمن|العزيز|الجبار|المتكبر|الخالق|البارئ|المصور|الغفار|القهار|الوهاب|الرزاق|الفتاح|العليم|القابض|الباسط|الخافض|الرافع|المعز|المذل|السميع|البصير|الحكم|العدل|اللطيف|الخبير|الحليم|العظيم|الغفور|الشكور|العلي|الكبير|الحفيظ|المقيت|الحسيب|الجليل|الكريم|الرقيب|المجيب|الواسع|الحكيم|الودود|المجيد|الباعث|الشهيد|الحق|الوكيل|القوي|المتين|الولي|الحميد|المحصي|المبدئ|المعيد|المحيي|المميت|الحي|القيوم|الواجد|الماجد|الواحد|الصمد|القادر|المقتدر|المقدم|المؤخر|الأول|الآخر|الظاهر|الباطن|الوالي|المتعالي|البر|التواب|المنتقم|العفو|الرؤف|مالك الملك|ذو الجلال والإكرام|المقسط|الجامع|الغني|المغني|المانع|الضار|النافع|النور|الهادي|البديع|الباقي|الوارث|الرشيد|الصبور`.split('|');
+const AB={ا:1,أ:1,إ:1,آ:1,ء:1,ب:2,ج:3,د:4,ه:5,ة:5,و:6,ؤ:6,ز:7,ح:8,ط:9,ي:10,ى:10,ئ:10,ك:20,ل:30,م:40,ن:50,س:60,ع:70,ف:80,ص:90,ق:100,ر:200,ش:300,ت:400,ث:500,خ:600,ذ:700,ض:800,ظ:900,غ:1000};
+function ebced(n){let l=[...n.replace(/\s/g,'')];if(n!='الله'&&!n.includes(' ')&&l[0]=='ا'&&l[1]=='ل')l=l.slice(2);return{p:l,t:l.reduce((a,x)=>a+(AB[x]||0),0)}}
+const EBC='<article class="card"><p><b>Ebced nedir?</b></p><p>Arap alfabesindeki her harfin bir sayı değeri vardır (elif 1, be 2, … ğayn 1000). Bir ismin harflerinin değerleri toplanınca ebced değeri bulunur. Örnek: Allah = elif 1 + lâm 30 + lâm 30 + he 5 = 66. Diğer isimlerde baştaki “el” takısı sayılmaz. Havas ilmi ve tasavvuf geleneğinde ebced, isimler üzerinde tefekkür etmek ve zikir sayısını belirlemek için kullanılır. Bu bir yorum ve gelenek meselesidir; ayet veya sahih hadisle sabit değildir.</p></article>';
+/* Dualar */
+const DD=[
+{t:'Seyyidü’l-İstiğfar',s:'Buhârî, Daavât, 2',a:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',o:'Allâhümme ente rabbî lâ ilâhe illâ ente, halaktenî ve ene abdüke ve ene alâ ahdike ve va‘dike mestetâ‘tü. Eûzü bike min şerri mâ sana‘tü, ebûü leke bi ni‘metike aleyye ve ebûü bi zenbî fağfir lî, fe innehû lâ yağfirüz-zünûbe illâ ente.',m:'Allah’ım! Sen benim Rabbimsin; senden başka ilâh yoktur. Beni sen yarattın, ben senin kulunum. Gücüm yettiğince sana verdiğim söz ve ahid üzereyim. Yaptıklarımın şerrinden sana sığınırım. Üzerimdeki nimetini itiraf eder, günahımı da kabul ederim. Beni bağışla; çünkü günahları senden başka bağışlayacak yoktur.',e:'Hadiste istiğfarın en seçkin sözü olarak anılır; sabah ve akşam okunması tavsiye edilir.'},
+{t:'İsm-i Azam duası (1)',s:'Ebû Dâvûd, Vitir; Tirmizî, Deavât',a:'اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنَّ لَكَ الْحَمْدَ لَا إِلَٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ الْمَنَّانُ يَا بَدِيعَ السَّمَاوَاتِ وَالْأَرْضِ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ يَا حَيُّ يَا قَيُّومُ إِنِّي أَسْأَلُكَ',o:'Allâhümme innî es’elüke bi enne lekel-hamd, lâ ilâhe illâ ente vahdeke lâ şerîke leke, el-mennân, yâ bedîas-semâvâti vel-ard, yâ zel-celâli vel-ikrâm, yâ hayyu yâ kayyûm, innî es’elüke.',m:'Allah’ım! Hamd sanadır. Senden başka ilâh yoktur; tek ve ortaksızsın. Çok lütuf sahibisin. Ey göklerin ve yerin eşsiz yaratıcısı, ey celâl ve ikram sahibi, ey diri ve her şeyi ayakta tutan! Senden isterim.',e:'Enes b. Mâlik’ten rivayet edilir. Hadiste bu duanın, İsm-i Azam ile yapılmış bir dua olduğu ve İsm-i Azam ile dua edilince Allah’ın karşılık verdiği bildirilir. İsm-i Azam’ın hangi isim olduğu konusunda âlimlerin farklı görüşleri vardır.'},
+{t:'İsm-i Azam duası (2)',s:'Ebû Dâvûd, Vitir; Tirmizî, Deavât',a:'اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنِّي أَشْهَدُ أَنَّكَ أَنْتَ اللَّهُ لَا إِلَٰهَ إِلَّا أَنْتَ الْأَحَدُ الصَّمَدُ الَّذِي لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ',o:'Allâhümme innî es’elüke bi ennî eşhedü enneke entellâhü lâ ilâhe illâ entel-ehadüs-samedüllezî lem yelid ve lem yûled ve lem yekün lehû küfüven ehad.',m:'Allah’ım! Senin Allah olduğuna, senden başka ilâh bulunmadığına; tek, her şeyin kendisine muhtaç olduğu, doğurmayan, doğurulmayan ve hiçbir dengi olmayan olduğuna şahitlik ederek senden isterim.',e:'Büreyde’den rivayet edilir. Hadiste bu duayla istenildiğinde Allah’ın “İsm-i Azam” ile istenmiş olduğu ve verdiği bildirilir.'},
+{t:'Sıkıntı (kerb) duası',s:'Buhârî, Daavât, 26; Müslim, Zikir, 54',a:'لَا إِلَٰهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ لَا إِلَٰهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ',o:'Lâ ilâhe illallâhül-azîmül-halîm, lâ ilâhe illallâhü rabbül-arşil-azîm, lâ ilâhe illallâhü rabbüs-semâvâti ve rabbül-ardi ve rabbül-arşil-kerîm.',m:'Yüce ve yumuşak davranan Allah’tan başka ilâh yoktur. Büyük arşın Rabbi Allah’tan başka ilâh yoktur. Göklerin Rabbi, yerin Rabbi ve kerîm olan arşın Rabbi Allah’tan başka ilâh yoktur.',e:'Peygamberimiz’in sıkıntı anında okuduğu rivayet edilir.'},
+{t:'Af duası',s:'Tirmizî, Deavât, 85',a:'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي',o:'Allâhümme inneke afüvvün tühıbbül-afve fa‘fü annî.',m:'Allah’ım! Sen çok affedicisin, affı seversin; beni de affet.',e:'Hz. Âişe’ye Kadir gecesinde okuması öğretilen duadır.'},
+{t:'Koruma duası',s:'Ebû Dâvûd, Edeb; Tirmizî, Deavât',a:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',o:'Bismillâhillezî lâ yedurru mea ismihî şey’ün fîl-ardi velâ fîs-semâi ve hüves-semîul-alîm.',m:'Adıyla birlikte yerde ve gökte hiçbir şeyin zarar veremediği Allah’ın adıyla. O işitendir, bilendir.',e:'Sabah ve akşam üçer kez okunması tavsiye edilir.'},
+{t:'Dert ve kederden sığınma',s:'Buhârî, Daavât, 36',a:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ وَالْبُخْلِ وَالْجُبْنِ وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ',o:'Allâhümme innî eûzü bike minel-hemmi vel-hazen, vel-aczi vel-keseli, vel-buhli vel-cübni, ve dala‘id-deyni ve galebetir-ricâl.',m:'Allah’ım! Tasadan, kederden, acizlikten, tembellikten, cimrilikten, korkaklıktan, borç yükünden ve insanların baskısından sana sığınırım.',e:'Peygamberimiz’in sık okuduğu dualardandır.'},
+{t:'Uykuya girerken',s:'Buhârî, Daavât, 7',a:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',o:'Bismikellâhümme emûtü ve ahyâ.',m:'Allah’ım! Senin adınla ölür (uyur) ve dirilirim (uyanırım).',e:'Yatmadan önce okunur.'}];
+const DALL=DD.flatMap((d,i)=>[DUA[i],d]).concat(DUA.slice(DD.length));
+const SIRX=[...SIR.slice(0,2),DD[1],...SIR.slice(2,4),DD[2],...SIR.slice(4)];
+const dd=r=>`<article class="card gold"><p><b>${r.t}</b></p><span class="tag">${r.s}</span><p class="ar" style="font-size:${S.fs}px">${r.a}</p><p class="tl">${r.o}</p><p class="ml">${r.m}</p><p class="ex">${r.e}</p></article>`;
+const dr=r=>typeof r=='string'?ay(r,'Kur’an’dan dua'):dd(r);
+const sx=m=>Array.isArray(m)?ay(m[0],m[1]):dd(m);
+/* Havas ilmi geleneği */
+const HV=[['El-Fettâh','Hayır ve kolaylık kapılarının açılması niyetiyle'],['Er-Razzâk','Helâl ve bereketli rızık niyetiyle'],['El-Vedûd','Kalpler arasında sevgi ve uyum niyetiyle'],['El-Hafîz','Allah’ın korumasına sığınma niyetiyle'],['El-Latîf','Sıkıntıda lütuf ve incelik niyetiyle'],['Es-Selâm','Gönül huzuru ve selâmet niyetiyle'],['El-Mucîb','Duaların kabulü niyetiyle']];
+const hv=h=>{const i=ES.findIndex(e=>e[0]==h[0]),b=ebced(AR99[i]);return `<article class="card gold"><p><b>Yâ ${h[0].replace(/^[A-Za-zŞşÇç]+-/,'')} · ebced ${b.t}</b></p><p class="ab">${AR99[i]}</p><p class="hs">${h[1]}</p><p class="ex">Geleneksel anlatıda: abdestli ve kıbleye dönük oturulur, niyet edilir, başta ve sonda salavat getirilir; isim ebced değeri olan <b>${b.t}</b> kez (veya bu sayıya uygun bölümlerle) zikredilir, ardından dua edilir.</p><p class="ex">Not: Bu usul Havas ilmi ve tasavvuf geleneğine aittir; sahih bir hadisle sabit değildir ve belirli bir sonucu garanti etmez. Dilek için asıl yol, Allah’a içten ve anlayarak dua etmektir. Sağlık sorunlarında doktora başvurulmalıdır.</p></article>`};
 const R={
-  muc:()=>day('mc',MUC,m=>ay(m[0],m[1]),'Günün Ayeti: Mucizeler'),
-  kd:()=>{day('kd1',KS,k=>tc(k[0]+' · '+k[1],k[2]),'Günün Kıssası');day('kd2',DUA,r=>ay(r,'Günün duası'),'Günün Duası')},
-  sd:()=>day('sd1',SIR,m=>ay(m[0],m[1]),'Günün Duası'),
-  esma:()=>{day('es1',ES,(e,i)=>tc((i+1)+'. '+e[0],e[1]),'Günün Esması');$('#es2').innerHTML=ES.map((e,i)=>`<div><b>${i+1}. ${e[0]}</b>${e[1]}</div>`).join('')},
+  muc:()=>day('mc',MUC,m=>ay(m[0],m[1],m[2]),'Günün Ayeti: Mucizeler'),
+  kd:()=>{day('kd1',KS,k=>tc(k[0]+' · '+k[1],k[2]),'Günün Kıssası');day('kd2',DALL,dr,'Günün Duası')},
+  sd:()=>{day('sd1',SIRX,sx,'Günün Duası');day('sd2',HV,hv,'Havas İlmi Geleneğinden Zikir')},
+  esma:()=>{
+    day('es1',ES,(e,i)=>{const b=ebced(AR99[i]);return `<article class="card gold"><p><b>${i+1}. ${e[0]}</b></p><p class="ab">${AR99[i]}</p><p class="hs">${e[1]}</p><p class="ex" dir="ltr">Ebced: ${b.p.map(x=>x+'='+AB[x]).join(' + ')} = <b>${b.t}</b></p><p class="ex">Geleneksel anlatıda bu ismin zikri ebced değeri olan ${b.t} sayısı üzerinden anılır.${AR99[i].includes(' ')?' Birleşik isimlerde değer hesaplama yöntemine göre değişebilir.':''}</p></article>`},'Günün Esması');
+    $('#es3').innerHTML=EBC;
+    $('#es2').innerHTML=ES.map((e,i)=>`<div><b>${i+1}. ${e[0]}</b>${e[1]} · ${ebced(AR99[i]).t}</div>`).join('');
+  },
   sunnet:()=>day('sn',SN,t=>tc('Bugün şunu deneyin',t),'Günün Sünneti'),
   hadis:()=>ay(((DAY*61)%6236)+1,'Günün ayeti').then(h=>{$('#ga').innerHTML=h})
 };
