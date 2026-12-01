@@ -87,12 +87,13 @@ mod('ilmihal',()=>{
 /* ---------- İslam tarihi ve peygamberler ---------- */
 let TSUB='pey';
 mod('tarih',()=>{
+  const P=s=>String(s==null?'':s).split('\n\n').map(x=>'<p>'+E(x)+'</p>').join('');
   const sub={pey:'Peygamberler',sah:'Sahâbe',alim:'Âlimler',olay:'Olaylar'};
   const body=()=>{
-    if(TSUB=='pey')return `<p class="small">${E(IC.PEY_NOT)}</p>`+IC.PEY.map(p=>`<details><summary>${E(p.ad)}</summary><p>${E(p.o)}</p><div class="it">${chip('ayet')}<b>Kur’an’da:</b> ${E(p.ay)}</div><div class="it"><b>Ders:</b> ${E(p.d)}</div></details>`).join('');
-    if(TSUB=='sah')return `<p class="small">${E(IC.SAH_NOT)}</p>`+IC.SAH.map(p=>`<details><summary>${E(p.ad)}</summary><p>${E(p.o)}</p></details>`).join('');
-    if(TSUB=='alim')return `<p class="small">${E(IC.ALIM_NOT)}</p>`+IC.ALIM.map(p=>`<details><summary>${E(p.ad)} (${E(p.y)})</summary><p>${E(p.o)}</p></details>`).join('');
-    return `<p class="small">${E(IC.OLAY_NOT)}</p>`+IC.OLAY.map(p=>`<details><summary>${E(p.y)} · ${E(p.ad)}</summary><p>${chip('tarih')}${E(p.t)}</p></details>`).join('');
+    if(TSUB=='pey')return `<p class="small">${E(IC.PEY_NOT)}</p>`+IC.PEY.map(p=>`<details><summary>${E(p.ad)}</summary>${P(p.o)}<div class="it">${chip('ayet')}<b>Kur’an’da:</b> ${E(p.ay)}</div><div class="it"><b>Ders:</b> ${E(p.d)}</div>${p.k?`<p class="small">Kaynak: ${E(p.k)}</p>`:''}</details>`).join('');
+    if(TSUB=='sah')return `<p class="small">${E(IC.SAH_NOT)}</p>`+IC.SAH.map(p=>`<details><summary>${E(p.ad)}</summary>${P(p.o)}${p.k?`<p class="small">Kaynak: ${E(p.k)}</p>`:''}</details>`).join('');
+    if(TSUB=='alim')return `<p class="small">${E(IC.ALIM_NOT)}</p>`+IC.ALIM.map(p=>`<details><summary>${E(p.ad)} (${E(p.y)})</summary>${P(p.o)}${p.k?`<p class="small">Kaynak: ${E(p.k)}</p>`:''}</details>`).join('');
+    return `<p class="small">${E(IC.OLAY_NOT)}</p>`+IC.OLAY.map(p=>`<details><summary>${E(p.y)} · ${E(p.ad)}</summary><p>${chip('tarih')}</p>${P(p.t)}${p.k?`<p class="small">Kaynak: ${E(p.k)}</p>`:''}</details>`).join('');
   };
   R.tarih=()=>{q('#p-tarih').innerHTML=`<div class="chips">${Object.entries(sub).map(([k,v])=>`<button data-ts="${k}" class="${k==TSUB?'on':''}">${v}</button>`).join('')}</div>${body()}`};
   q('#p-tarih').addEventListener('click',e=>{const b=e.target.closest('[data-ts]');if(b){TSUB=b.dataset.ts;R.tarih()}});
@@ -208,6 +209,22 @@ async function saveOffline(){
     st.textContent=`Kaydedildi: metin ve ${ok}/${A.length} ayetin sesi. İnternet olmadan açılır.`;
   }catch(e){st.textContent='Kaydedilemedi. İnternet bağlantınızı kontrol edin.'}
 }
+/* ---------- Sûre tefsiri (meal altında) ---------- */
+mod('tefsir',()=>{
+  const MED=[2,3,4,5,8,9,13,22,24,33,47,48,49,55,57,58,59,60,61,62,63,64,65,66,76,98,99,110];
+  const box=q('#tf');if(!box)return;
+  function draw(){
+    const n=S.sure,d=window.TF&&window.TF[n];
+    if(!d){box.innerHTML='';return}
+    if(box.dataset.n==String(n))return;
+    box.dataset.n=String(n);
+    const open=box.querySelector('details')?.open?' open':'';
+    box.innerHTML=`<details class="tfbox"${open}><summary>📖 Sûre Tefsiri</summary><p class="small">${chip('tefsir')} ${MED.includes(n)?'Medenî':'Mekkî'} sûre (Kahire baskısı tasnifine göre)</p><div class="it"><b>Ana konular</b><br>${E(d[0])}</div><div class="it"><b>Tefsir</b></div>${d[1].split('\n\n').map(x=>'<p>'+E(x)+'</p>').join('')}<p class="small">Kaynak notu: Bu metin, klasik tefsirlerin (Taberî, İbn Kesîr, Kurtubî, Fahreddîn er-Râzî ve Türkçe’de Elmalılı Muhammed Hamdi Yazır) genel çizgisinden derlenmiş özet bir anlatımdır; ayet ayet tefsir değildir. Hadis atıfları Buhârî, Müslim, Tirmizî, Ebû Dâvûd kaynaklıdır. Görüş ayrılığı olan konular belirtilmiştir. Ayrıntı için tefsir kitaplarına başvurun.</p></details>`;
+  }
+  new MutationObserver(draw).observe(q('#ayahs'),{childList:true});
+  draw();
+});
+
 mod('sw',()=>{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})});
 
 /* ---------- Bildirimler ---------- */
