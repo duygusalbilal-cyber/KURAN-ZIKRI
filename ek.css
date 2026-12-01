@@ -1,0 +1,58 @@
+/* Zikr-i Furkan ek arayüz: temalar, mobil uyum, yeni sekmeler */
+:root{--bg1:#0a2f22;--bg2:#0f5a3c;--bg3:#0d4a33;--deep:#0b3d2a;--btn:#145a3d;--acc:#7be3a8}
+html[data-th="gece"]{--bg:#0b0f14;--card:#161e29;--gold:#e7c26a;--ln:#3a7ca5;--tx:#e8eef5;--bg1:#080b10;--bg2:#101822;--bg3:#0b1119;--deep:#0b1118;--btn:#1c2836;--acc:#7cc4ff}
+html[data-th="krem"]{--bg:#f6f1e4;--card:#fffaf0;--gold:#8a5a00;--ln:#c4ab6a;--tx:#2a2a1f;--bg1:#efe7d0;--bg2:#f6f1e4;--bg3:#efe7d0;--deep:#efe5c9;--btn:#f1e7cb;--acc:#1a7a4b}
+html[data-th="mavi"]{--bg:#06223a;--card:#0f3b60;--gold:#f0c870;--ln:#2f8fd1;--tx:#eaf6ff;--bg1:#051a2c;--bg2:#0f3b60;--bg3:#0a2c48;--deep:#082a45;--btn:#154a75;--acc:#8fd3ff}
+body{background:linear-gradient(var(--bg1),var(--bg2) 45%,var(--bg3));color:var(--tx)}
+nav{background:var(--deep);flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:sticky;top:0;z-index:5}
+nav::-webkit-scrollbar{display:none}
+nav button{white-space:nowrap;flex:0 0 auto;min-height:44px}
+button,select,input,textarea{background:var(--btn);color:var(--tx)}
+textarea{font:inherit;width:100%;border:1.5px solid var(--ln);border-radius:14px;padding:10px 14px;resize:vertical}
+button{min-height:40px;cursor:pointer}
+.tag,.ex,.es div{background:var(--deep)}
+#bar{background:var(--deep);color:var(--tx)}
+.tl,.src{color:var(--acc)}
+html[data-th="krem"] nav button.on,html[data-th="krem"] nav button.on *{color:#fff}
+@media(max-width:480px){h1{font-size:20px}main{padding:12px 12px}.card{padding:14px;border-radius:18px}.big{width:180px;height:180px}.es{grid-template-columns:1fr}}
+
+/* kaynak türü ve derece rozetleri */
+.kt{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:10px;margin:0 6px 6px 0;color:#04210f}
+.k-ayet{background:#7be3a8}.k-hadis{background:#f5c04a}.k-tefsir{background:#9ecbff}.k-bilim{background:#d9b3ff}
+.k-tarih{background:#ffc9a3}.k-ilmihal{background:#ffe08a}.k-nasihat{background:#cfd8dc}.k-sinir{background:#ffb3b3}.k-dua{background:#a5f0d4}
+.gr{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:10px;margin:0 6px 6px 0;border:1.5px solid}
+.g-s{color:#7be3a8;border-color:#7be3a8}.g-h{color:#f5c04a;border-color:#f5c04a}.g-d{color:#ffb3b3;border-color:#ffb3b3}
+html[data-th="krem"] .g-s{color:#0f6b3a;border-color:#0f6b3a}html[data-th="krem"] .g-h{color:#8a5a00;border-color:#8a5a00}
+.bl{background:var(--deep);border-radius:14px;padding:10px 12px;margin:10px 0 0;font-size:15px}
+.nas{font-size:18px;line-height:1.65;margin:8px 0}
+.small{font-size:13px;opacity:.85}
+
+/* kart altı işlem satırı */
+.act{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.act button{font-size:14px;padding:6px 12px;min-height:36px}
+.nbox{margin-top:10px}.nbox button{margin-top:8px}
+
+/* çipler */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{border-radius:20px;min-height:44px}
+.chips button.on{background:var(--gold);color:#0a2f22;border-color:var(--gold);font-weight:700}
+
+/* açılır bölümler */
+details{background:var(--card);border:2px solid var(--ln);border-radius:18px;padding:4px 14px;margin-bottom:10px}
+details[open]{border-color:var(--gold)}
+summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:17px;min-height:44px}
+details .it{margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #1da56644}
+details .it b{color:var(--gold)}
+
+/* ilerleme */
+.pb{height:12px;border-radius:8px;background:var(--deep);overflow:hidden;margin:6px 0 12px}
+.pb i{display:block;height:100%;background:var(--gold)}
+.wk{display:flex;gap:6px;align-items:flex-end;height:90px;margin:10px 0}
+.wk div{flex:1;background:var(--ln);border-radius:6px 6px 0 0;min-height:4px;position:relative}
+.wk span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:11px}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+.sg button{padding:6px 0;min-height:40px;font-size:13px}
+.sg button.on{background:var(--gold);color:#0a2f22;border-color:var(--gold);font-weight:700}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.row2 input[type=number],.row2 input[type=time]{width:110px}
+.safe{font-size:13px;text-align:center;opacity:.85;margin:18px 0 6px}
