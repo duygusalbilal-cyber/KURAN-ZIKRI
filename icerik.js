@@ -116,28 +116,6 @@ MOOD: [
   "Sonuç beklediğinizden farklı çıkarsa bu, değerinizin sonucu değildir. Yeni bir yol da hayırlı olabilir."]}
 ],
 
-/* ---------- GÜNLÜK MANEVİ REHBER ---------- */
-REHBER: {
- sabah:[
-  {tip:"hadis", t:"Sabah zikri: İhlâs, Felak, Nâs", m:"Sabah ve akşam üçer defa İhlâs, Felak ve Nâs sûrelerini okumak her şeye karşı yeterli olur, buyurulmuştur.", s:"Ebû Dâvûd, Edeb, 110; Tirmizî, Deavât, 13", d:"Hasen"},
-  {tip:"hadis", t:"Sabah duası", ar:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ", m:"Sabahladık, mülk de sabahladı; mülk Allah’ındır. Hamd Allah’adır. Allah’tan başka ilâh yoktur; O tektir, ortağı yoktur.", s:"Müslim, Zikir, 75", d:"Sahih"},
-  {tip:"ayet", ref:"20:130", t:"Güne Rabbini anarak başla"},
-  {tip:"hadis", t:"Güne niyetle başla", m:"Bugün için küçük bir niyet seçin: bir doğruluk, bir iyilik, bir sabır. “Ameller niyetlere göredir.”", s:"Buhârî, Bed’ü’l-Vahy, 1", d:"Sahih"}],
- ogle:[
-  {tip:"hadis", t:"Duhâ namazı", m:"Her sabah, insanın her eklemi için bir sadaka gerekir. Bunların hepsine karşılık duhâ vaktinde kılınan iki rekât namaz yeter.", s:"Müslim, Müsâfirîn, 84", d:"Sahih"},
-  {tip:"ayet", ref:"17:78", t:"Namaz vakitleri"},
-  {tip:"hadis", t:"Selâmı yaymak", m:"Birbirinizi sevmedikçe iman etmiş olmazsınız. Size, yaptığınızda birbirinizi seveceğiniz bir şey söyleyeyim mi? Aranızda selâmı yayın.", s:"Müslim, Îmân, 93", d:"Sahih"}],
- aksam:[
-  {tip:"hadis", t:"Akşam duası", ar:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ", m:"Akşamladık, mülk de akşamladı; mülk Allah’ındır. Hamd Allah’adır. Allah’tan başka ilâh yoktur; O tektir, ortağı yoktur.", s:"Müslim, Zikir, 75", d:"Sahih"},
-  {tip:"hadis", t:"Seyyidü’l-istiğfar", m:"Bu duayı gündüz inanarak okuyup akşama girmeden ölen cennetliktir; geceleyin inanarak okuyup sabahlamadan ölen de cennetliktir. Metni “Dualar” sekmesinde.", s:"Buhârî, Daavât, 2", d:"Sahih"},
-  {tip:"ayet", ref:"50:39", t:"Gün batmadan önce tesbih"}],
- gece:[
-  {tip:"hadis", t:"Âyetü’l-Kürsî", m:"Yatağına girdiğinde Âyetü’l-Kürsî’yi oku; sabaha kadar Allah’tan bir koruyucu seninle olur ve şeytan yanına yaklaşmaz.", s:"Buhârî, Vekâlet, 10", d:"Sahih"},
-  {tip:"hadis", t:"Bakara sûresinin son iki âyeti", m:"Kim geceleyin Bakara sûresinin son iki âyetini okursa, ona yeter.", s:"Buhârî, Fezâilü’l-Kur’ân, 10; Müslim, Müsâfirîn, 255", d:"Sahih"},
-  {tip:"hadis", t:"Mülk sûresi", m:"Kur’an’da otuz âyetlik bir sûre vardır ki sahibine şefaat eder, sonunda bağışlanır: Mülk sûresi.", s:"Tirmizî, Fezâilü’l-Kur’ân, 9; Ebû Dâvûd, Vitir, 14", d:"Hasen"},
-  {tip:"hadis", t:"Uyku duası", ar:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", m:"Allah’ım, senin adınla ölür (uyur) ve dirilirim (uyanırım).", s:"Buhârî, Daavât, 7", d:"Sahih"}]
-},
-
 /* ---------- MUCİZELER: tefsir ve sınır notları (ref ile eşleşir) ---------- */
 MUCEK: {
  "21:30":{tefsir:"Klasik tefsirlerde (ör. İbn Abbas’tan nakille Taberî, İbn Kesîr) göklerin yağmur yağdırmadığı, yerin bitki bitirmediği; Allah’ın yağmur ve bitki ile bunları ayırdığı yönünde bir yorum vardır.", sinir:"Büyük patlama ile ilişkilendirme çağdaş bir okumadır. Klasik yorum ile birlikte düşünülmeli; kozmoloji teorileri zamanla değişebilir."},

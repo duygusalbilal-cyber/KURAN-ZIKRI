@@ -12,7 +12,7 @@ const mod=(n,f)=>{try{f()}catch(e){console.error('ek.js modül hatası:',n,e)}};
 
 /* ---------- durum ---------- */
 S.pr=S.pr||{};S.pr.read=S.pr.read||{};S.pr.days=S.pr.days||{};S.pr.hatim=S.pr.hatim||0;S.pr.goal=S.pr.goal||{z:100,c:3};
-S.nt=S.nt||{};S.sv=S.sv||{};S.seen=S.seen||{};S.th=S.th||'zumrut';
+S.seen=S.seen||{};S.th=S.th||'zumrut';
 S.pf=Object.assign({moods:[],cats:{ayet:1,hadis:1,nasihat:1,esma:1,sunnet:1},on:0,times:{sabah:'07:30',ogle:'13:00',aksam:'18:30',gece:'22:00'},last:{}},S.pf||{});
 const today=()=>{const k=dk();return S.pr.days[k]=S.pr.days[k]||{z:0,c:0,d:0,r:0,a:0}};
 const bump=(f,n=1)=>{const d=today();d[f]=(d[f]||0)+n;save()};
@@ -29,66 +29,19 @@ mod('dua-derece',()=>{
 });
 
 /* ---------- sekmeler ---------- */
-const NT=[['bugun','🌿 Bugün'],['ilm','📘 İlmihal'],['tarih','🕌 Tarih'],['ara','🔎 Ara'],['not','📝 Notlarım'],['ilr','📈 İlerleme'],['ayar','⚙️ Ayarlar']];
+const NT=[['ilm','📘 İlmihal'],['tarih','🕌 Tarih'],['ara','🔎 Ara'],['ilr','📈 İlerleme'],['ayar','⚙️ Ayarlar']];
 mod('sekmeler',()=>{
   const main=q('main');
   NT.forEach(t=>{if(!q('#p-'+t[0])){const s=document.createElement('section');s.id='p-'+t[0];s.hidden=true;main.appendChild(s)}});
-  T.splice(1,0,NT[0]);T.push(...NT.slice(1));
-  const y=T.find(t=>t[0]=='yer');if(y)y[1]='⭐ Kütüphane';
+  T.push(...NT);
   q('#tabs').innerHTML=T.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
   tab('quran');
 });
 
-/* ---------- ruh hâli ve günlük rehber ---------- */
-const moodById=id=>IC.MOOD.find(m=>m.id==id);
-function moodItems(m){const o=[],n=Math.max(m.ay.length,m.nas.length,m.had.length);
-  for(let i=0;i<n;i++){
-    if(m.ay[i])o.push({id:m.id+':a:'+m.ay[i],tip:'ayet',ref:m.ay[i]});
-    if(m.nas[i])o.push({id:m.id+':n:'+i,tip:'nasihat',t:m.nas[i]});
-    if(m.had[i])o.push({id:m.id+':h:'+i,tip:'hadis',t:m.had[i].t,s:m.had[i].s,d:m.had[i].d});
-  }return o}
-function pool(moods){const L=moods.map(id=>moodItems(moodById(id))),o=[],n=Math.max(0,...L.map(l=>l.length));
-  for(let i=0;i<n;i++)L.forEach(l=>{if(l[i])o.push(l[i])});return o}
 function pickUnseen(p){const un=p.filter(x=>!S.seen[x.id]);let it;
   if(!un.length){p.forEach(x=>delete S.seen[x.id]);it=p[0]}else it=un[0];
   S.seen[it.id]=1;save();return it}
-const hadisCard=o=>`<article class="card gold">${chip('hadis')}${gr(o.d)}${o.b?`<p><b>${E(o.b)}</b></p>`:''}${o.ar?`<p class="ar" style="font-size:${S.fs}px">${o.ar}</p><p class="tl">${okunus(o.ar)}</p>`:''}<p class="hs">${o.q?'“'+E(o.m)+'”':E(o.m)}</p><p class="src">${E(o.s)}</p></article>`;
-async function itemHtml(it){
-  if(it.tip=='ayet')return await ay(it.ref,it.t||'');
-  if(it.tip=='hadis')return hadisCard({b:it.b||it.t&&it.m?it.t:'',ar:it.ar,m:it.m||it.t,s:it.s,d:it.d,q:!it.m});
-  return `<article class="card gold">${chip('nasihat')}<p class="nas">${E(it.t)}</p></article>`;
-}
-const slotNow=()=>{const h=new Date().getHours();return h>=4&&h<10?'sabah':h<15&&h>=10?'ogle':h>=15&&h<20?'aksam':'gece'};
-let SLOT=slotNow();
 const SLN={sabah:'🌅 Sabah',ogle:'☀️ Öğle',aksam:'🌇 Akşam',gece:'🌙 Gece'};
-async function rehber(){
-  const L=IC.REHBER[SLOT],n=L.length,box=q('#rh');if(!box)return;
-  q('#slotb').innerHTML=Object.keys(SLN).map(k=>`<button data-slot="${k}" class="${k==SLOT?'on':''}">${SLN[k]}</button>`).join('');
-  box.innerHTML='<p class="c">Yükleniyor…</p>';
-  const items=[L[DAY%n],L[(DAY+1)%n]];
-  const html=await Promise.all(items.map(it=>it.ref?ay(it.ref,it.t):hadisCard({b:it.t,ar:it.ar,m:it.m,s:it.s,d:it.d})));
-  box.innerHTML=html.join('');
-}
-mod('bugun',()=>{
-  R.bugun=()=>{
-    const s=q('#p-bugun');
-    s.innerHTML=`<article class="card gold noact"><p><b>Bugün nasıl hissediyorsun?</b></p><p class="small">Birden fazla seçebilirsin. Sana uygun âyet, hadis ve gönül sözleri gösterilir; seçimin bildirimleri de şekillendirir. Her seferinde farklı bir içerik gelir.</p><div class="chips" id="mchips">${IC.MOOD.map(m=>`<button data-mood="${m.id}" class="${S.pf.moods.includes(m.id)?'on':''}">${m.e} ${E(m.ad)}</button>`).join('')}</div><button id="mgo" class="lis">Bana bir söz ver</button></article><div id="mout"></div>
-    <h3 style="color:var(--gold)">Günlük manevi rehber</h3><div class="chips" id="slotb"></div><div id="rh"></div>
-    <p class="safe">Kendinize zarar verme düşünceleriniz varsa lütfen yalnız kalmayın; 112’yi arayın veya güvendiğiniz birine hemen ulaşın.</p>`;
-    rehber();
-  };
-  q('#p-bugun').addEventListener('click',async e=>{
-    const m=e.target.closest('[data-mood]'),sl=e.target.closest('[data-slot]'),go=e.target.closest('#mgo');
-    if(m){const id=m.dataset.mood,a=S.pf.moods;S.pf.moods=a.includes(id)?a.filter(x=>x!=id):[...a,id];save();m.classList.toggle('on')}
-    if(sl){SLOT=sl.dataset.slot;rehber()}
-    if(go){
-      if(!S.pf.moods.length){q('#mout').innerHTML='<p class="c">Önce yukarıdan nasıl hissettiğini seç.</p>';return}
-      q('#mout').innerHTML='<p class="c">Yükleniyor…</p>';
-      const it=pickUnseen(pool(S.pf.moods));
-      q('#mout').innerHTML=await itemHtml(it);go.textContent='Başka bir söz';bump('c');
-    }
-  });
-});
 
 /* ---------- Mucizeler (detaylı) ve Hidayet Yolculukları ---------- */
 mod('mucizeler',()=>{
@@ -181,88 +134,22 @@ mod('ara',()=>{
   q('#p-ara').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='aq')run()});
 });
 
-/* ---------- kart işlemleri: not, kaydet, görsel, okudum ---------- */
-const SKIP='#p-vakit,#p-zikir,#p-not,#p-ilr,#p-ayar,#p-ara,#p-yer';
-const cardKey=c=>{if(c.closest('#ayahs')){const i=+c.id.slice(1);return A[i]?`q:${S.sure}:${A[i].n}`:null}return 'c:'+hash(c.textContent.replace(/\s+/g,' ').slice(0,160))};
-const cardInfo=c=>{const cl=c.cloneNode(true);cl.querySelectorAll('.act,.nbox,button').forEach(x=>x.remove());
-  const title=(cl.querySelector('.tag')||cl.querySelector('b')||{}).textContent||'';
-  return {t:title.trim(),x:[...cl.querySelectorAll('p')].map(p=>p.textContent.trim()).filter(Boolean).join('\n').slice(0,700)}};
+/* ---------- kart işlemi: okudum ---------- */
+const SKIP='#p-vakit,#p-zikir,#p-ilr,#p-ayar,#p-ara,#p-yer,#ayahs';
 function decorate(){
   qa('main .card').forEach(c=>{
     if(c.dataset.d||c.classList.contains('noact')||c.closest(SKIP))return;
-    c.dataset.d='1';const k=cardKey(c);if(!k)return;c.dataset.k=k;
-    const q0=k.startsWith('q:');
-    c.insertAdjacentHTML('beforeend',`<div class="act"><button data-a="note">📝 Not${S.nt[k]?' •':''}</button>${q0?'':`<button data-a="save">${S.sv[k]?'🔖 Kayıtlı':'🔖 Kaydet'}</button>`}<button data-a="img">🖼 Görsel</button>${q0?'':'<button data-a="done">✅ Okudum</button>'}</div><div class="nbox" hidden><textarea rows="3" placeholder="Düşüncelerinizi yazın…"></textarea><button data-a="nsave">Notu kaydet</button></div>`);
+    c.dataset.d='1';
+    c.insertAdjacentHTML('beforeend','<div class="act"><button data-a="done">✅ Okudum</button></div>');
   });
 }
 let dq=0;new MutationObserver(()=>{if(dq)return;dq=requestAnimationFrame(()=>{dq=0;decorate()})}).observe(q('main'),{childList:true,subtree:true});
-
-mod('kart',()=>{
-  document.body.addEventListener('click',async e=>{
-    const b=e.target.closest('.act button,.nbox button');if(!b)return;
-    const c=b.closest('.card'),k=c.dataset.k,a=b.dataset.a;
-    if(a=='note'){const nb=c.querySelector('.nbox');nb.hidden=!nb.hidden;if(!nb.hidden){nb.querySelector('textarea').value=(S.nt[k]||{}).n||''}}
-    if(a=='nsave'){const v=c.querySelector('textarea').value.trim();
-      if(v){const i=cardInfo(c);S.nt[k]={t:i.t,x:i.x,n:v,ts:Date.now()}}else delete S.nt[k];
-      save();b.textContent=v?'Kaydedildi ✓':'Not silindi';
-      const nb=c.querySelector('[data-a=note]');if(nb)nb.textContent='📝 Not'+(v?' •':'')}
-    if(a=='save'){if(S.sv[k]){delete S.sv[k];b.textContent='🔖 Kaydet'}else{const i=cardInfo(c);S.sv[k]={t:i.t,x:i.x,ts:Date.now()};b.textContent='🔖 Kayıtlı'}save()}
-    if(a=='done'){if(!c.dataset.ok){c.dataset.ok=1;bump('c');if(c.closest('#p-kd,#p-sd'))bump('d');b.textContent='✓ Okundu'}}
-    if(a=='img'){b.textContent='Hazırlanıyor…';try{await shareImage(c)}catch(err){console.error(err)}b.textContent='🖼 Görsel'}
-  });
+document.body.addEventListener('click',e=>{
+  const b=e.target.closest('.act button[data-a="done"]');if(!b)return;
+  const c=b.closest('.card');
+  if(!c.dataset.ok){c.dataset.ok=1;bump('c');if(c.closest('#p-kd,#p-sd'))bump('d');b.textContent='✓ Okundu'}
 });
 
-async function shareImage(card){
-  const ar=(card.querySelector('.ar')||{}).textContent||'';
-  const tag=(card.querySelector('.tag')||card.querySelector('b')||{}).textContent||'Zikr-i Furkan';
-  const m=card.querySelector('.ml')||card.querySelector('.hs')||card.querySelector('.nas');
-  let body=m?m.textContent.trim():[...card.querySelectorAll('p')].map(p=>p.textContent.trim()).filter(t=>t&&t!=ar.trim()).join(' ');
-  body=body.slice(0,420);
-  const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
-  const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();
-  const gd=x.createLinearGradient(0,0,0,1350);gd.addColorStop(0,v('--bg1'));gd.addColorStop(.5,v('--bg2'));gd.addColorStop(1,v('--bg3'));
-  x.fillStyle=gd;x.fillRect(0,0,1080,1350);
-  const gold=v('--gold')||'#efbd5a',tx=v('--tx')||'#fff';
-  x.strokeStyle=gold;x.lineWidth=6;x.strokeRect(36,36,1008,1278);x.lineWidth=2;x.strokeRect(52,52,976,1246);
-  try{await document.fonts.load('56px "Amiri Quran"',ar||'ا')}catch(e){}
-  const wrap=(t,w)=>{const ws=t.split(/\s+/),ls=[];let l='';for(const s of ws){const tt=l?l+' '+s:s;if(x.measureText(tt).width>w&&l){ls.push(l);l=s}else l=tt}if(l)ls.push(l);return ls};
-  x.textAlign='center';x.fillStyle=gold;x.font='bold 40px system-ui,sans-serif';x.fillText(tag.trim().slice(0,50),540,140);
-  x.font='56px "Amiri Quran",Amiri,serif';
-  const aL=ar?wrap(ar,880).slice(0,8):[];
-  x.font='36px system-ui,sans-serif';const bL=wrap(body,880).slice(0,11);
-  const tot=aL.length*104+(aL.length?20:0)+bL.length*54;
-  let y=Math.max(240,200+(1100-200-tot)/2);
-  if(aL.length){x.direction='rtl';x.fillStyle=tx;x.font='56px "Amiri Quran",Amiri,serif';aL.forEach(l=>{x.fillText(l,540,y);y+=104});x.direction='ltr';y+=20}
-  x.fillStyle=tx;x.font='36px system-ui,sans-serif';
-  bL.forEach(l=>{x.fillText(l,540,y);y+=54});
-  try{const im=new Image();im.src='logo.png';await new Promise((r,j)=>{im.onload=r;im.onerror=j});x.drawImage(im,500,1170,80,80)}catch(e){}
-  x.fillStyle=gold;x.font='bold 30px system-ui,sans-serif';x.fillText('Zikr-i Furkan',540,1285);
-  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
-  const f=new File([blob],'zikr-i-furkan.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Zikr-i Furkan'});return}catch(e){if(e.name=='AbortError')return}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zikr-i-furkan.png';document.body.appendChild(a);a.click();a.remove();
-}
-
-/* ---------- Kütüphane (yer imleri + kaydedilenler) ---------- */
-mod('kutuphane',()=>{
-  R.yer=()=>{
-    const ks=Object.entries(S.sv).sort((a,b)=>b[1].ts-a[1].ts);
-    q('#bml').insertAdjacentHTML('beforeend',`<h3 style="color:var(--gold)">Kaydedilenler</h3>`+(ks.length?ks.map(([k,v])=>`<article class="card noact"><p><b>${E(v.t)}</b></p><p class="small" style="white-space:pre-line">${E(v.x)}</p><button data-unsave="${E(k)}">Kaldır</button></article>`).join(''):'<p class="c">Henüz kaydedilen içerik yok. Kartlardaki “Kaydet” düğmesini kullanın.</p>'));
-  };
-  q('#p-yer').addEventListener('click',e=>{const b=e.target.closest('[data-unsave]');if(b){delete S.sv[b.dataset.unsave];save();tab('yer')}});
-});
-
-/* ---------- Notlarım ---------- */
-mod('notlar',()=>{
-  R.not=()=>{
-    const ks=Object.entries(S.nt).sort((a,b)=>b[1].ts-a[1].ts);
-    q('#p-not').innerHTML=`<p class="small">Notlar yalnızca bu cihazda saklanır. Notu, ilgili içeriğin altındaki “Not” düğmesiyle eklersiniz.</p>`+(ks.length?`<div class="row2"><button id="nx">Tüm notları dışa aktar</button></div>`+ks.map(([k,v])=>`<article class="card noact"><p><b>${E(v.t)}</b></p><p class="small" style="white-space:pre-line">${E(v.x.slice(0,220))}…</p><p class="nas">📝 ${E(v.n)}</p><button data-nd="${E(k)}">Sil</button></article>`).join(''):'<p class="c">Henüz not yok.</p>');
-  };
-  q('#p-not').addEventListener('click',e=>{
-    const d=e.target.closest('[data-nd]');if(d){delete S.nt[d.dataset.nd];save();R.not()}
-    if(e.target.id=='nx'){const t=Object.values(S.nt).map(v=>`${v.t}\n${v.x}\nNotum: ${v.n}\n`).join('\n---\n\n');dl('notlarim.txt',t,'text/plain')}
-  });
-});
 const dl=(n,t,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;document.body.appendChild(a);a.click();a.remove()};
 
 /* ---------- İlerleme, hatim, istatistik ---------- */
@@ -285,7 +172,7 @@ mod('ilerleme',()=>{
     <article class="card gold noact"><p><b>Hatim takibi</b> · tamamlanan: ${S.pr.hatim}</p><p class="small">Okuduğunuz sûreleri işaretleyin (Kur’an sekmesindeki “Bu sûreyi okudum” düğmesi de bunu işaretler): ${rd}/114</p><div class="pb"><i style="width:${rd/114*100}%"></i></div>
     <div class="sg">${[...Array(114)].map((_,i)=>`<button data-sr="${i+1}" class="${S.pr.read[i+1]?'on':''}">${i+1}</button>`).join('')}</div>
     ${rd==114?'<p><b>Hatmi tamamladınız. Allah kabul etsin.</b></p><button id="hn2" class="lis">Yeni hatme başla</button>':''}</article>
-    <article class="card noact"><p><b>Genel istatistik</b></p><p class="small">Toplam zikir: ${tz} · Toplam gün: ${Object.keys(S.pr.days).length} · Kayıtlı içerik: ${Object.keys(S.sv).length} · Not: ${Object.keys(S.nt).length}</p></article>`;
+    <article class="card noact"><p><b>Genel istatistik</b></p><p class="small">Toplam zikir: ${tz} · Toplam gün: ${Object.keys(S.pr.days).length}</p></article>`;
   };
   q('#p-ilr').addEventListener('click',e=>{
     const s=e.target.closest('[data-sr]');
@@ -333,7 +220,6 @@ async function toNotif(it){
 }
 async function nextNotif(){
   const c=S.pf.cats,cand=[];
-  if(S.pf.moods.length)pool(S.pf.moods).forEach(it=>{if(c[it.tip=='nasihat'?'nasihat':it.tip])cand.push(it)});
   if(c.hadis)HAD.forEach((h,i)=>cand.push({id:'g:h:'+i,tip:'hadis',t:h[0],s:h[1],d:'Sahih'}));
   if(c.ayet)DUA.forEach(r=>cand.push({id:'g:a:'+r,tip:'ayet',ref:r}));
   if(c.esma)ES.forEach((e,i)=>cand.push({id:'g:e:'+i,tip:'esma',t:e[0]+': '+e[1]}));
@@ -361,13 +247,13 @@ mod('ayar',()=>{
   R.ayar=()=>{
     const p=S.pf,perm=('Notification' in window)?Notification.permission:'desteklenmiyor';
     q('#p-ayar').innerHTML=`<article class="card noact"><p><b>Tema</b></p><div class="chips">${Object.entries(TH).map(([k,v])=>`<button data-th="${k}" class="${S.th==k?'on':''}">${v}</button>`).join('')}</div></article>
-    <article class="card noact"><p><b>Bildirimler</b></p><p class="small">Bildirimler, ruh hâli seçimlerinize ve açtığınız türlere göre; tekrar etmeden gönderilir. Şu an uygulama açıkken veya arka planda canlıyken çalışır. Uygulama tamamen kapalıyken bildirim için Android sürümü gerekir. İzin durumu: ${perm}.</p>
+    <article class="card noact"><p><b>Bildirimler</b></p><p class="small">Bildirimler, açtığınız türlere göre ve tekrar etmeden gönderilir. Şu an uygulama açıkken veya arka planda canlıyken çalışır. Uygulama tamamen kapalıyken bildirim için Android sürümü gerekir. İzin durumu: ${perm}.</p>
     <div class="chips"><button id="bon" class="${p.on?'on':''}">${p.on?'Bildirimler açık':'Bildirimleri aç'}</button><button id="btest">Test bildirimi gönder</button></div>
     <p class="small">Türler</p><div class="chips">${[['ayet','Ayet'],['hadis','Hadis'],['nasihat','Gönül sözü'],['esma','Esma'],['sunnet','Sünnet']].map(([k,v])=>`<button data-cat="${k}" class="${p.cats[k]?'on':''}">${v}</button>`).join('')}</div>
     <p class="small">Saatler (boş bırakırsanız o vakit kapalıdır)</p><div class="row2">${Object.keys(SLN).map(k=>`${SLN[k]} <input type="time" data-time="${k}" value="${p.times[k]||''}">`).join('')}</div>
-    <p class="small">Ruh hâli tercihleri “Bugün” sekmesinden seçilir. Seçili: ${p.moods.map(id=>moodById(id).ad).join(', ')||'yok'}.</p></article>
+</article>
     <article class="card noact"><p><b>Yazı boyutu</b></p><p class="small">Kur’an sekmesindeki A− / A+ düğmeleriyle ayarlanır.</p></article>
-    <article class="card noact"><p><b>Yedek</b></p><p class="small">Notlar, kayıtlar, ilerleme ve ayarlar yalnızca bu cihazda saklanır. Yedek alıp başka cihaza yükleyebilirsiniz.</p><div class="row2"><button id="bk">Yedek indir</button><label class="small">Yedekten yükle <input type="file" id="bkf" accept="application/json"></label></div></article>`;
+    <article class="card noact"><p><b>Yedek</b></p><p class="small">İlerleme ve ayarlar yalnızca bu cihazda saklanır. Yedek alıp başka cihaza yükleyebilirsiniz.</p><div class="row2"><button id="bk">Yedek indir</button><label class="small">Yedekten yükle <input type="file" id="bkf" accept="application/json"></label></div></article>`;
   };
   q('#p-ayar').addEventListener('click',async e=>{
     const t=e.target;

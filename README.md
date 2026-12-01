@@ -6,8 +6,11 @@ Kur'an-ı Kerim, hadis, dua, esma, ilmihal, İslam tarihi, zikir ve namaz vakitl
 - `index.html` ana uygulama
 - `icerik.js` içerik verisi (ruh hâli, rehber, ilmihal, tarih, mucize notları). Yeni içerik buraya eklenir
 - `ek.js`, `ek.css` ek özellikler ve temalar
+- `gizlilik.html` gizlilik politikası (Play için)
+- `play-yayin-kiti.md` Google Play mağaza metinleri, form yanıtları, kontrol listesi
+- `play-ozellik-grafigi-1024x500.png` Play özellik grafiği
 - `sw.js` çevrimdışı çalışma
-- `manifest.json`, `icon.png` (192x192), `icon-512.png`, `logo.png`
+- `manifest.json`, `icon.png` (192x192), `icon-512.png`
 
 ## Yayınlama (GitHub Pages)
 Tüm dosyaları aynı klasörde repoya yükleyin. Settings → Pages → Branch: `main` / root.
