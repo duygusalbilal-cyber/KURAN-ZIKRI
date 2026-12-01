@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zikr-i Furkan</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#072a1d">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zikr-i Furkan">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#072a1d;--card:#0f5a3c;--gold:#f5c04a;--ln:#1da566;--tx:#eafff3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--tx);font:16px/1.5 system-ui,-apple-system,sans-serif;background:linear-gradient(#0a2f22,#0f5a3c 45%,#0d4a33);padding:env(safe-area-inset-top) 0 110px}
+[hidden]{display:none!important}
+header{display:flex;gap:12px;align-items:center;padding:14px 16px 6px}
+.logo{width:44px;height:44px;border:3px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:24px}
+h1{margin:0;font-size:24px;color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px 12px;border-bottom:2px solid var(--gold);background:#0a2f22}
+button,select,input{font:inherit;color:var(--tx);background:#145a3d;border:1.5px solid var(--ln);border-radius:14px;padding:10px 14px;max-width:100%}
+nav button{border-color:var(--gold);font-weight:600}
+nav button.on{background:var(--gold);color:#072a1d}
+main{padding:14px 16px;max-width:760px;margin:auto}
+.stack{display:grid;gap:10px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.card{background:var(--card);border:2px solid var(--ln);border-radius:22px;padding:16px;margin-bottom:14px}
+.card.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,192,74,.35)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{background:#0b3d2a;color:var(--gold);padding:4px 12px;border-radius:12px;font-weight:600;font-size:14px}
+.lis{background:var(--ln);border:0;font-weight:600}
+.ar{font-family:Amiri,"Traditional Arabic",serif;direction:rtl;text-align:right;line-height:2.1;margin:14px 0 8px}
+.tl{font-style:italic;color:#7be3a8;margin:4px 0}
+.ml{margin:6px 0 0}
+.bis{font-family:Amiri,serif;font-size:30px;text-align:center;color:var(--gold);margin:6px 0 16px;direction:rtl}
+.c{text-align:center;opacity:.8}
+.gold{border-color:var(--gold)}
+.hs{font-size:20px;font-style:italic}.src{color:#7be3a8;text-align:right;font-weight:700}
+.big{width:210px;height:210px;border-radius:50%;margin:18px auto;display:grid;place-items:center;font-size:64px;font-weight:700;background:radial-gradient(#1da566,#0f5a3c);border:4px solid var(--gold);cursor:pointer;user-select:none;touch-action:manipulation}
+.vr{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1da56655;font-size:18px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#072a1df2;border-top:2px solid var(--gold);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+#np{flex-basis:100%;text-align:center;color:var(--gold);font-size:14px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold)}
+.vr.nx{color:var(--gold);font-weight:700}.es{display:grid;grid-template-columns:1fr 1fr;gap:8px}.es div{background:#0b3d2a;border-radius:12px;padding:8px 10px;font-size:14px}.es b{color:var(--gold);display:block}
+</style>
+</head>
+<body>
+<header><div class="logo">☪</div><h1>ZİKR-İ FURKAN</h1></header>
+<nav id="tabs"></nav>
+<main>
+<section id="p-quran">
+  <div class="stack">
+    <input id="q" placeholder="Sure ara (ör. Bakara, Yasin, 36)">
+    <select id="sure"></select>
+    <select id="rec"></select>
+    <select id="meal"></select>
+    <div class="row">
+      <button id="tg-t"></button><button id="tg-m"></button><button id="fm">A−</button><button id="fp">A+</button>
+    </div>
+  </div>
+  <div id="ayahs"></div>
+</section>
+<section id="p-yer" hidden><div id="bml"></div></section>
+<section id="p-muc" hidden><div id="mc"></div><p class="c">Başlıklar ayetin değindiği konuyu gösterir; yorum için ayetin metnine ve mealine bakın.</p></section>
+<section id="p-kd" hidden><div id="kd1"></div><div id="kd2"></div></section>
+<section id="p-sd" hidden><p class="c">Fazileti hadis ve rivayetlerde bilinen dua ve ayetler.</p><div id="sd1"></div></section>
+<section id="p-esma" hidden><div id="es1"></div><div class="es" id="es2"></div></section>
+<section id="p-sunnet" hidden><div id="sn"></div></section>
+<section id="p-hadis" hidden>
+  <div class="card gold"><div class="top"><b>GÜNÜN SAHİH HADİSİ</b><button id="hn">Değiştir</button></div><p class="hs" id="ht"></p><p class="src" id="hsrc"></p></div><div id="ga"></div>
+</section>
+<section id="p-zikir" hidden>
+  <div class="row"><select id="zs"></select><select id="zt"><option value="33">Hedef: 33</option><option value="99">Hedef: 99</option><option value="100">Hedef: 100</option><option value="0">Hedefsiz</option></select></div>
+  <div class="big" id="zc" role="button" tabindex="0" aria-label="Say">0</div>
+  <p class="c" id="zm"></p>
+  <p class="c"><button id="zr">Sıfırla</button></p>
+</section>
+<section id="p-vakit" hidden>
+  <div class="row" style="margin-bottom:10px"><input id="city" placeholder="Şehir (ör. Ankara veya Berlin,Germany)"><button id="cg">Göster</button><button id="loc">Konumumu kullan</button></div>
+  <p class="c" id="nv" style="color:var(--gold);font-weight:700"></p><div class="card" id="vk">Şehir seçin.</div>
+</section>
+</main>
+<div id="bar">
+  <div id="np">—</div>
+  <button id="pv" aria-label="Önceki">⏮</button><button id="pp" aria-label="Oynat">▶</button><button id="nx" aria-label="Sonraki">⏭</button>
+  <button id="lp" aria-label="Ayeti tekrarla">🔁 Kapalı</button>
+  <select id="spd"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option></select>
+</div>
+<audio id="au" playsinline preload="auto"></audio>
+<script>
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(3,'0');
+const REC={ab:['Abdülbasit Abdüssamed (Tecvidli Tilavet)','Abdul_Basit_Murattal_192kbps'],abm:['Abdülbasit Abdüssamed (Ağır Tecvid / Mücevved)','Abdul_Basit_Mujawwad_128kbps'],mi:['Mishary Rashid Alafasy','Alafasy_128kbps'],ma:['Maher Al Muaiqly','Maher_AlMuaiqly_64kbps'],hu:['Mahmud Halil el-Husari','Husary_128kbps']};
+const MEAL={'tr.diyanet':'Meal: Diyanet İşleri','tr.yazir':'Meal: Elmalılı Hamdi Yazır','tr.ozturk':'Meal: Yaşar Nuri Öztürk','tr.vakfi':'Meal: Diyanet Vakfı'};
+const HAD=[['Müslüman, elinden ve dilinden diğer Müslümanların emin olduğu kimsedir.','Buhârî, Îmân, 4'],['Ameller niyetlere göredir.','Buhârî, Bed’ü’l-Vahy, 1'],['Kolaylaştırınız, zorlaştırmayınız; müjdeleyiniz, nefret ettirmeyiniz.','Buhârî, İlim, 11'],['Sizin en hayırlınız, Kur’an’ı öğrenen ve öğretendir.','Buhârî, Fezâilü’l-Kur’ân, 21'],['Hiçbiriniz, kendisi için istediğini kardeşi için de istemedikçe iman etmiş olmaz.','Buhârî, Îmân, 7'],['Kim Allah’a ve ahiret gününe inanıyorsa ya hayır söylesin ya da sussun.','Buhârî, Edeb, 31'],['Temizlik imanın yarısıdır.','Müslim, Tahâret, 1'],['Güçlü kimse güreşte yenen değil, öfkelendiği zaman nefsine hâkim olandır.','Buhârî, Edeb, 76'],['Dünyada bir garip veya bir yolcu gibi ol.','Buhârî, Rikâk, 3'],['Kim bir müminin dünya sıkıntılarından birini giderirse, Allah da onun kıyamet sıkıntılarından birini giderir.','Müslim, Zikir, 38'],['İyilik güzel ahlâktır.','Müslim, Birr, 14'],['Hayra vesile olan, onu yapan gibidir.','Müslim, İmâre, 133'],['Güzel söz sadakadır.','Buhârî ve Müslim']];
+const ZK=['Sübhânallah','Elhamdülillah','Allahu Ekber','Lâ ilâhe illallah','Estağfirullah','Allâhümme salli alâ Muhammed'];
+let S={sure:1,rec:'ab',meal:'tr.diyanet',fs:32,t:1,m:1,bm:[],z:{},zi:0,city:'Istanbul'};
+try{Object.assign(S,JSON.parse(localStorage.zf||'{}'))}catch{}
+const save=()=>{try{localStorage.zf=JSON.stringify(S)}catch{}};
+let SL=[],A=[],cur=-1,loop=0,DAY=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),hi=DAY%HAD.length;
+const au=$('#au');
+
+/* Sekmeler */
+const T=[['quran','📖 Kur’an'],['muc','🌌 Mucizeler'],['kd','📜 Kıssalar & Dualar'],['sd','🤲 Sırlı Dualar'],['esma','✨ Esma'],['sunnet','🌿 Sünnet'],['hadis','📚 Hadis'],['zikir','📿 Zikir'],['vakit','🌙 Vakitler'],['yer','⭐ Yer İmleri']];
+$('#tabs').innerHTML=T.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
+function tab(id){T.forEach(t=>{$('#p-'+t[0]).hidden=t[0]!=id});document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==id));$('#bar').hidden=id!='quran';if(id=='yer')bmList();if(R[id])R[id]()}
+$('#tabs').onclick=e=>{if(e.target.dataset.t)tab(e.target.dataset.t)};
+
+/* Kur'an */
+const norm=t=>t.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/ٱ/g,'ا');
+const strip=t=>{const w=t.split(' ');return norm(w.slice(0,4).join(' '))=='بسم الله الرحمن الرحيم'?w.slice(4).join(' '):t};
+const isB=(n,a)=>S.bm.some(x=>x[0]==n&&x[1]==a);
+const nm=n=>SL[n-1]?SL[n-1].englishName:'Sure '+n;
+async function load(n){
+  S.sure=n;save();stop();$('#sure').value=n;
+  $('#ayahs').innerHTML='<p class="c">Yükleniyor…</p>';
+  try{
+    const r=await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,en.transliteration,${S.meal}`);
+    const d=(await r.json()).data;
+    A=d[0].ayahs.map((a,i)=>({n:a.numberInSurah,ar:i==0&&n>1?strip(a.text):a.text,tr:d[1].ayahs[i].text,mn:d[2].ayahs[i].text}));
+    render(n);
+  }catch(e){$('#ayahs').innerHTML='<p class="c">Sure yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.</p>'}
+}
+function render(n){
+  $('#ayahs').innerHTML=(n>1&&n!=9?'<div class="bis">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>':'')+A.map((a,i)=>`<article class="card" id="a${i}"><div class="top"><span class="tag">${nm(n)} · ${a.n}. Ayet</span><span class="row"><button data-b="${i}">${isB(n,a.n)?'★':'☆'}</button><button data-c="${i}">Kopyala</button><button class="lis" data-p="${i}">▶ Dinle</button></span></div><p class="ar" style="font-size:${S.fs}px">${a.ar}</p><p class="tl" ${S.t?'':'hidden'}>${a.tr}</p><p class="ml" ${S.m?'':'hidden'}>${a.mn}</p></article>`).join('');
+}
+$('#ayahs').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.p!=null)play(+d.p);
+  if(d.b!=null){const a=A[+d.b].n;S.bm=isB(S.sure,a)?S.bm.filter(x=>!(x[0]==S.sure&&x[1]==a)):[...S.bm,[S.sure,a]];save();b.textContent=isB(S.sure,a)?'★':'☆'}
+  if(d.c!=null){const a=A[+d.c];navigator.clipboard?.writeText(`${a.ar}\n${a.mn}\n— ${nm(S.sure)}, ${a.n}`);b.textContent='Kopyalandı';setTimeout(()=>b.textContent='Kopyala',1200)}
+};
+function fillSures(f=''){
+  const q=f.trim().toLowerCase();
+  $('#sure').innerHTML=SL.filter(s=>!q||(s.number+' '+s.englishName+' '+s.englishNameTranslation).toLowerCase().includes(q)||String(s.number)==q).map(s=>`<option value="${s.number}">${s.number}. ${s.englishName} (${s.numberOfAyahs} Ayet)</option>`).join('');
+  if($('#sure').options.length)$('#sure').value=SL.some(s=>s.number==S.sure&&$('#sure').querySelector(`[value="${S.sure}"]`))?S.sure:$('#sure').options[0].value;
+}
+function labels(){$('#tg-t').textContent='Okunuş: '+(S.t?'Açık':'Kapalı');$('#tg-m').textContent='Meal: '+(S.m?'Açık':'Kapalı')}
+$('#q').oninput=e=>fillSures(e.target.value);
+$('#sure').onchange=e=>load(+e.target.value);
+$('#rec').innerHTML=Object.entries(REC).map(([k,v])=>`<option value="${k}">🎙 ${v[0]}</option>`).join('');
+$('#rec').value=S.rec;$('#rec').onchange=e=>{S.rec=e.target.value;save();stop()};
+$('#meal').innerHTML=Object.entries(MEAL).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('#meal').value=S.meal;$('#meal').onchange=e=>{S.meal=e.target.value;save();load(S.sure)};
+$('#tg-t').onclick=()=>{S.t^=1;save();labels();document.querySelectorAll('.tl').forEach(x=>x.hidden=!S.t)};
+$('#tg-m').onclick=()=>{S.m^=1;save();labels();document.querySelectorAll('.ml').forEach(x=>x.hidden=!S.m)};
+const fz=d=>{S.fs=Math.min(64,Math.max(20,S.fs+d));save();document.querySelectorAll('.ar').forEach(x=>x.style.fontSize=S.fs+'px')};
+$('#fm').onclick=()=>fz(-4);$('#fp').onclick=()=>fz(4);
+
+/* Ses */
+function play(i){
+  if(i>=A.length&&cur>=0&&S.sure<114){load(S.sure+1).then(()=>play(0));return}
+  if(i<0||i>=A.length){stop();return}
+  cur=i;au.src=`https://everyayah.com/data/${REC[S.rec][1]}/${pad(S.sure)}${pad(A[i].n)}.mp3`;
+  au.playbackRate=+$('#spd').value;au.play().catch(()=>{});mark();meta();
+}
+function stop(){au.pause();cur=-1;mark()}
+function mark(){
+  document.querySelectorAll('.card').forEach((c,i)=>c.classList.toggle('on',i==cur));
+  $('#pp').textContent=au.paused?'▶':'⏸';
+  $('#np').textContent=cur>=0?`${nm(S.sure)} · ${A[cur].n}. Ayet`:'—';
+  if(cur>=0){const el=$('#a'+cur);el&&el.scrollIntoView({block:'center',behavior:'smooth'})}
+}
+au.onended=()=>{if(cur>=0)loop?play(cur):play(cur+1)};
+au.onplay=au.onpause=()=>{$('#pp').textContent=au.paused?'▶':'⏸';if('mediaSession' in navigator)navigator.mediaSession.playbackState=au.paused?'paused':'playing'};
+/* Arka plan ve kilit ekranı kontrolleri */
+function meta(t){
+  if(!('mediaSession' in navigator)||typeof MediaMetadata=='undefined')return;
+  navigator.mediaSession.metadata=new MediaMetadata({title:t||(cur>=0?`${nm(S.sure)} · ${A[cur].n}. Ayet`:'Zikr-i Furkan'),artist:REC[S.rec][0],album:'Zikr-i Furkan'});
+}
+if('mediaSession' in navigator){
+  const ms=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};
+  ms('play',()=>cur<0?play(0):au.play());
+  ms('pause',()=>au.pause());
+  ms('nexttrack',()=>play(cur+1));
+  ms('previoustrack',()=>play(Math.max(0,cur-1)));
+}
+$('#pp').onclick=()=>cur<0?play(0):(au.paused?au.play():au.pause());
+$('#pv').onclick=()=>play(Math.max(0,cur-1));
+$('#nx').onclick=()=>play(cur+1);
+$('#lp').onclick=()=>{loop^=1;$('#lp').textContent='🔁 '+(loop?'Açık':'Kapalı')};
+$('#spd').onchange=()=>{au.playbackRate=+$('#spd').value};
+
+/* Yer imleri */
+function bmList(){
+  $('#bml').innerHTML=S.bm.length?S.bm.map((x,i)=>`<div class="card top"><b>${nm(x[0])} · ${x[1]}. Ayet</b><span class="row"><button data-g="${i}">Git</button><button data-d="${i}">Sil</button></span></div>`).join(''):'<p class="c">Henüz yer imi yok. Bir ayetteki ☆ düğmesine dokunarak ekleyin.</p>';
+}
+$('#bml').onclick=async e=>{
+  const d=e.target.dataset;
+  if(d.d!=null){S.bm.splice(+d.d,1);save();bmList()}
+  if(d.g!=null){const [n,a]=S.bm[+d.g];tab('quran');await load(n);const el=$('#a'+(a-1));el&&el.scrollIntoView({block:'center'})}
+};
+
+/* Hadis */
+function hadis(){$('#ht').textContent='“'+HAD[hi][0]+'”';$('#hsrc').textContent='— '+HAD[hi][1]}
+$('#hn').onclick=()=>{hi=(hi+1)%HAD.length;hadis()};
+
+/* Zikir */
+$('#zs').innerHTML=ZK.map((z,i)=>`<option value="${i}">${z}</option>`).join('');
+$('#zs').value=S.zi;
+function zshow(){const c=S.z[S.zi]||0,t=+$('#zt').value;$('#zc').textContent=c;$('#zm').textContent=t?(c>=t?'Hedefe ulaştınız, Allah kabul etsin.':`Hedef: ${t} · Kalan: ${t-c}`):'Hedefsiz sayım'}
+$('#zs').onchange=e=>{S.zi=+e.target.value;save();zshow()};
+$('#zt').onchange=zshow;
+const zinc=()=>{S.z[S.zi]=(S.z[S.zi]||0)+1;save();zshow();const t=+$('#zt').value;if(t&&S.z[S.zi]%t==0&&navigator.vibrate)navigator.vibrate(200)};
+$('#zc').onclick=zinc;$('#zc').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();zinc()}};
+$('#zr').onclick=()=>{S.z[S.zi]=0;save();zshow()};
+
+/* Vakitler (Diyanet yöntemi, Aladhan API) */
+async function vakit(q){
+  const el=$('#vk');el.textContent='Yükleniyor…';
+  try{
+    let u;
+    if(typeof q=='string'){const p=q.split(',');u=`timingsByCity?city=${encodeURIComponent(p[0].trim())}&country=${encodeURIComponent((p[1]||'Turkey').trim())}`}
+    else u=`timings?latitude=${q.latitude}&longitude=${q.longitude}`;
+    const r=await(await fetch(`https://api.aladhan.com/v1/${u}&method=13`)).json();
+    const t=r.data.timings;VT=t;setTimeout(nextV,0);
+    el.innerHTML=[['İmsak','Fajr'],['Güneş','Sunrise'],['Öğle','Dhuhr'],['İkindi','Asr'],['Akşam','Maghrib'],['Yatsı','Isha']].map(([a,b])=>`<div class="vr" data-n="${a}"><span>${a}</span><b>${t[b].slice(0,5)}</b></div>`).join('');
+  }catch(e){el.textContent='Vakitler alınamadı. Şehir adını kontrol edin.'}
+}
+$('#city').value=S.city;
+$('#cg').onclick=()=>{S.city=$('#city').value||'Istanbul';save();vakit(S.city)};
+$('#loc').onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>vakit(p.coords),()=>{$('#vk').textContent='Konum izni verilmedi.'}):0;
+
+/* Günlük içerikler: her gün listeden bir sonraki öğe gelir */
+const DATE=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'});
+const O={},K={};let VT=null;
+const DUA=['2:201','2:286','3:8','3:147','3:193','7:23','14:35','14:40','14:41','17:24','18:10','20:25','20:114','21:83','23:97','23:118','25:65','25:74','28:24','40:7','46:15','59:10','60:4','66:8','2:127','2:250','71:28'];
+const SIR=[['2:255','Âyetü’l-Kürsî'],['21:87','Yûnus duası'],['3:173','Hasbünallâh ve ni‘me’l-vekîl'],['9:129','Tevekkül duası'],['2:156','Musibet anında'],['2:285','Âmene’r-Resûlü'],['59:22','Haşr sûresi sonu'],['59:23','Haşr sûresi sonu'],['59:24','Haşr sûresi sonu'],['112:1','İhlâs sûresi'],['113:1','Felak sûresi'],['114:1','Nâs sûresi']];
+const MUC=[['21:30','Göklerin ve yerin bitişik iken ayrılması'],['51:47','Gökyüzünün genişletilmesi'],['21:33','Güneş ve ayın yörüngede akması'],['36:40','Gece, gündüz ve gök cisimlerinin düzeni'],['23:14','İnsanın rahimdeki yaratılış aşamaları'],['25:53','İki denizin yan yana akması'],['24:40','Derin denizde karanlıklar'],['39:6','Rahimde üç karanlık'],['86:6','Atılan bir sudan yaratılış'],['16:69','Balın şifa oluşu'],['41:11','Göğün duman hâlinde oluşu'],['78:7','Dağlar ve yerin dengesi']];
+const KS=[['Âdem','Bakara 30-39','Allah Âdem’i yarattı ve meleklere secde emretti; İblis kibirlendi. Âdem hata edince tövbe etti, tövbesi kabul edildi.'],['Nûh','Hûd 25-48','Nûh asırlarca kavmini tevhide çağırdı; az kişi inandı. Gemiye binen müminler tufandan kurtuldu.'],['İbrâhim','Enbiyâ 51-70','İbrâhim putları kırarak kavmini düşündürdü. Ateşe atıldığında ateş ona serin ve selâmet oldu.'],['Yûsuf','Yûsuf sûresi','Kardeşlerinin kuyuya attığı Yûsuf, sabır ve iffetiyle Mısır’da yüksek makama geldi; aile yeniden bir araya geldi.'],['Mûsâ','Kasas 3-43','Mûsâ, Firavun’un zulmüne karşı elçi olarak gönderildi. Deniz yarıldı, İsrailoğulları kurtuldu.'],['Yûnus','Sâffât 139-148','Yûnus balığın karnında tövbe edip Allah’ı tesbih etti ve kurtuldu.'],['Eyyûb','Sâd 41-44','Eyyûb ağır hastalığa ve kayıplara sabretti; Allah ona sağlığını ve nimetlerini geri verdi.'],['Süleymân','Neml 15-44','Süleymân’a kuşlarla ve karıncalarla konuşma, rüzgârı yönetme gücü verildi; o hep şükretti.'],['Ashâb-ı Kehf','Kehf 9-26','İmanlarını korumak için mağaraya sığınan gençler yıllarca uyutuldu; uyandıklarında devir değişmişti.'],['Zülkarneyn','Kehf 83-98','Gittiği yerlerde adaletle hükmeden Zülkarneyn, Yecûc ve Mecûc’e karşı set yaptı ve bunu Rabbinin rahmetine bağladı.'],['Meryem','Meryem 16-34','İffetli Meryem’e Allah, Îsâ’yı müjdeledi. Îsâ daha beşikteyken konuştu.'],['Lokman','Lokman 12-19','Hikmet sahibi Lokman oğluna şirkten sakınmayı, namazı, iyiliği ve tevazuyu öğütledi.']];
+const SN=['Yemeğe besmele ile başlamak ve sağ elle yemek','Selâm vermek ve selâmı güler yüzle almak','Uyumadan önce abdest alıp sağ yanına yatmak','Misvak kullanmak veya dişleri fırçalamak','Eve girerken selâm vermek','Mescide sağ ayakla girip sol ayakla çıkmak','Tebessüm etmek','Hasta ziyaret etmek','Sabah ve akşam zikirlerini yapmak','Duha namazı kılmak','Pazartesi ve perşembe günleri oruç tutmak','Ayın 13, 14 ve 15. günlerinde oruç tutmak','Teheccüd veya vitir namazı kılmak','Yemekten sonra hamd etmek','Hapşırınca “Elhamdülillah”, duyan “Yerhamükellah” demek','Cuma günü gusül almak ve salâvat getirmek','Komşuya ikramda bulunmak','Misafire ikram etmek','Yolculuğa çıkarken dua etmek','İşlerde istişare etmek'];
+const ES=`Allah:Her şeyin ilâhı|Er-Rahmân:Çok merhametli|Er-Rahîm:Çok bağışlayan|El-Melik:Mülkün sahibi|El-Kuddûs:Her eksiklikten uzak|Es-Selâm:Selâmet veren|El-Mü’min:Güven veren|El-Müheymin:Her şeyi gözeten|El-Azîz:Galip ve güçlü|El-Cebbâr:Dilediğini yaptıran|El-Mütekebbir:Büyüklükte eşsiz|El-Hâlık:Yaratan|El-Bâri’:Yoktan var eden|El-Musavvir:Şekil veren|El-Gaffâr:Çok bağışlayan|El-Kahhâr:Her şeye galip|El-Vehhâb:Karşılıksız veren|Er-Razzâk:Rızık veren|El-Fettâh:Hayır kapılarını açan|El-Alîm:Her şeyi bilen|El-Kâbıd:Daraltan|El-Bâsıt:Genişleten|El-Hâfıd:Alçaltan|Er-Râfi’:Yükselten|El-Mu’ız:İzzet veren|El-Müzil:Zillete düşüren|Es-Semî’:Her şeyi işiten|El-Basîr:Her şeyi gören|El-Hakem:Hükmeden|El-Adl:Çok adaletli|El-Latîf:Lütuf sahibi|El-Habîr:Her şeyden haberdar|El-Halîm:Çok yumuşak, hemen cezalandırmayan|El-Azîm:Pek yüce|El-Gafûr:Çok örten ve bağışlayan|Eş-Şekûr:Az amele çok karşılık veren|El-Aliyy:Çok yüce|El-Kebîr:Pek büyük|El-Hafîz:Koruyan|El-Mukît:Güç ve rızık veren|El-Hasîb:Hesaba çeken|El-Celîl:Yüceliği tam|El-Kerîm:Çok cömert|Er-Rakîb:Gözeten|El-Mucîb:Duaya karşılık veren|El-Vâsi’:Geniş|El-Hakîm:Hikmet sahibi|El-Vedûd:Seven|El-Mecîd:Şanı yüce|El-Bâis:Dirilten|Eş-Şehîd:Her şeye şahit|El-Hak:Varlığı gerçek|El-Vekîl:Güvenilen vekil|El-Kaviyy:Çok güçlü|El-Metîn:Çok sağlam|El-Veliyy:Dost ve yardımcı|El-Hamîd:Çok övülen|El-Muhsî:Her şeyi sayan|El-Mubdi’:Başlatan|El-Mu’îd:Yeniden yaratan|El-Muhyî:Hayat veren|El-Mümît:Öldüren|El-Hayy:Daima diri|El-Kayyûm:Her şeyi ayakta tutan|El-Vâcid:Hiçbir şeyi eksik olmayan|El-Mâcid:Şanı büyük|El-Vâhid:Bir|Es-Samed:Hiçbir şeye muhtaç olmayan|El-Kâdir:Güç yetiren|El-Muktedir:Her şeye kudreti yeten|El-Mukaddim:Öne alan|El-Muahhir:Geri bırakan|El-Evvel:İlk|El-Âhir:Son|Ez-Zâhir:Delilleriyle açık|El-Bâtın:Zâtı gizli|El-Vâlî:Her şeyi yöneten|El-Müteâlî:Pek yüce|El-Berr:İyilik eden|Et-Tevvâb:Tövbeleri kabul eden|El-Müntakim:Adaletle cezalandıran|El-Afüvv:Çok affeden|Er-Raûf:Çok şefkatli|Mâlikü’l-Mülk:Mülkün gerçek sahibi|Zü’l-Celâli ve’l-İkrâm:Celâl ve ikram sahibi|El-Muksıt:Adaletle hükmeden|El-Câmi’:Bir araya getiren|El-Ganiyy:İhtiyaçsız|El-Muğnî:Zengin kılan|El-Mâni’:Engelleyen|Ed-Dârr:Zararı yaratan|En-Nâfi’:Fayda veren|En-Nûr:Nur veren|El-Hâdî:Hidayet veren|El-Bedî’:Eşsiz yaratan|El-Bâkî:Ebedî|El-Vâris:Her şeyin asıl sahibi|Er-Reşîd:Doğru yolu gösteren|Es-Sabûr:Çok sabırlı`.split('|').map(x=>x.split(':'));
+const tc=(h,t,src)=>`<article class="card gold"><p><b>${h}</b></p><p class="hs">${t}</p>${src?`<p class="src">${src}</p>`:''}</article>`;
+async function ay(ref,note){
+  try{
+    const d=(await(await fetch(`https://api.alquran.cloud/v1/ayah/${ref}/editions/quran-uthmani,${S.meal}`)).json()).data,a=d[0],s=a.surah.number;
+    const ar=a.numberInSurah==1&&s>1?strip(a.text):a.text;
+    return `<article class="card gold">${note?`<p><b>${note}</b></p>`:''}<span class="tag">${a.surah.englishName} · ${a.numberInSurah}. Ayet</span><p class="ar" style="font-size:${S.fs}px">${ar}</p><p class="ml">${d[1].text}</p><button class="lis" data-r="${s}:${a.numberInSurah}">▶ Dinle</button></article>`;
+  }catch(e){return '<p class="c">İçerik yüklenemedi. İnternet bağlantınızı kontrol edin.</p>'}
+}
+function day(id,arr,fn,title){
+  K[id]=()=>day(id,arr,fn,title);
+  const i=(DAY+(O[id]||0))%arr.length;
+  $('#'+id).innerHTML=`<div class="top" style="margin-bottom:6px"><b style="color:var(--gold)">${title}</b><button data-o="${id}">Başka göster</button></div><div class="c">${DATE}</div><div id="${id}b"><p class="c">Yükleniyor…</p></div>`;
+  Promise.resolve(fn(arr[i],i)).then(h=>{$('#'+id+'b').innerHTML=h});
+}
+const R={
+  muc:()=>day('mc',MUC,m=>ay(m[0],m[1]),'Günün Ayeti: Mucizeler'),
+  kd:()=>{day('kd1',KS,k=>tc(k[0]+' · '+k[1],k[2]),'Günün Kıssası');day('kd2',DUA,r=>ay(r,'Günün duası'),'Günün Duası')},
+  sd:()=>day('sd1',SIR,m=>ay(m[0],m[1]),'Günün Duası'),
+  esma:()=>{day('es1',ES,(e,i)=>tc((i+1)+'. '+e[0],e[1]),'Günün Esması');$('#es2').innerHTML=ES.map((e,i)=>`<div><b>${i+1}. ${e[0]}</b>${e[1]}</div>`).join('')},
+  sunnet:()=>day('sn',SN,t=>tc('Bugün şunu deneyin',t),'Günün Sünneti'),
+  hadis:()=>ay(((DAY*61)%6236)+1,'Günün ayeti').then(h=>{$('#ga').innerHTML=h})
+};
+document.body.addEventListener('click',e=>{
+  const b=e.target.closest('[data-o],[data-r]');if(!b)return;
+  if(b.dataset.o){O[b.dataset.o]=(O[b.dataset.o]||0)+1;K[b.dataset.o]()}
+  else{const [s,a]=b.dataset.r.split(':');cur=-1;mark();meta(`${nm(+s)} · ${a}. Ayet`);au.src=`https://everyayah.com/data/${REC[S.rec][1]}/${pad(s)}${pad(a)}.mp3`;au.play().catch(()=>{})}
+});
+const VN=[['İmsak','Fajr'],['Güneş','Sunrise'],['Öğle','Dhuhr'],['İkindi','Asr'],['Akşam','Maghrib'],['Yatsı','Isha']];
+function nextV(){
+  if(!VT)return;const now=new Date();
+  const v=VN.map(([a,b])=>{const [h,m]=VT[b].split(':'),d=new Date();d.setHours(+h,+m,0,0);return [a,d]});
+  let x=v.find(y=>y[1]>now);if(!x)x=[v[0][0],new Date(v[0][1].getTime()+864e5)];
+  const m=Math.round((x[1]-now)/6e4);
+  $('#nv').textContent=`Sıradaki vakit: ${x[0]} · ${Math.floor(m/60)} sa ${m%60} dk kaldı`;
+  document.querySelectorAll('.vr').forEach(r=>r.classList.toggle('nx',r.dataset.n==x[0]));
+}
+setInterval(nextV,3e4);
+
+/* Başlat */
+(async()=>{
+  labels();hadis();zshow();tab('quran');vakit(S.city);
+  try{SL=(await(await fetch('https://api.alquran.cloud/v1/surah')).json()).data;fillSures()}
+  catch(e){$('#ayahs').innerHTML='<p class="c">Sure listesi alınamadı. İnternet bağlantınızı kontrol edin.</p>';return}
+  load(S.sure);
+})();
+</script>
+</body>
+</html>
