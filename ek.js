@@ -58,16 +58,18 @@ mod('mucizeler',()=>{
 mod('esma',()=>{
   const Y={allah:['2:255'],errahman:['1:3'],errahim:['1:3'],elmelik:['59:23'],elkuddus:['59:23'],esselam:['59:23'],elmumin:['59:23'],elmuheymin:['59:23'],elaziz:['59:23'],elcebbar:['59:23'],elmutekebbir:['59:23'],elhalik:['59:24'],elbari:['59:24'],elmusavvir:['59:24'],elgaffar:['38:66'],elkahhar:['13:16'],elvehhab:['3:8'],errazzak:['51:58'],elfettah:['34:26'],elalim:['2:29'],essemi:['2:127'],elbasir:['17:1'],elhakim:['2:129'],elgafur:['2:173'],elhalim:['2:225'],elazim:['2:255'],elaliyy:['2:255'],elhafiz:['12:64'],elkerim:['82:6'],elvedud:['85:14'],elmecid:['85:15'],elhayy:['2:255'],elkayyum:['2:255'],essamed:['112:2'],elevvel:['57:3'],elahir:['57:3'],ezzahir:['57:3'],elbatin:['57:3'],ennur:['24:35'],ettevvab:['2:37'],elafuvv:['4:43'],errauf:['2:143'],ellatif:['6:103'],elhabir:['6:18'],elvahid:['13:16'],elhak:['22:6'],elvekil:['3:173'],elkaviyy:['22:40'],elveliyy:['42:9'],elhamid:['14:1'],elhadi:['22:54'],elbaki:['55:27'],elvaris:['15:23'],elmetin:['51:58'],elkadir:['2:20'],essehid:['22:17'],errakib:['4:1'],elmucib:['11:61'],elvasi:['2:115'],elkebir:['13:9'],essekur:['35:30']};
   const key=s=>norm(s).replace(/[^a-z]/g,'');
+  const esT=i=>{const t=window.IC&&IC.ESMA_T&&IC.ESMA_T[i];return t?`<details class="tfbox"><summary>📖 Tefsir ve açıklama</summary><p>${E(t)}</p><p class="small">${E(IC.ESMA_NOT||'')}</p></details>`:''};
   R.esma=()=>{
     day('es1',ES,async(e,i)=>{
       const b=ebced(AR99[i]);
       let h=`<article class="card gold"><p><b>${i+1}. ${E(e[0])}</b></p><p class="ab">${AR99[i]}</p><p class="hs">${E(e[1])}</p><p class="ex" dir="ltr">Ebced: ${b.p.map(x=>x+'='+AB[x]).join(' + ')} = <b>${b.t}</b></p><p class="ex">Bu ismin ebced değeri <b>${b.t}</b>’dir. Geleneksel anlatımda ebced, zikir sayısını belirlemek için kullanılır. Bu bir gelenek ve yorum meselesidir; âyet veya sahih hadisle sabit bir hüküm değildir.${AR99[i].includes(' ')?' Birleşik isimlerde değer, hesap yöntemine göre değişebilir.':''}</p></article>`;
       const r=Y[key(e[0])];
+      h+=esT(i);
       if(r)h+=await ay(r[0],'Kur’an’daki yeri: '+r.join(', '));
       return h;
     },'Günün Esması');
     q('#es3').innerHTML=EBC;
-    q('#es2').innerHTML=ES.map((e,i)=>`<div><b>${i+1}. ${E(e[0])}</b>${E(e[1])} · ${ebced(AR99[i]).t}</div>`).join('');
+    q('#es2').innerHTML=ES.map((e,i)=>`<div><b>${i+1}. ${E(e[0])}</b>${E(e[1])} · ${ebced(AR99[i]).t}${esT(i)}</div>`).join('');
   };
 });
 
@@ -88,9 +90,11 @@ mod('ilmihal',()=>{
 let TSUB='pey';
 mod('tarih',()=>{
   const P=s=>String(s==null?'':s).split('\n\n').map(x=>'<p>'+E(x)+'</p>').join('');
-  const sub={pey:'Peygamberler',sah:'Sahâbe',alim:'Âlimler',olay:'Olaylar'};
+  const sub={pey:'Peygamberler',siy:'Siyer',kis:'Kıssalar',sah:'Sahâbe',alim:'Âlimler',olay:'Olaylar'};
   const body=()=>{
     if(TSUB=='pey')return `<p class="small">${E(IC.PEY_NOT)}</p>`+IC.PEY.map(p=>`<details><summary>${E(p.ad)}</summary>${P(p.o)}<div class="it">${chip('ayet')}<b>Kur’an’da:</b> ${E(p.ay)}</div><div class="it"><b>Ders:</b> ${E(p.d)}</div>${p.k?`<p class="small">Kaynak: ${E(p.k)}</p>`:''}</details>`).join('');
+    if(TSUB=='siy')return `<p class="small">${E(IC.SIYER_NOT||'')}</p>`+(IC.SIYER||[]).map(p=>`<details><summary>${E(p.ad)}</summary>${P(p.o)}${p.k?`<p class="small">Kaynak: ${E(p.k)}</p>`:''}</details>`).join('');
+    if(TSUB=='kis')return `<p class="small">${E(IC.KISSA_NOT||'')}</p>`+(IC.KISSA||[]).map(p=>`<details><summary>${E(p.ad)}</summary>${P(p.o)}<div class="it">${chip('ayet')}<b>Kur’an’da:</b> ${E(p.ay)}</div><div class="it"><b>Ders:</b> ${E(p.d)}</div>${p.k?`<p class="small">Kaynak: ${E(p.k)}</p>`:''}</details>`).join('');
     if(TSUB=='sah')return `<p class="small">${E(IC.SAH_NOT)}</p>`+IC.SAH.map(p=>`<details><summary>${E(p.ad)}</summary>${P(p.o)}${p.k?`<p class="small">Kaynak: ${E(p.k)}</p>`:''}</details>`).join('');
     if(TSUB=='alim')return `<p class="small">${E(IC.ALIM_NOT)}</p>`+IC.ALIM.map(p=>`<details><summary>${E(p.ad)} (${E(p.y)})</summary>${P(p.o)}${p.k?`<p class="small">Kaynak: ${E(p.k)}</p>`:''}</details>`).join('');
     return `<p class="small">${E(IC.OLAY_NOT)}</p>`+IC.OLAY.map(p=>`<details><summary>${E(p.y)} · ${E(p.ad)}</summary><p>${chip('tarih')}</p>${P(p.t)}${p.k?`<p class="small">Kaynak: ${E(p.k)}</p>`:''}</details>`).join('');
@@ -111,6 +115,9 @@ mod('ara',()=>{
     IC.ILM.forEach(x=>x.k.forEach(k=>c.push({k:'ilmihal',t:'İlmihal · '+x.b+' · '+k.h,b:k.t,s:x.s})));
     IC.PEY.forEach(p=>c.push({k:'tarih',t:'Peygamber · '+p.ad,b:p.o+' '+p.d,s:p.ay}));
     IC.SAH.forEach(p=>c.push({k:'tarih',t:'Sahâbe · '+p.ad,b:p.o,s:''}));
+    (IC.SIYER||[]).forEach(p=>c.push({k:'tarih',t:'Siyer · '+p.ad,b:p.o,s:p.k||''}));
+    (IC.KISSA||[]).forEach(p=>c.push({k:'tarih',t:'Kıssa · '+p.ad,b:p.o,s:p.ay}));
+    (IC.ESMA_T||[]).forEach((t,i)=>c.push({k:'tefsir',t:'Esma tefsiri · '+((ES[i]||[])[0]||i+1),b:t,s:''}));
     IC.ALIM.forEach(p=>c.push({k:'tarih',t:'Âlim · '+p.ad,b:p.o,s:p.y}));
     IC.OLAY.forEach(p=>c.push({k:'tarih',t:'Olay · '+p.y+' '+p.ad,b:p.t,s:''}));
     MUC.forEach(m=>c.push({k:'bilim',t:'Mucize · '+m[1],b:m[2],s:m[0]}));
