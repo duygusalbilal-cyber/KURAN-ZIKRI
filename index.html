@@ -14,12 +14,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#072a1d;--card:#0f5a3c;--gold:#f5c04a;--ln:#1da566;--tx:#eafff3}
+:root{--bg:#072a1d;--card:#0f5a3c;--gold:#efbd5a;--ln:#1da566;--tx:#eafff3}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:var(--tx);font:16px/1.5 system-ui,-apple-system,sans-serif;background:linear-gradient(#0a2f22,#0f5a3c 45%,#0d4a33);padding:env(safe-area-inset-top) 0 110px}
 [hidden]{display:none!important}
 header{display:flex;gap:12px;align-items:center;padding:14px 16px 6px}
-.logo{width:44px;height:44px;border:3px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:24px}
+.logo{width:48px;height:48px;border:3px solid var(--gold);border-radius:50%;object-fit:cover;background:var(--card)}
 h1{margin:0;font-size:24px;color:var(--gold)}
 nav{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px 12px;border-bottom:2px solid var(--gold);background:#0a2f22}
 button,select,input{font:inherit;color:var(--tx);background:#145a3d;border:1.5px solid var(--ln);border-radius:14px;padding:10px 14px;max-width:100%}
@@ -47,9 +47,10 @@ main{padding:14px 16px;max-width:760px;margin:auto}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold)}
 .vr.nx{color:var(--gold);font-weight:700}.es{display:grid;grid-template-columns:1fr 1fr;gap:8px}.es div{background:#0b3d2a;border-radius:12px;padding:8px 10px;font-size:14px}.es b{color:var(--gold);display:block}
 </style>
+<link rel="stylesheet" href="ek.css">
 </head>
 <body>
-<header><div class="logo">☪</div><h1>ZİKR-İ FURKAN</h1></header>
+<header><img class="logo" src="logo.png" alt="Zikr-i Furkan" width="48" height="48"><h1>ZİKR-İ FURKAN</h1></header>
 <nav id="tabs"></nav>
 <main>
 <section id="p-quran">
@@ -238,7 +239,7 @@ async function ay(ref,note,x){
   try{
     const d=(await(await fetch(`https://api.alquran.cloud/v1/ayah/${ref}/editions/quran-uthmani,${S.meal}`)).json()).data,a=d[0],s=a.surah.number;
     const ar=a.numberInSurah==1&&s>1?strip(a.text):a.text;
-    return `<article class="card gold">${note?`<p><b>${note}</b></p>`:''}<span class="tag">${a.surah.englishName} · ${a.numberInSurah}. Ayet</span><p class="ar" style="font-size:${S.fs}px">${ar}</p><p class="tl">${okunus(ar)}</p><p class="ml">${d[1].text}</p>${x?`<p class="ex"><b>Bilimsel bakış:</b> ${x}</p>`:''}<button class="lis" data-r="${s}:${a.numberInSurah}">▶ Dinle</button></article>`;
+    return `<article class="card gold">${note?`<p><b>${note}</b></p>`:''}<span class="kt k-ayet">Ayet</span><span class="tag">${a.surah.englishName} · ${a.numberInSurah}. Ayet</span><p class="ar" style="font-size:${S.fs}px">${ar}</p><p class="tl">${okunus(ar)}</p><p class="ml">${d[1].text}</p>${x?`<p class="ex"><b>Bilimsel bakış:</b> ${x}</p>`:''}<button class="lis" data-r="${s}:${a.numberInSurah}">▶ Dinle</button></article>`;
   }catch(e){return '<p class="c">İçerik yüklenemedi. İnternet bağlantınızı kontrol edin.</p>'}
 }
 function day(id,arr,fn,title){
@@ -320,7 +321,7 @@ const DD=[
 {t:'Uykuya girerken',s:'Buhârî, Daavât, 7',a:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',o:'Bismikellâhümme emûtü ve ahyâ.',m:'Allah’ım! Senin adınla ölür (uyur) ve dirilirim (uyanırım).',e:'Yatmadan önce okunur.'}];
 const DALL=DD.flatMap((d,i)=>[DUA[i],d]).concat(DUA.slice(DD.length));
 const SIRX=[...SIR.slice(0,2),DD[1],...SIR.slice(2,4),DD[2],...SIR.slice(4)];
-const dd=r=>`<article class="card gold"><p><b>${r.t}</b></p><span class="tag">${r.s}</span><p class="ar" style="font-size:${S.fs}px">${r.a}</p><p class="tl">${r.o}</p><p class="ml">${r.m}</p><p class="ex">${r.e}</p></article>`;
+const dd=r=>`<article class="card gold"><p><b>${r.t}</b></p><span class="kt k-hadis">Hadis</span>${window.zfGr?zfGr(r.g):''}<span class="tag">${r.s}</span><p class="ar" style="font-size:${S.fs}px">${r.a}</p><p class="tl">${r.o}</p><p class="ml">${r.m}</p><p class="ex">${r.e}</p></article>`;
 const dr=r=>typeof r=='string'?ay(r,'Kur’an’dan dua'):dd(r);
 const sx=m=>Array.isArray(m)?ay(m[0],m[1]):dd(m);
 /* Havas ilmi geleneği */
@@ -362,5 +363,7 @@ setInterval(nextV,3e4);
   load(S.sure);
 })();
 </script>
+<script src="icerik.js"></script>
+<script src="ek.js"></script>
 </body>
 </html>
