@@ -13,7 +13,7 @@ jobs:
       - name: Web dosyalarini www klasorune kopyala
         run: |
           mkdir -p www
-          cp index.html ek.js ek.css icerik.js tefsir.js tarih2.js icerik2.js esma2.js sw.js manifest.json icon.png icon-512.png gizlilik.html www/
+          for f in index.html ek.js ek.css icerik.js tefsir.js tarih2.js icerik2.js esma2.js sw.js manifest.json icon.png icon-512.png gizlilik.html; do [ -f "$f" ] && cp "$f" www/ || echo "eksik: $f"; done
       - run: npx cap add android
       - run: npx cap sync android
       - name: Debug APK derle
