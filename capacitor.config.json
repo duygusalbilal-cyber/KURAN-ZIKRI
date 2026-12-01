@@ -1,0 +1,7 @@
+{
+  "appId": "com.zikrifurkan.app",
+  "appName": "Zikr-i Furkan",
+  "webDir": "www",
+  "backgroundColor": "#072a1d",
+  "android": { "allowMixedContent": false }
+}
