@@ -1,0 +1,26 @@
+{
+  "name": "Zikr-i Furkan",
+  "short_name": "Zikr-i Furkan",
+  "description": "Kur'an-ı Kerim, günlük hadis, dua, esma, zikir ve namaz vakitleri",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "tr",
+  "background_color": "#072a1d",
+  "theme_color": "#072a1d",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
