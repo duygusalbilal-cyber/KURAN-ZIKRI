@@ -132,7 +132,7 @@ function render(n){
 }
 $('#ayahs').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.p!=null)play(+d.p);
+  if(d.p!=null)play(+d.p,+d.p==0);
   if(d.b!=null){const a=A[+d.b].n;S.bm=isB(S.sure,a)?S.bm.filter(x=>!(x[0]==S.sure&&x[1]==a)):[...S.bm,[S.sure,a]];save();b.textContent=isB(S.sure,a)?'★':'☆'}
   if(d.c!=null){const a=A[+d.c];navigator.clipboard?.writeText(`${a.ar}\n${a.mn}\n— ${nm(S.sure)}, ${a.n}`);b.textContent='Kopyalandı';setTimeout(()=>b.textContent='Kopyala',1200)}
 };
@@ -154,18 +154,22 @@ const fz=d=>{S.fs=Math.min(64,Math.max(20,S.fs+d));save();document.querySelector
 $('#fm').onclick=()=>fz(-4);$('#fp').onclick=()=>fz(4);
 
 /* Ses */
-let ph=0;/* 0 normal, 1 eûzü, 2 besmele */
+let ph=0,EUZ=false,wd=0;/* 0 normal, 1 eûzü, 2 besmele */
+fetch('euzu.mp3',{method:'HEAD'}).then(r=>{EUZ=r.ok}).catch(()=>{});
 function euzuTTS(){
   try{const u=new SpeechSynthesisUtterance('أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ');u.lang='ar-SA';u.rate=.8;
     u.onend=u.onerror=()=>{if(ph==1)besmele()};speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){besmele()}
 }
 function besmele(){
+  clearTimeout(wd);
   if(S.sure==1||S.sure==9||ph==0){ph=0;play(0);return}
   ph=2;au.src=`https://everyayah.com/data/${REC[S.rec][1]}/001001.mp3`;au.playbackRate=+$('#spd').value;au.play().catch(()=>{});
 }
 function intro(){
   stop();ph=1;cur=-1;$('#np').textContent='Eûzü ve Besmele';meta('Eûzü ve Besmele');
-  au.src='euzu.mp3';au.playbackRate=1;au.play().catch(()=>{});/* euzu.mp3 yoksa onerror -> cihaz sesi */
+  clearTimeout(wd);wd=setTimeout(()=>{if(ph==1)besmele()},9000);
+  if(EUZ){au.src='euzu.mp3';au.playbackRate=1;au.play().catch(()=>besmele())}
+  else euzuTTS();/* dokunuş anında başlatılır (iOS izni) */
 }
 function play(i,withIntro){
   if(i>=A.length&&cur>=0&&S.sure<114){load(S.sure+1).then(()=>play(0,true));return}
@@ -174,7 +178,7 @@ function play(i,withIntro){
   cur=i;au.src=`https://everyayah.com/data/${REC[S.rec][1]}/${pad(S.sure)}${pad(A[i].n)}.mp3`;
   au.playbackRate=+$('#spd').value;au.play().catch(()=>{});mark();meta();
 }
-function stop(){ph=0;try{speechSynthesis.cancel()}catch(e){}au.pause();cur=-1;mark()}
+function stop(){clearTimeout(wd);ph=0;try{speechSynthesis.cancel()}catch(e){}au.pause();cur=-1;mark()}
 function mark(){
   document.querySelectorAll('.card').forEach((c,i)=>c.classList.toggle('on',i==cur));
   $('#pp').textContent=au.paused?'▶':'⏸';

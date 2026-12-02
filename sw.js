@@ -1,5 +1,5 @@
 /* Zikr-i Furkan service worker: uygulama kabuğu, ziyaret edilen içerik ve indirilen sesler çevrimdışı açılır. */
-const V='zf-v11',SHELL=['./','index.html','icerik.js','tefsir.js','tarih2.js','icerik2.js','esma2.js','ek.js','ek.css','manifest.json','icon.png','icon-512.png'];
+const V='zf-v12',SHELL=['./','index.html','icerik.js','tefsir.js','tarih2.js','icerik2.js','esma2.js','ek.js','ek.css','manifest.json','icon.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>/^zf-v\d+$/.test(k)&&k!=V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
