@@ -128,7 +128,7 @@ async function load(n){
   }catch(e){$('#ayahs').innerHTML='<p class="c">Sure yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.</p>'}
 }
 function render(n){
-  $('#ayahs').innerHTML='<div class="bis eu">أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</div><div class="eut">Eûzü billâhi mineşşeytânirracîm</div>'+(n>1&&n!=9?'<div class="bis">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>':'')+A.map((a,i)=>`<article class="card" id="a${i}"><div class="top"><span class="tag">${nm(n)} · ${a.n}. Ayet</span><span class="row"><button data-b="${i}">${isB(n,a.n)?'★':'☆'}</button><button data-c="${i}">Kopyala</button><button class="lis" data-p="${i}">▶ Dinle</button></span></div><p class="ar" style="font-size:${S.fs}px">${a.ar}</p><p class="tl" ${S.t?'':'hidden'}>${a.tr}</p><p class="ml" ${S.m?'':'hidden'}>${a.mn}</p></article>`).join('');
+  $('#ayahs').innerHTML='<div class="bis eu">أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</div><div class="eut">Eûzü billâhi mineşşeytânirracîm</div><div class="eut" style="margin-top:-4px;font-style:italic">Kovulmuş şeytanın şerrinden Allah’a sığınırım.</div>'+(n>1&&n!=9?'<div class="bis">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>':'')+A.map((a,i)=>`<article class="card" id="a${i}"><div class="top"><span class="tag">${nm(n)} · ${a.n}. Ayet</span><span class="row"><button data-b="${i}">${isB(n,a.n)?'★':'☆'}</button><button data-c="${i}">Kopyala</button><button class="lis" data-p="${i}">▶ Dinle</button></span></div><p class="ar" style="font-size:${S.fs}px">${a.ar}</p><p class="tl" ${S.t?'':'hidden'}>${a.tr}</p><p class="ml" ${S.m?'':'hidden'}>${a.mn}</p></article>`).join('');
 }
 $('#ayahs').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
