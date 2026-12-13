@@ -1,0 +1,140 @@
+/* Zikr-i Furkan — mobil uyum katmanı (mobil.css)
+   Sadece görünümü düzenler; içerik ve özelliklere dokunmaz. En son yüklenir. */
+
+/* ---------- genel: taşmaları önle ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+main{overflow-wrap:anywhere;word-break:normal}
+img,video,iframe{max-width:100%;height:auto}
+select,input,textarea{min-width:0;max-width:100%}
+select{text-overflow:ellipsis}
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:active{transform:scale(.97)}
+.ar{overflow-wrap:break-word}
+
+/* ---------- Bölümler menüsü (☰) ---------- */
+header{position:relative}
+#mbtn{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border-color:var(--gold);font-weight:700;padding:8px 12px;min-height:40px;border-radius:12px}
+#msheet{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#msheet[hidden]{display:none!important}
+#msheet .sh{background:var(--card);border-top:2px solid var(--gold);border-radius:22px 22px 0 0;padding:10px 14px calc(16px + env(safe-area-inset-bottom));max-height:82vh;overflow-y:auto;animation:shUp .22s ease-out}
+@keyframes shUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#msheet .hd{display:flex;align-items:center;justify-content:space-between;margin:2px 0 10px}
+#msheet .hd b{color:var(--gold);font-size:18px}
+#msheet .grip{width:44px;height:5px;border-radius:3px;background:var(--ln);margin:0 auto 10px;opacity:.7}
+#msheet .gr2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#msheet .gr2 button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 4px;min-height:78px;font-size:13px;font-weight:600;line-height:1.2;text-align:center;border-radius:16px;background:var(--deep)}
+#msheet .gr2 button .ic{font-size:24px;line-height:1}
+#msheet .gr2 button.on{background:var(--gold);color:#072a1d;border-color:var(--gold)}
+
+/* ---------- yukarı çık düğmesi ---------- */
+#totop{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;border:2px solid var(--gold);background:var(--deep);color:var(--gold);font-size:20px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+body.has-bar #totop{bottom:calc(var(--barh,120px) + 12px)}
+
+/* ---------- telefon ---------- */
+@media (max-width:700px){
+  body{font-size:16px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  body.has-bar{padding-bottom:calc(var(--barh,120px) + 16px)}
+
+  /* üst başlık */
+  header{padding:calc(10px + env(safe-area-inset-top)) 14px 6px;gap:10px}
+  body{padding-top:0}
+  .logo{width:38px;height:38px;border-width:2px}
+  h1{font-size:19px;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* sekme çubuğu: yatay kaydırmalı, kenarlarda solma */
+  nav{gap:6px;padding:8px 12px 10px;scroll-snap-type:x proximity;scroll-padding:0 12px;
+      -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent);
+              mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent)}
+  nav button{font-size:14px;padding:7px 12px;min-height:38px;border-radius:20px;scroll-snap-align:start}
+
+  main{padding:12px 12px 8px}
+  .card{padding:14px;border-radius:18px;margin-bottom:12px}
+  details{padding:2px 12px;border-radius:16px}
+  summary{font-size:16px;padding:11px 0}
+
+  /* Kur'an kontrol paneli */
+  #p-quran .stack{gap:8px}
+  #p-quran .stack>input,#p-quran .stack>select{width:100%}
+  #p-quran .stack .row{display:grid;grid-template-columns:1fr 1fr 56px 56px;gap:6px}
+  #p-quran .stack .row button{padding:8px 6px;font-size:14px;white-space:nowrap}
+  #p-quran .stack .row>*:nth-child(n+5){grid-column:1/-1}
+  #p-quran .stack>button,#p-quran .stack>div>button{width:100%}
+
+  /* ayet kartları */
+  .card .top{align-items:flex-start}
+  .card .top>.row{gap:6px;margin-left:auto}
+  .card .top .row button{padding:6px 10px;min-height:36px;font-size:14px;border-radius:12px}
+  .tag{font-size:13px;padding:3px 10px}
+  .ar{line-height:2.15;margin:10px 0 6px}
+  .tl{font-size:15px}
+  .ml{font-size:16px;line-height:1.55}
+  .bis{font-size:26px;margin:4px 0 12px}
+  .eu{font-size:22px}
+  .ab{font-size:36px}
+  .hs{font-size:18px}
+  .ex,.bl{font-size:15px;padding:10px}
+  .act{gap:6px}
+  .act button{flex:1 1 auto}
+
+  /* alt oynatıcı çubuğu: tek satır, kompakt */
+  #bar{padding:6px 10px calc(8px + env(safe-area-inset-bottom));gap:6px;flex-wrap:wrap;
+       -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  #np{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  #bar button{min-height:42px;padding:6px 12px;font-size:18px;border-radius:12px}
+  #bar #lp{font-size:13px;padding:6px 10px}
+  #bar select{padding:6px 8px;min-height:42px;font-size:14px;width:auto}
+
+  /* zikir */
+  #p-zikir .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #p-zikir .row select{width:100%}
+  .big{width:min(68vw,240px);height:min(68vw,240px);font-size:clamp(48px,16vw,72px)}
+
+  /* vakitler */
+  #p-vakit .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #p-vakit .row #city{grid-column:1/-1;width:100%}
+  .vr{font-size:17px;padding:11px 2px}
+
+  /* esma / genel ızgaralar */
+  .es{grid-template-columns:1fr}
+  .row2{gap:8px}
+  .row2 input[type=number]{width:96px}
+  .row2 input[type=time]{width:124px}
+  .chips{gap:6px}
+  .chips button{padding:7px 12px;font-size:14px;min-height:40px}
+  .sg{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
+
+  /* arama ve form alanları */
+  #p-ara input,#p-ara select,#p-ayar select{width:100%}
+}
+
+/* küçük telefonlar */
+@media (max-width:345px){
+  h1{font-size:17px}
+  #mbtn .tx{display:none}
+  #msheet .gr2{grid-template-columns:repeat(2,1fr)}
+  #p-quran .stack .row{grid-template-columns:1fr 1fr 50px 50px}
+  .card .top .row button{padding:6px 8px;font-size:13px}
+  #bar{gap:4px;padding-left:6px;padding-right:6px}
+  #bar button{padding:6px 9px;font-size:16px}
+  #bar #lp{padding:6px 7px;font-size:12px}
+  #bar select{padding:6px 4px;font-size:13px}
+}
+
+/* yatay telefon */
+@media (max-height:500px) and (orientation:landscape){
+  .big{width:150px;height:150px;font-size:48px;margin:8px auto}
+  #msheet .gr2{grid-template-columns:repeat(5,1fr)}
+}
+
+/* masaüstünde ☰ yine çalışır ama daha sade */
+@media (min-width:701px){
+  #msheet{justify-content:center;align-items:center}
+  #msheet .sh{border-radius:22px;border:2px solid var(--gold);width:min(560px,92vw)}
+  #msheet .gr2{grid-template-columns:repeat(4,1fr)}
+}
+
+@media (prefers-reduced-motion:reduce){#msheet .sh{animation:none}button:active{transform:none}}
