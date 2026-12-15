@@ -72,6 +72,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <section id="p-muc" hidden><div id="mc"></div><p class="c">Bu açıklamalar ayetlerle bilimsel bulguları ilişkilendiren yorumlardır; kesin bilimsel kanıt değil, düşünmeye çağıran okumalardır. Müfessirlerin görüşleri farklı olabilir.</p></section>
 <section id="p-kd" hidden><div id="kd1"></div><div id="kd2"></div></section>
 <section id="p-sd" hidden><p class="c">Fazileti hadis ve rivayetlerde bilinen dualar ve ayetler. Altta Havas ilmi geleneğinden zikirler yer alır.</p><div id="sd1"></div><div id="sd2" style="margin-top:18px"></div></section>
+<section id="p-duakitap" hidden></section>
 <section id="p-esma" hidden><div id="es1"></div><div id="es3"></div><div class="es" id="es2"></div></section>
 <section id="p-sunnet" hidden><div id="sn"></div></section>
 <section id="p-hadis" hidden>
@@ -108,7 +109,7 @@ let SL=[],A=[],cur=-1,loop=0,DAY=Math.floor((Date.now()-new Date().getTimezoneOf
 const au=$('#au');
 
 /* Sekmeler */
-const T=[['quran','📖 Kur’an'],['muc','🌌 Mucizeler'],['kd','📜 Kıssalar & Dualar'],['sd','🤲 Sırlı Dualar'],['esma','✨ Esma'],['sunnet','🌿 Sünnet'],['hadis','📚 Hadis'],['zikir','📿 Zikir'],['vakit','🌙 Vakitler'],['yer','⭐ Yer İmleri']];
+const T=[['quran','📖 Kur’an'],['muc','🌌 Mucizeler'],['kd','📜 Kıssalar & Dualar'],['sd','🤲 Sırlı Dualar'],['duakitap','📗 Dua ve Havâs'],['esma','✨ Esma'],['sunnet','🌿 Sünnet'],['hadis','📚 Hadis'],['zikir','📿 Zikir'],['vakit','🌙 Vakitler'],['yer','⭐ Yer İmleri']];
 $('#tabs').innerHTML=T.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
 function tab(id){T.forEach(t=>{$('#p-'+t[0]).hidden=t[0]!=id});document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==id));$('#bar').hidden=id!='quran';if(id=='yer')bmList();if(R[id])R[id]()}
 $('#tabs').onclick=e=>{if(e.target.dataset.t)tab(e.target.dataset.t)};
@@ -742,7 +743,7 @@ setInterval(nextV,3e4);
   <div class="dk-row" id="dk-quick"></div>
   <div class="dk-row"><select aria-label="Dua bölümü"></select><input type="search" placeholder="Tüm kitapta ara…" aria-label="Dua veya konu ara"></div>
   <div id="dk-body" class="dk-rule"></div>`;
-  document.getElementById('p-sd').prepend(root);
+  document.getElementById('p-duakitap').append(root);
   const find=s=>root.querySelector(s), body=find('#dk-body'),quick=find('#dk-quick'),category=find('select'),search=find('input');
   const normalize=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\p{M}ـ’‘'\s-]/gu,'').replace(/ı/g,'i');
   const index=pages.map(p=>normalize(p.join(' ')));
