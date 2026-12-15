@@ -374,242 +374,485 @@ setInterval(nextV,3e4);
 <script src="ek.js"></script>
 <script src="mobil.js"></script>
 <script>
-/* Dua kitaplığı — metinler yalnızca okuyucu açıldığında istenir. */
+/* Dua kitabı • Tüm okuma metinleri uygulama içinde. */
 ;(()=>{
-  const books = [
-    ['Nevevî · el-Ezkâr', '0700', '0676Nawawi.Adhkar.JK001249-ara1', 'الأذكار', 'Zikirler. Gündelik ibadetler, yolculuk, hastalık ve insan ilişkileri için rivayetler ve Nevevî’nin açıklamaları.'],
-    ['İbnü’s-Sünnî · Amelü’l-yevm ve’l-leyle', '0375', '0364IbnSunniDinawari.CamalYawmWaLayl.JK000943-ara1', 'عمل اليوم والليلة', 'Gündüz ve gece yapılacak işler. Uyanıştan uykuya kadar farklı durumlarda söylenen sözleri rivayet zincirleriyle derler.'],
-    ['Taberânî · Kitâbü’d-Duâ', '0375', '0360Tabarani.Duca.JK000675-ara1', 'كتاب الدعاء', 'Dua kitabı. Dua adabı, Allah’a sığınma ve farklı vesilelerle yapılan yakarışlar. Bir duanın farklı rivayetleri bulunabilir.']
+  const pages=[
+    ...DD.slice(0,7).map(({t,a,o,m,s,e},i)=>[
+      ['Tövbe','İsm-i Âzam','İsm-i Âzam','Hacet','Tövbe','Korunma','Hacet'][i],
+      [t,'Enes rivayeti • Mennân','Büreyde rivayeti • Ehad ve Samed'][i]||t,
+      a,o,m,({1:'Ebû Dâvûd 1495',2:'Ebû Dâvûd 1493'})[i]||s,e
+    ]),
+["İsm-i Âzam", "Hayy ve Kayyûm", "يا حي يا قيوم برحمتك أستغيث", "Yâ Hayyü yâ Kayyûm, bi-rahmetike estegîs.", "Ey daima diri ve her şeyi ayakta tutan, rahmetinden yardım istiyorum.", "Tirmizî 3524", "Sıkıntı anındaki bu yakarışta geçen iki isim İsm-i Âzam tartışmalarında da anılır."],
+["Rızık", "Borç ve helâl kazanç", "اللهم اكفني بحلالك عن حرامك وأغنني بفضلك عمن سواك", "Allâhümmekfinî bi-halâlike an harâmike ve ağninî bi-fadlike ammen sivâk.", "Allah’ım, helâlinle beni haramdan uzak tut. Lütfunla beni başkasına muhtaç etme.", "Tirmizî 3563", "Hz. Ali’nin borcunu ödemekte zorlanan birine öğrettiği duadır."],
+["Hacet", "Zor işi kolaylaştırmak", "اللهم لا سهل إلا ما جعلته سهلا وأنت تجعل الحزن إذا شئت سهلا", "Allâhümme lâ sehle illâ mâ cealtehû sehlâ ve ente tec‘alül-hazne izâ şi’te sehlâ.", "Allah’ım, senin kolaylaştırdığından başka kolay yoktur. Dilersen sarp olanı kolay kılarsın.", "İbn Hibbân 974", "Hazn sözü engebeli yeri anlatır. Burada güçlük için kullanılır."],
+["Hacet", "Bir işin hayrını istemek", "اللهم إني أستخيرك بعلمك وأستقدرك بقدرتك وأسألك من فضلك العظيم", "Allâhümme innî estehîruke bi-ilmike ve estakdiruke bi-kudretike ve es’elüke min fadlikel-azîm.", "Allah’ım, ilminle hayırlısını seçmeni, kudretinle bana güç vermeni diler ve büyük lütfundan isterim.", "Buhârî 1166", "İstihare duasının girişidir. Rivayette farz dışında iki rekât namazın ardından dua anlatılır."],
+["Hacet", "Sonuca razı olmak", "واقدر لي الخير حيث كان ثم أرضني به", "Vakdür liyel-hayra haysü kâne sümme ardınî bih.", "Hayır nerede ise onu bana nasip et, sonra gönlümü onunla hoşnut kıl.", "Buhârî 1166", "İstiharenin sonundaki dilek, tek bir seçeneğe saplanmamayı öğretir."],
+["Salavat", "Salât-ı İbrâhîmiyye", "اللهم صل على محمد وعلى آل محمد كما صليت على إبراهيم وعلى آل إبراهيم إنك حميد مجيد", "Allâhümme salli alâ Muhammedin ve alâ âli Muhammed kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm inneke hamîdün mecîd.", "Allah’ım, İbrahim ve ailesine salât ettiğin gibi Muhammed ve ailesine de salât et. Sen övülmeye lâyık ve yücesin.", "Buhârî 3370", "Sahâbenin nasıl salât edecekleri sorusuna verilen cevabın ilk bölümüdür."],
+["Salavat", "Bereket dileği", "اللهم بارك على محمد وعلى آل محمد كما باركت على إبراهيم وعلى آل إبراهيم إنك حميد مجيد", "Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm inneke hamîdün mecîd.", "Allah’ım, İbrahim ve ailesine bereket verdiğin gibi Muhammed ve ailesine de bereket ver. Sen övülmeye lâyık ve yücesin.", "Buhârî 3370", "İbrâhîmiyye salavatının bereket isteyen ikinci bölümüdür."],
+["Salavat", "Peygamber’in ailesi", "اللهم صل على محمد وأزواجه وذريته كما صليت على آل إبراهيم", "Allâhümme salli alâ Muhammedin ve ezvâcihî ve zürriyyetihî kemâ salleyte alâ âli İbrâhîm.", "Allah’ım, İbrahim ailesine salât ettiğin gibi Muhammed’e, eşlerine ve nesline salât et.", "Buhârî 3369", "Ebû Humeyd rivayetinde eşler ve çocuklar açıkça anılır."],
+["Salavat", "Ezanın ardından", "اللهم رب هذه الدعوة التامة والصلاة القائمة آت محمدا الوسيلة والفضيلة وابعثه مقاما محمودا الذي وعدته", "Allâhümme rabbe hâzihid-da‘vetit-tâmmeti ves-salâtil-kâime âti Muhammedenil-vesîlete vel-fadîle veb‘ashü makâmen mahmûdenillezî vaadteh.", "Bu eksiksiz çağrının ve kılınacak namazın Rabbi, Muhammed’e vesileyi ve üstünlüğü ver. Onu vadettiğin övgü makamına yükselt.", "Buhârî 614", "Ezandan sonra okuyan için şefaat müjdesi nakledilir."],
+["Korunma", "Çocukları nazardan koruma", "أعيذكما بكلمات الله التامة من كل شيطان وهامة ومن كل عين لامة", "Üîzükümâ bi-kelimâtillâhit-tâmmeti min külli şeytânin ve hâmmetin ve min külli aynin lâmme.", "İkinizi her şeytandan, zararlı canlıdan ve kem gözden Allah’ın eksiksiz sözlerine emanet ederim.", "Buhârî 3371", "Hasan ile Hüseyin için okunduğu aktarılır. Hitap iki çocuk içindir."],
+["Şifa", "Hasta ziyareti", "أسأل الله العظيم رب العرش العظيم أن يشفيك", "Es’elullâhel-azîm rabbel-arşil-azîm en yeşfiyek.", "Büyük arşın Rabbi yüce Allah’tan sana şifa vermesini diliyorum.", "Ebû Dâvûd 3106", "Hasta ziyaretinde yedi defa söylenmesi rivayet edilir. Tıbbî bakım sürdürülmelidir."],
+["Şifa", "Ağrı anında", "أعوذ بالله وقدرته من شر ما أجد وأحاذر", "Eûzü billâhi ve kudretihî min şerri mâ ecidü ve ühâzir.", "Hissettiğim ve çekindiğim şeyin zararından Allah’a ve kudretine sığınırım.", "Müslim 2202", "Rivayette ağrıyan yere el konulup üç kez besmele, ardından bu söz yedi kez söylenir."],
+["Şifa", "Teselli", "لا بأس طهور إن شاء الله", "Lâ be’se tahûrun in şâallâh.", "Geçmiş olsun, Allah dilerse arınmana vesile olur.", "Buhârî 5656", "Hastayı ziyaret ederken kendisine ümit veren bir söz örneğidir."],
+["Şifa", "Rukye ve nazar", "بسم الله أرقيك من كل شيء يؤذيك من شر كل نفس أو عين حاسد الله يشفيك بسم الله أرقيك", "Bismillâhi erkîke min külli şey’in yü’zîke min şerri külli nefsin ev ayni hâsidin Allâhü yeşfîke bismillâhi erkîk.", "Sana eziyet veren her şeyden, her nefsin ve haset eden gözün şerrinden Allah’ın adıyla sana dua ediyorum. Allah sana şifa versin.", "Müslim 2186", "Cebrâil’in Peygamber’e okuduğu şifa duası olarak nakledilir."],
+["Şifa", "Sağlık ve afiyet", "اللهم عافني في بدني اللهم عافني في سمعي اللهم عافني في بصري لا إله إلا أنت", "Allâhümme âfinî fî bedenî, Allâhümme âfinî fî sem‘î, Allâhümme âfinî fî basarî lâ ilâhe illâ ent.", "Allah’ım, bedenime, işitmeme ve görmeme sağlık ver. Senden başka ilâh yoktur.", "Ebû Dâvûd 5090", "Sabah ve akşam üçer kez tekrar edilen rivayetin ilk kısmıdır."],
+["Korunma", "Her yönden korunma", "اللهم احفظني من بين يدي ومن خلفي وعن يميني وعن شمالي ومن فوقي وأعوذ بعظمتك أن أغتال من تحتي", "Allâhümmahfaznî min beyni yedeyye ve min halfî ve an yemînî ve an şimâlî ve min fevkî ve eûzü bi-azametike en uğtâle min tahtî.", "Allah’ım, önümden, arkamdan, sağımdan, solumdan ve üstümden beni koru. Alttan ansızın felakete uğramaktan azametine sığınırım.", "Ebû Dâvûd 5074", "Sabah ve akşam afiyet duasının son bölümüdür."],
+["Korunma", "Mahremiyet ve güven", "اللهم استر عوراتي وآمن روعاتي", "Allâhümmestür avrâtî ve âmin rav‘âtî.", "Allah’ım, açıklarımı ört, korkularımı güvene çevir.", "Ebû Dâvûd 5074", "İnsanın savunmasız hissettiği yönlerini Allah’a açmasına örnektir."],
+["Aile", "Aile ve mal için afiyet", "اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي", "Allâhümme innî es’elükel-afve vel-âfiyete fî dînî ve dünyâye ve ehlî ve mâlî.", "Allah’ım, dinim, dünyam, ailem ve malım için af ve esenlik isterim.", "Ebû Dâvûd 5074", "Sabah akşam yapılan duada aile ve geçim de anılır."],
+["Aile", "Eşler için korunma", "بسم الله اللهم جنبنا الشيطان وجنب الشيطان ما رزقتنا", "Bismillâh, Allâhümme cennibneş-şeytâne ve cennibiş-şeytâne mâ razaktenâ.", "Allah’ın adıyla. Allah’ım, bizi ve bize vereceğin çocuğu şeytandan uzak tut.", "Buhârî 141", "Eşlerin yakınlaşmadan önce okumaları için nakledilen duadır."],
+["Aile", "Evlat ve bereket", "اللهم أكثر ماله وولده وبارك له فيما أعطيته", "Allâhümme eksir mâlehû ve veledehû ve bârik lehû fîmâ a‘tayteh.", "Allah’ım, onun malını ve çocuklarını çoğalt, verdiklerine bereket kat.", "Buhârî 6334", "Enes için yapılan bu duada artışla birlikte bereket de istenir."],
+["Rızık", "Faydalı ilim ve temiz rızık", "اللهم إني أسألك علما نافعا ورزقا طيبا وعملا متقبلا", "Allâhümme innî es’elüke ilmen nâfian ve rızkan tayyiben ve amelen mütekabbelâ.", "Allah’ım, senden yararlı bilgi, temiz rızık ve kabul edilen amel dilerim.", "İbn Mâce 925", "Sabah namazının selâmından sonra okunduğu aktarılır."],
+["Rızık", "Yemekten sonra", "الحمد لله الذي أطعمني هذا ورزقنيه من غير حول مني ولا قوة", "Elhamdü lillâhillezî at‘amenî hâzâ ve razakanîhi min gayri havlin minnî ve lâ kuvve.", "Kendi gücüm ve kuvvetim olmadan bana bu yemeği yedirip rızık veren Allah’a hamdolsun.", "Tirmizî 3458", "Sofra kalkarken nimetin kaynağını anmaya örnektir."],
+["Rızık", "İkram edene dua", "اللهم أطعم من أطعمني واسق من سقاني", "Allâhümme at‘im men at‘amenî veskı men sekânî.", "Allah’ım, beni doyuranı doyur, bana içecek verene içecek ver.", "Müslim 2055", "Görülen iyiliğin benzerini ikram sahibi için istemeyi öğretir."],
+["Rızık", "Oruçluya iftar verenler", "أفطر عندكم الصائمون وأكل طعامكم الأبرار وصلت عليكم الملائكة", "Eftara indekümüs-sâimûn ve ekele taâmekümül-ebrâr ve sallet aleykümül-melâike.", "Yanınızda oruçlular iftar etsin, yemeğinizi iyiler yesin, melekler size dua etsin.", "Ebû Dâvûd 3854", "İkram edilen ev için hayır dileğidir."],
+["Rızık", "Yeni meyve", "اللهم بارك لنا في ثمرنا وبارك لنا في مدينتنا وبارك لنا في صاعنا وبارك لنا في مدنا", "Allâhümme bârik lenâ fî semerinâ ve bârik lenâ fî medînetinâ ve bârik lenâ fî sâinâ ve bârik lenâ fî müddinâ.", "Allah’ım, meyvemize, şehrimize, sâ ve müd ölçülerimize bereket ver.", "Müslim 1373", "Medine’de ilk meyve görüldüğünde yapılan duadan bir bölüm. Sâ ve müd hacim ölçüleridir."],
+["Yolculuk", "Yola çıkış", "اللهم إنا نسألك في سفرنا هذا البر والتقوى ومن العمل ما ترضى", "Allâhümme innâ nes’elüke fî seferinâ hâzel-birra vet-takvâ ve minel-ameli mâ terdâ.", "Allah’ım, bu yolculukta iyilik, takvâ ve hoşnut olacağın davranışlar dileriz.", "Müslim 1342", "Yolculuk duasının ilk dileği güzel davranıştır."],
+["Yolculuk", "Mesafeyi kolaylaştırmak", "اللهم هون علينا سفرنا هذا واطو عنا بعده", "Allâhümme hevvin aleynâ seferenâ hâzâ vatvi annâ bu‘deh.", "Allah’ım, yolculuğumuzu kolaylaştır ve uzaklığı bizim için kısalt.", "Müslim 1342", "Uzun bir yolun güçlükleri karşısında kolaylık istenir."],
+["Yolculuk", "Geride kalanlar", "اللهم أنت الصاحب في السفر والخليفة في الأهل", "Allâhümme entes-sâhibü fis-sefer vel-halîfetü fil-ehl.", "Allah’ım, yolculukta yoldaş, geride ailemi gözeten sensin.", "Müslim 1342", "Yolcu kendi emniyetiyle birlikte ailesini de düşünür."],
+["Yolculuk", "Eve dönüş", "آيبون تائبون عابدون لربنا حامدون", "Âyibûne tâibûne âbidûne li-rabbinâ hâmidûn.", "Dönüyoruz, tövbe ediyoruz, kulluk ediyor ve Rabbimize hamdediyoruz.", "Müslim 1342", "Dönüş yolunda seyahat duasına eklenen sözlerdir."],
+["Yolculuk", "Yolcuyu uğurlama", "أستودع الله دينك وأمانتك وخواتيم عملك", "Estevdiullâhe dîneke ve emâneteke ve havâtîme amelik.", "Dinini, emanetini ve işlerinin sonunu Allah’a emanet ederim.", "Ebû Dâvûd 2600", "Uğurlayan kimsenin yolcuya söylediği bir vedadır."],
+["Yolculuk", "Hayırlı yol", "زودك الله التقوى وغفر ذنبك ويسر لك الخير حيثما كنت", "Zevvedekallâhüt-takvâ ve gafera zenbeke ve yessera lekel-hayra haysümâ künt.", "Allah yol azığını takvâ kılsın, günahını affetsin ve nerede olursan hayrı sana kolaylaştırsın.", "Tirmizî 3444", "Yol azığı isteyen kişiye edilen dua, manevî hazırlığı da hatırlatır."],
+["Sabah ve akşam", "Güne başlarken", "اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور", "Allâhümme bike asbahnâ ve bike emseynâ ve bike nahyâ ve bike nemûtü ve ileyken-nüşûr.", "Allah’ım, seninle sabaha ve akşama erdik. Seninle yaşar ve ölürüz. Diriliş sanadır.", "Ebû Dâvûd 5068", "Sabah vaktinde hayatın her evresini Allah’a bağlayan bir zikirdir."],
+["Sabah ve akşam", "Akşama girerken", "أمسينا وأمسى الملك لله والحمد لله", "Emseynâ ve emsel-mülkü lillâh velhamdü lillâh.", "Akşama ulaştık. Akşam da hükümranlık Allah’ındır. Hamd Allah’adır.", "Müslim 2723", "Akşam zikrinin girişinde günün sonu hamd ile karşılanır."],
+["Sabah ve akşam", "Gecenin hayrı", "رب أسألك خير ما في هذه الليلة وخير ما بعدها وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها", "Rabbi es’elüke hayra mâ fî hâzihil-leyle ve hayra mâ ba‘dehâ ve eûzü bike min şerri mâ fî hâzihil-leyle ve şerri mâ ba‘dehâ.", "Rabbim, bu gece ve sonrasındaki hayrı isterim. Bu gece ve sonrasının kötülüğünden sana sığınırım.", "Müslim 2723", "Akşam duasında hem yaklaşan gece hem gelecek düşünülür."],
+["Sabah ve akşam", "Yatağa uzanırken", "باسمك ربي وضعت جنبي وبك أرفعه إن أمسكت نفسي فارحمها وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين", "Bismike rabbî vada‘tü cenbî ve bike erfeuh. İn emsekte nefsî ferhamhâ ve in erseltehâ fahfazhâ bimâ tahfazu bihî ibâdekes-sâlihîn.", "Rabbim, adınla yattım, seninle kalkarım. Canımı alırsan ona merhamet et, geri verirsen iyi kullarını koruduğun gibi koru.", "Buhârî 6320", "Uykuya geçerken canını Allah’a emanet etmeyi anlatır."],
+["Sabah ve akşam", "Gece şükrü", "الحمد لله الذي أطعمنا وسقانا وكفانا وآوانا فكم ممن لا كافي له ولا مؤوي", "Elhamdü lillâhillezî at‘amenâ ve sekânâ ve kefânâ ve âvânâ fe-kem mimmen lâ kâfiye lehû ve lâ mü’vî.", "Bizi doyuran, su veren, ihtiyaçlarımızı karşılayıp barındıran Allah’a hamdolsun. Nice kişi var ki ona yeten ve barınak veren yok.", "Müslim 2715", "Yatarken barınma ve gıda ihtiyacı olanları hatırlamaya çağırır."],
+["Sabah ve akşam", "Tam teslimiyet", "اللهم أسلمت نفسي إليك وفوضت أمري إليك وألجأت ظهري إليك رغبة ورهبة إليك", "Allâhümme eslemtü nefsî ileyke ve fevvadtü emrî ileyke ve elce’tü zahrî ileyke rağbeten ve rehbeten ileyk.", "Allah’ım, kendimi sana teslim ettim, işimi sana bıraktım. Ümitle ve korkuyla sırtımı sana dayadım.", "Buhârî 6311", "Berâ’ya öğretilen uyku duasından bir bölümdür."],
+["Sabah ve akşam", "Gece uyanınca", "لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير", "Lâ ilâhe illallâhü vahdehû lâ şerîke leh lehül-mülkü ve lehül-hamdü ve hüve alâ külli şey’in kadîr.", "Tek ve ortaksız Allah’tan başka ilâh yoktur. Mülk ve övgü O’nundur. O her şeye gücü yetendir.", "Buhârî 1154", "Gece uyanınca söylenen uzun zikrin başlangıcıdır."],
+["Hacet", "Sıkıntıda rahmet", "اللهم رحمتك أرجو فلا تكلني إلى نفسي طرفة عين وأصلح لي شأني كله لا إله إلا أنت", "Allâhümme rahmeteke ercû felâ tekilnî ilâ nefsî tarfete aynin ve aslıh lî şe’nî küllehû lâ ilâhe illâ ent.", "Allah’ım, rahmetini umuyorum. Beni göz açıp kapayıncaya kadar bile kendime bırakma. Bütün işlerimi düzelt. Senden başka ilâh yoktur.", "Ebû Dâvûd 5090", "Dara düşenin duası olarak nakledilir."],
+["Hacet", "Kaybın ardından", "اللهم أجرني في مصيبتي وأخلف لي خيرا منها", "Allâhümme’cürnî fî musîbetî ve ahlif lî hayran minhâ.", "Allah’ım, uğradığım musibette bana ecir ver ve ardından daha hayırlısını nasip et.", "Müslim 918", "Ümmü Seleme’nin aktardığı musibet duasında istircâdan sonra gelen dilektir."],
+["Hacet", "Kalabalıktan korkunca", "اللهم إنا نجعلك في نحورهم ونعوذ بك من شرورهم", "Allâhümme innâ nec‘alüke fî nuhûrihim ve neûzü bike min şürûrihim.", "Allah’ım, onların karşısında seni siper ediniyor, kötülüklerinden sana sığınıyoruz.", "Ebû Dâvûd 1537", "Bir topluluktan zarar görme endişesi duyulduğunda okunduğu nakledilir."],
+["Korunma", "Kötü huylar", "اللهم إني أعوذ بك من منكرات الأخلاق والأعمال والأهواء", "Allâhümme innî eûzü bike min münkerâtil-ahlâki vel-a‘mâli vel-ehvâ.", "Allah’ım, kötü huylardan, davranışlardan ve arzulardan sana sığınırım.", "Tirmizî 3591", "Kendi davranışlarımızdan doğabilecek zararı düşünmeye çağırır."],
+["Korunma", "Dilin ve kalbin şerri", "اللهم إني أعوذ بك من شر سمعي ومن شر بصري ومن شر لساني ومن شر قلبي", "Allâhümme innî eûzü bike min şerri sem‘î ve min şerri basarî ve min şerri lisânî ve min şerri kalbî.", "Allah’ım, kulağımın, gözümün, dilimin ve kalbimin şerrinden sana sığınırım.", "Ebû Dâvûd 1551", "Şekel’e öğretilen duadan bir bölüm. Dinlemek ve konuşmak da sorumluluk taşır."],
+["Korunma", "Fakirlik ve haksızlık", "اللهم إني أعوذ بك من الفقر والقلة والذلة وأعوذ بك من أن أَظْلِمَ أَوْ أُظْلَمَ", "Allâhümme innî eûzü bike minel-fakri vel-kılleti vez-zille ve eûzü bike min en azlime ev uzlem.", "Allah’ım, yoksulluktan, darlıktan, aşağılanmaktan, zulmetmekten ve zulme uğramaktan sana sığınırım.", "Ebû Dâvûd 1544", "Haksızlığa uğramak kadar başkasına haksızlık etmekten de sakındırır."],
+["Korunma", "Dört sığınma", "اللهم إني أعوذ بك من عذاب جهنم ومن عذاب القبر ومن فتنة المحيا والممات ومن شر فتنة المسيح الدجال", "Allâhümme innî eûzü bike min azâbi cehennem ve min azâbil-kabr ve min fitnetil-mahyâ vel-memât ve min şerri fitnetil-mesîhid-deccâl.", "Allah’ım, cehennem ve kabir azabından, hayat ve ölüm sınavından, Deccâl fitnesinin şerrinden sana sığınırım.", "Müslim 588", "Namazda son teşehhütten sonra okunması tavsiye edilir."],
+["İlim ve ahlâk", "Bilgiden yararlanma", "اللهم انفعني بما علمتني وعلمني ما ينفعني وزدني علما", "Allâhümmenfa‘nî bimâ allemtenî ve allimnî mâ yenfeunî ve zidnî ilmâ.", "Allah’ım, öğrettiklerinden beni yararlandır, yararlı şeyler öğret ve bilgimi artır.", "Tirmizî 3599", "Öğrenilenin uygulamaya geçmesini isteyen dua bölümüdür."],
+["İlim ve ahlâk", "Doğru karar", "اللهم اهدني وسددني", "Allâhümmehdinî ve seddidnî.", "Allah’ım, bana yol göster ve isabetli davranmayı nasip et.", "Müslim 2725", "Hz. Ali’ye öğretilen kısa duada hedefe isabet etme benzetmesi bulunur."],
+["İlim ve ahlâk", "Kalplerin yönü", "اللهم مصرف القلوب صرف قلوبنا على طاعتك", "Allâhümme musarrifel-kulûb sarrif kulûbenâ alâ tâatik.", "Kalpleri yönelten Allah’ım, kalplerimizi sana itaate yönelt.", "Müslim 2654", "Topluca doğru davranışta sebat etmeyi ister."],
+["İlim ve ahlâk", "Nefsi arındırmak", "اللهم آت نفسي تقواها وزكها أنت خير من زكاها أنت وليها ومولاها", "Allâhümme âti nefsî takvâhâ ve zekkihâ ente hayru men zekkâhâ ente veliyyühâ ve mevlâhâ.", "Allah’ım, nefsime takvâ ver, onu arındır. Onu en iyi arındıran, koruyan ve yöneten sensin.", "Müslim 2722", "İç dünyayı düzeltme arzusunu dile getirir."],
+["İlim ve ahlâk", "Sevgi duası", "اللهم إني أسألك حبك وحب من يحبك والعمل الذي يبلغني حبك", "Allâhümme innî es’elüke hubbeke ve hubbe men yuhibbüke vel-amelellezî yübelliğunî hubbek.", "Allah’ım, seni sevmeyi, seni sevenleri sevmeyi ve sevgine ulaştıracak davranışı isterim.", "Tirmizî 3490", "Dâvûd’un duası olarak aktarılan sözlerin ilk kısmıdır."],
+["İlim ve ahlâk", "Dost için hayır", "جزاك الله خيرا", "Cezâkallâhü hayrâ.", "Allah seni hayırla ödüllendirsin.", "Tirmizî 2035", "İyilik yapan kişiye teşekkür ederken söylenmesi övülür."],
+["İlim ve ahlâk", "Aksırana cevap", "يرحمك الله", "Yerhamükellâh.", "Allah sana merhamet etsin.", "Buhârî 6224", "Aksırıp Allah’a hamdeden kişiye söylenen duadır."],
+["İlim ve ahlâk", "Karşılıklı iyilik", "يهديكم الله ويصلح بالكم", "Yehdîkümullâhü ve yuslihu bâleküm.", "Allah size yol göstersin ve hâlinizi iyileştirsin.", "Buhârî 6224", "Aksıran kişinin kendisine rahmet dileyenlere cevabıdır."],
+["Tövbe", "Namazda af", "اللهم إني ظلمت نفسي ظلما كثيرا ولا يغفر الذنوب إلا أنت فاغفر لي مغفرة من عندك وارحمني إنك أنت الغفور الرحيم", "Allâhümme innî zalemtü nefsî zulmen kesîrâ ve lâ yağfiruz-zünûbe illâ ente fağfir lî mağfiraten min indike verhamnî inneke entel-gafûrur-rahîm.", "Allah’ım, kendime çok haksızlık ettim. Günahları ancak sen bağışlarsın. Beni katından bir afla bağışla ve esirge. Sen bağışlayıcı ve merhametlisin.", "Buhârî 834", "Ebû Bekir’in namazda okumak üzere istediği duadır."],
+["Tövbe", "Bir mecliste istiğfar", "رب اغفر لي وتب علي إنك أنت التواب الرحيم", "Rabbiğfir lî ve tüb aleyye inneke entet-tevvâbür-rahîm.", "Rabbim, beni bağışla ve tövbemi kabul et. Sen tövbeyi kabul eden ve merhametlisin.", "Ebû Dâvûd 1516", "İbn Ömer bir oturuşta yüz kez söylendiğini aktarır."],
+["Tövbe", "Kasıt ve yanılgı", "اللهم اغفر لي جدي وهزلي وخطئي وعمدي وكل ذلك عندي", "Allâhümmağfir lî ciddî ve hezlî ve hataî ve amdî ve küllü zâlike indî.", "Allah’ım, ciddi veya şakayla, yanlışlıkla veya bilerek yaptıklarımı bağışla. Hepsi bende var.", "Müslim 2719", "Şaka sırasında verilen zararı da hesaba katmayı öğretir."],
+["Tövbe", "Gizli ve açık", "اللهم اغفر لي ما قدمت وما أخرت وما أسررت وما أعلنت وما أسرفت وما أنت أعلم به مني", "Allâhümmağfir lî mâ kaddemtü ve mâ ahhartü ve mâ esrartü ve mâ a‘lentü ve mâ esraftü ve mâ ente a‘lemü bihî minnî.", "Allah’ım, önce ve sonra, gizli ve açık yaptıklarımı, aşırılıklarımı ve benden iyi bildiklerini bağışla.", "Müslim 771", "Teşehhüt ile selâm arasında okunan duanın bir kısmıdır."],
+["Âhiret", "Cennet ve korunma", "اللهم إني أسألك الجنة وأعوذ بك من النار", "Allâhümme innî es’elükel-cennete ve eûzü bike minen-nâr.", "Allah’ım, senden cenneti diler, ateşten sana sığınırım.", "Ebû Dâvûd 792", "Bir sahâbînin namazdaki sade duası Peygamber tarafından onaylanmıştır."],
+["Âhiret", "Mezarlık ziyareti", "السلام عليكم أهل الديار من المؤمنين والمسلمين وإنا إن شاء الله بكم لاحقون أسأل الله لنا ولكم العافية", "Esselâmü aleyküm ehled-diyâri minel-mü’minîne vel-müslimîn ve innâ in şâallâhü biküm lâhikûn es’elullâhe lenâ ve lekümül-âfiye.", "Bu yurdun mümin ve Müslüman sakinleri, size selâm olsun. Allah dilerse biz de size katılacağız. Kendimize ve size esenlik dilerim.", "Müslim 975", "Kabir ziyaretinde hem ölüler hem yaşayanlar için dua edilir."],
+["Âhiret", "Vefat eden için rahmet", "اللهم اغفر لحينا وميتنا وصغيرنا وكبيرنا وذكرنا وأنثانا وشاهدنا وغائبنا", "Allâhümmağfir li-hayyinâ ve meyyitinâ ve sağîrinâ ve kebîrinâ ve zekerinâ ve ünsânâ ve şâhidinâ ve gâibinâ.", "Allah’ım, yaşayanımızı ve ölenimizi, küçüğümüzü ve büyüğümüzü, erkeğimizi ve kadınımızı, burada olanı ve olmayanı bağışla.", "Ebû Dâvûd 3201", "Cenaze duasında bütün toplumu kuşatan af dileğidir."],
+["Âhiret", "Hayatın bereketi", "واجعل الحياة زيادة لي في كل خير واجعل الموت راحة لي من كل شر", "Vec‘alil-hayâte ziyâdeten lî fî külli hayr vec‘alil-mevte râhaten lî min külli şerr.", "Hayatımı her iyiliği artırmaya, ölümümü her kötülükten dinlenmeye vesile kıl.", "Müslim 2720", "Ömrü iyiliği çoğaltma fırsatı olarak değerlendirmeyi öğretir."],
+["Âhiret", "Dünya ve âhiret düzeni", "اللهم أصلح لي ديني الذي هو عصمة أمري وأصلح لي دنياي التي فيها معاشي وأصلح لي آخرتي التي فيها معادي", "Allâhümme aslıh lî dîniyellezî hüve ısmetü emrî ve aslıh lî dünyâyelletî fîhâ meâşî ve aslıh lî âhiretiyelletî fîhâ meâdî.", "Allah’ım, işlerimi koruyan dinimi, geçimimin bulunduğu dünyamı ve döneceğim âhiretimi düzelt.", "Müslim 2720", "Dua din, geçim ve son durak için birlikte iyilik ister."],
+["Salavat", "Salât-ı Tefrîciye • Nâriye", "اللهم صل صلاة كاملة وسلم سلاما تاما على سيدنا محمد الذي تنحل به العقد وتنفرج به الكرب وتقضى به الحوائج وتنال به الرغائب وحسن الخواتيم ويستسقى الغمام بوجهه الكريم وعلى آله وصحبه في كل لمحة ونفس بعدد كل معلوم لك", "Allâhümme salli salâten kâmileten ve sellim selâmen tâmmen alâ seyyidinâ Muhammedinillezî tenhallü bihil-ukad ve tenfericü bihil-kürab ve tukdâ bihil-havâic ve tünâlü bihir-rağâibü ve husnül-havâtîm ve yüsteskal-gamâmü bi-vechihil-kerîm ve alâ âlihî ve sahbihî fî külli lemhatin ve nefesin bi-adedi külli ma‘lûmin lek.", "Allah’ım, vesilesiyle düğümlerin çözüldüğü, kederlerin dağıldığı, ihtiyaçların karşılandığı, dileklere ve güzel sonlara erişildiği, mübarek yüzü hürmetine yağmur istendiği efendimiz Muhammed’e, ailesine ve arkadaşlarına her an ve nefeste, bildiğin her şeyin sayısınca eksiksiz salât ve selâm eyle.", "Geleneksel salavat • Tefrîciye", "Ferahlık ve ihtiyaçların giderilmesi niyetiyle okunur. Yaygın 4444 sayısı geleneksel bir tercihtir. Belirli bir sonuç vaat etmez."],
+["Salavat", "Salât-ı Münciye • Tüncînâ", "اللهم صل على سيدنا محمد صلاة تنجينا بها من جميع الأهوال والآفات وتقضي لنا بها جميع الحاجات وتطهرنا بها من جميع السيئات وترفعنا بها عندك أعلى الدرجات وتبلغنا بها أقصى الغايات من جميع الخيرات في الحياة وبعد الممات", "Allâhümme salli alâ seyyidinâ Muhammedin salâten tüncînâ bihâ min cemîil-ehvâli vel-âfât ve takdî lenâ bihâ cemîal-hâcât ve tütahhirunâ bihâ min cemîis-seyyiât ve terfeunâ bihâ indeke a‘led-derecât ve tübelliğunâ bihâ aksal-gâyât min cemîil-hayrâti fil-hayâti ve ba‘del-memât.", "Allah’ım, efendimiz Muhammed’e öyle salât eyle ki onunla bizi korku ve afetlerden kurtarasın, ihtiyaçlarımızı gideresin, kötülüklerden arındırasın, katında yüksek derecelere çıkarasın ve hayatta da ölümden sonra da iyiliklerin en güzeline ulaştırasın.", "Geleneksel salavat • Münciye", "Tüncînâ sözü bizi kurtarman anlamını taşır. Hem güven hem ahlâkî arınma dileği içerir."],
+["Namaz", "Kunut • Allâhümme innâ nesteînüke", "اللهم إنا نستعينك ونستغفرك ونستهديك ونؤمن بك ونتوب إليك ونتوكل عليك ونثني عليك الخير كله نشكرك ولا نكفرك ونخلع ونترك من يفجرك", "Allâhümme innâ nesteînüke ve nestağfiruke ve nestehdîke ve nü’minü bike ve netûbü ileyke ve netevekkelü aleyke ve nüsnî aleykel-hayra küllehû neşkürüke ve lâ nekfürüke ve nahleu ve netrükü men yefcürük.", "Allah’ım, senden yardım, bağışlanma ve doğru yol isteriz. Sana inanır, tövbe eder ve güveniriz. Seni bütün iyiliklerle över, sana şükrederiz. Nankörlük etmeyiz. Sana başkaldırandan uzak dururuz.", "Hanefî vitir geleneği • Birinci kunut", "Vitir namazının üçüncü rekâtında okunan metin, yardım dileğiyle şükrü birleştirir."],
+["Namaz", "Kunut • Allâhümme iyyâke na‘büdü", "اللهم إياك نعبد ولك نصلي ونسجد وإليك نسعى ونحفد نرجو رحمتك ونخشى عذابك إن عذابك بالكفار ملحق", "Allâhümme iyyâke na‘büdü ve leke nüsallî ve nescüdü ve ileyke nes‘â ve nahfidü nercû rahmeteke ve nahşâ azâbeke inne azâbeke bil-küffâri mülhık.", "Allah’ım, yalnız sana kulluk eder, senin için namaz kılar ve secde ederiz. Sana yönelir ve gayret ederiz. Rahmetini umar, azabından korkarız. Azabın inkârcılara erişir.", "Hanefî vitir geleneği • İkinci kunut", "Vitirde ilk kunutun ardından okunan bu metin ümit ve sorumluluk duygusunu birlikte taşır."],
+["Havâs", "Latîf niyazı", "اللهم إني أسألك يا لطيفا فوق كل لطيف يا من عم لطفه أهل السماوات والأرضين", "Allâhümme innî es’elüke yâ latîfen fevka külli latîf, yâ men amme lutfuhû ehles-semâvâti vel-aradîn.", "Allah’ım, ey her lütuf sahibinden daha ince lütuf gösteren, iyiliği göklerde ve yerde yaşayanları kuşatan, senden istiyorum.", "Şemsü’l-Maârif, s. 145", "Latîf duasının başlangıcı. Eserdeki 129 tekrar, duanın tamamı için önerilen tarihî bir uygulamadır."],
+["Havâs", "Hayy ile tesbih", "تعظمت سبحانك أسماؤك وتنزهت عن المسميات ذاتك", "Teazzamet sübhâneke esmâüke ve tenezzehet anil-müsemmeyâti zâtük.", "Seni tenzih ederim. İsimlerin yücedir, zâtın adlandırılan varlıklardan münezzehtir.", "Şemsü’l-Maârif, s. 145", "Hayy ve Kayyûm bölümünden bir övgü. Yaratıcıyı yaratılanlara benzetmekten sakındırır."],
+["Havâs", "Nur dileği", "اللهم إني أسألك سرا من سرك وأمرا من أمرك ونورا من نورك", "Allâhümme innî es’elüke sırran min sırrike ve emran min emrike ve nûran min nûrik.", "Allah’ım, sırrından bir sır, emrinden bir emir ve nurundan bir nur isterim.", "Şemsü’l-Maârif, s. 300", "Buradaki ışık imgesi iç dünyada anlayış ve açıklık arzusuyla okunabilir."],
+["Havâs", "Haksızlık karşısında", "وهب لي من قيوميتك نصرا أنتصر به على من ظلمني", "Ve heb lî min kayyûmiyyetike nasran entasıru bihî alâ men zalemenî.", "Her şeyi ayakta tutan kudretinle bana yardım et ki bana haksızlık edene karşı hakkımı savunayım.", "Şemsü’l-Maârif, s. 300", "Kayyûm ismiyle birlikte adalet arayışını ifade eden bölüm."],
+["Havâs", "Basiret", "اللهم أنت الذي فتحت طرق الهداية وعرفت أولياءك أسرار الكشف والفتح والدراية", "Allâhümme entellezî fetahte turukal-hidâye ve arrafte evliyâeke esrâral-keşfi vel-fethi ved-dirâye.", "Allah’ım, doğru yolun kapılarını açan, dostlarına idrakin, açılışın ve anlayışın sırlarını tanıtan sensin.", "Şemsü’l-Maârif, s. 316", "Keşif ve fetih, tasavvuf dilinde perdenin kalkması ve gönlün açılmasını anlatır."],
+["Havâs", "Hakikati görebilmek", "وارزقني رؤية حقائق الأشياء", "Verzuknî rü’yete hakâikil-eşyâ.", "Bana varlıkların gerçek yüzünü görmeyi nasip et.", "Şemsü’l-Maârif, s. 316", "Görünenle yetinmeyip meseleyi anlamayı isteyen kısa bir bölüm."],
+["Havâs", "Gönlü durultmak", "يا رب صفني من كدورات الأغيار صفاء من صفته يد عنايتك", "Yâ Rabbi saffinî min küdûrâtil-ağyâr safâe men saffethü yedü inâyetik.", "Rabbim, ilginle arındırdığın kişi gibi beni de senden uzaklaştıran bulanıklıktan arındır.", "Şemsü’l-Maârif, s. 534", "Bu bölümde kalp bir aynaya benzetilir. Bütün dua için iki rekâtın ardından 25 tekrar anılır. Bu sayı eserin kendi tavsiyesidir."],
+["Havâs", "İlim ve hikmet", "العليم الحكيم البديع", "El-Alîm, el-Hakîm, el-Bedî‘.", "Her şeyi bilen, hikmet sahibi, örneksiz yaratan.", "Yâfiî, ed-Dürrü’n-nazîm, s. 65", "Eserde anlaşılması zor meselelerle ilişkilendirilen üç isim. İlimle birlikte hikmet arayışını hatırlatır."],
+["Havâs", "Gece tefekkürü", "النور الباسط الظاهر", "En-Nûr, el-Bâsıt, ez-Zâhir.", "Aydınlatan, genişlik veren, varlığı açık olan.", "Yâfiî, ed-Dürrü’n-nazîm, s. 65", "Metinde yatmadan önce temizlik hâlinde anılan isimlerdir. Rüya veya keşif garantisi olarak okunmamalıdır."],
+["Havâs", "Geçim kapıları", "الفتاح الرزاق", "El-Fettâh, er-Rezzâk.", "Kapıları açan, rızkı bolca veren.", "Yâfiî, ed-Dürrü’n-nazîm, s. 67", "Yâfiî bu iki ismi geçim darlığı içinde genişlik arama niyetiyle anar."],
+["Havâs", "Gönüllerde sevgi", "الودود", "El-Vedûd.", "Çok seven, sevgiye lâyık olan.", "Yâfiî, ed-Dürrü’n-nazîm, s. 67", "Eserde sevgiyle ilişkilendirilir. Kendi davranışımızda sevgi ve anlayışı artırma niyetiyle düşünülebilir."],
+["Havâs", "Gizli olanı bilen", "العليم الحكيم الخبير المبين الهادي علام الغيوب", "El-Alîm, el-Hakîm, el-Habîr, el-Mübîn, el-Hâdî, Allâmül-guyûb.", "Her şeyi bilen, hikmetli, haberdar olan, açıklayan, yol gösteren, gizlilikleri bütünüyle bilen.", "Yâfiî, ed-Dürrü’n-nazîm, s. 69", "İsimleri birlikte anan bu dizide bilgi, açıklık ve doğru yolu arama yan yana gelir."],
+["Sabah ve akşam", "Sabah uyanınca", "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "Elhamdü lillâhillezî ahyânâ ba‘de mâ emâtenâ ve ileyhin-nüşûr.", "Bizi öldürdükten sonra dirilten Allah’a hamdolsun. Yeniden diriliş O’nadır.", "Buhârî 6324 • İlgili rivayet: Nevevî, el-Ezkâr, JK s. 16", "Uyanmayı yeni bir imkân olarak görüp güne şükürle başlamayı öğretir."],
+["Sabah ve akşam", "Uyumadan önce", "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", "Bismikellâhümme emûtü ve ahyâ.", "Allah’ım, senin adınla ölür ve dirilirim.", "Buhârî 6324 • İlgili rivayet: İbnü’s-Sünnî, Amelü’l-yevm ve’l-leyle, JK s. 650", "Günü Allah’ı anarak tamamlamak için kısa bir yakarıştır."],
+["Günlük hayat", "Evden çıkarken", "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "Bismillâhi tevekkeltü alallâh lâ havle ve lâ kuvvete illâ billâh.", "Allah’ın adıyla, Allah’a güvendim. Güç ve kuvvet ancak Allah’ın yardımıyladır.", "Ebû Dâvûd 5095 • İlgili rivayet: Taberânî, Kitâbü’d-Duâ, JK s. 146", "Yola çıkarken insanın gücünün sınırlı olduğunu hatırlatır."],
+["Günlük hayat", "Mescide girerken", "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ", "Allâhümmeftah lî ebvâbe rahmetik.", "Allah’ım, bana rahmetinin kapılarını aç.", "Müslim 713 • İlgili rivayet: Nevevî, el-Ezkâr, JK s. 26", "İbadete başlarken gönlü rahmet beklentisine yöneltir."],
+["Günlük hayat", "Mescitten çıkarken", "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ", "Allâhümme innî es’elüke min fadlik.", "Allah’ım, lütfundan isterim.", "Müslim 713 • İlgili rivayet: İbnü’s-Sünnî, Amelü’l-yevm ve’l-leyle, JK s. 134", "İbadetin ardından günlük işlere dönerken Allah’ı anmaya devam etmeye örnektir."],
+["Günlük hayat", "Yağmur yağarken", "اللَّهُمَّ صَيِّبًا نَافِعًا", "Allâhümme sayyiben nâfiâ.", "Allah’ım, faydalı bir yağmur ver.", "Buhârî 1032 • İlgili rivayet: Nevevî, el-Ezkâr, JK s. 145", "Yağmurun insanlara ve diğer canlılara yarar getirmesini dileriz."],
+["Günlük hayat", "İftar", "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ", "Zehebez-zamaü vebtelletil-urûku ve sebetel-ecru in şâallâh.", "Susuzluk gitti, damarlar ıslandı ve Allah dilerse ecir kesinleşti.", "Ebû Dâvûd 2357 • İlgili rivayet: İbnü’s-Sünnî, Amelü’l-yevm ve’l-leyle, JK s. 429", "Orucu açarken suyun kıymetini ve mükâfat ümidini hatırlatır."],
+["Rızık", "Yemekte besmeleyi unutunca", "بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ", "Bismillâhi evvelehû ve âhirah.", "Başında da sonunda da Allah’ın adıyla.", "Ebû Dâvûd 3767 • İlgili rivayet: İbnü’s-Sünnî, Amelü’l-yevm ve’l-leyle, JK s. 409", "Unutulan bir iyiliğe hatırlar hatırlamaz dönmeyi öğretir."],
+["Rızık", "Misafirlikte ev sahibine dua", "اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ", "Allâhümme bârik lehüm fîmâ razaktehüm vağfir lehüm verhamhüm.", "Allah’ım, onlara verdiğin rızkı bereketlendir, onları bağışla ve onlara merhamet et.", "Müslim 2042 • İlgili rivayet: Nevevî, el-Ezkâr, JK s. 188", "İkram sahibinin emeğine güzel bir duayla karşılık vermeye örnektir."],
+["Aile", "Evlilik tebriği", "بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ", "Bârekallâhü leke ve bâreke aleyke ve cemea beynekümâ fî hayr.", "Allah sana bereket versin, üzerine bereket indirsin ve ikinizi hayırda birleştirsin.", "Ebû Dâvûd 2130 • İlgili rivayet: Nevevî, el-Ezkâr, JK s. 223", "Yeni evliler için birlikte iyilik yapacakları bir hayat istenir."],
+["Şifa", "Şifa dileği", "اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ اشْفِ أَنْتَ الشَّافِي لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا", "Allâhümme rabben-nâs ezhibil-be’s işfi enteş-şâfî lâ şifâe illâ şifâüke şifâen lâ yuğâdiru sekamâ.", "Allah’ım, insanların Rabbi, sıkıntıyı gider. Şifa ver, şifa veren sensin. Senin şifandan başka şifa yoktur. Hastalık bırakmayan bir şifa ver.", "Buhârî 5743 • İlgili rivayet: Nevevî, el-Ezkâr, JK s. 106", "Hasta için içtenlikle iyileşme dilemeye örnektir. Tedaviyle birlikte dua edilebilir."],
+["Namaz", "Namazın ardından", "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ", "Allâhümme entes-selâmü ve minkes-selâm tebârekte yâ zel-celâli vel-ikrâm.", "Allah’ım, esenlik kaynağı sensin ve esenlik sendendir. Ey celâl ve ikram sahibi, yücesin.", "Müslim 591 • İlgili rivayet: Taberânî, Kitâbü’d-Duâ, JK s. 205", "Selâmın ardından esenliğin kaynağını anmayı öğretir."],
+["Namaz", "İbadette yardım", "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", "Allâhümme einnî alâ zikrike ve şükrike ve husni ibâdetik.", "Allah’ım, seni anmam, sana şükretmem ve güzelce ibadet etmem için bana yardım et.", "Ebû Dâvûd 1522 • İlgili rivayet: İbnü’s-Sünnî, Amelü’l-yevm ve’l-leyle, JK s. 106", "Muâz’a öğretilen bu duada ibadetin güzelliği için de yardım istenir."],
+["İlim ve ahlâk", "Hidayet ve iffet", "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى", "Allâhümme innî es’elükel-hüdâ vet-tükâ vel-afâfe vel-gınâ.", "Allah’ım, senden doğru yol, takvâ, iffet ve gönül zenginliği isterim.", "Müslim 2721 • İlgili rivayet: Taberânî, Kitâbü’d-Duâ, JK s. 416", "Doğruyu bilmekle birlikte ölçülü ve kanaatkâr yaşamayı da dile getirir."],
+["İlim ve ahlâk", "Kalpte sebat", "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ", "Yâ mukallibel-kulûb sebbit kalbî alâ dînik.", "Ey kalpleri çeviren, kalbimi dininde sabit tut.", "Tirmizî 2140 • İlgili rivayet: Taberânî, Kitâbü’d-Duâ, JK s. 377", "Duygular değişirken inançta kararlılığı korumak için yardım istenir."],
+["Günlük hayat", "Bir yerde konaklarken", "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", "Eûzü bi-kelimâtillâhit-tâmmâti min şerri mâ halak.", "Yarattıklarının şerrinden Allah’ın eksiksiz sözlerine sığınırım.", "Müslim 2708 • İlgili rivayet: İbnü’s-Sünnî, Amelü’l-yevm ve’l-leyle, JK s. 475", "Yolculukta mola verildiğinde güven içinde olma dileğini ifade eder."],
+["Âhiret", "Cenaze duasından", "اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ", "Allâhümmağfir lehû verhamhü ve âfihî va‘fü anh.", "Allah’ım, onu bağışla, ona merhamet et, esenlik ver ve onu affet.", "Müslim 963 • İlgili rivayet: Taberânî, Kitâbü’d-Duâ, JK s. 352", "Vefat eden kişi için rahmet dilemeye örnektir. Bu bölümde Arapça erkek zamiri kullanılır."],
+["Günlük hayat", "Meclisten ayrılırken", "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ", "Sübhânekellâhümme ve bi-hamdik eşhedü en lâ ilâhe illâ ente estağfiruke ve etûbü ileyk.", "Allah’ım, seni hamdinle tesbih ederim. Senden başka ilâh olmadığına şahitlik ederim. Senden af diler ve sana tövbe ederim.", "Tirmizî 3433 • İlgili rivayet: Nevevî, el-Ezkâr, JK s. 235", "Bir sohbetin sonunda söylenen sözleri gözden geçirip bağışlanma dilemeye çağırır."],
+["Namaz", "Abdestten sonra", "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ", "Eşhedü en lâ ilâhe illallâhü vahdehû lâ şerîke leh ve eşhedü enne Muhammeden abdühû ve resûlüh.", "Allah’tan başka ilâh olmadığına, O’nun tek ve ortaksız olduğuna, Muhammed’in O’nun kulu ve elçisi olduğuna şahitlik ederim.", "Müslim 234 • İlgili rivayet: Nevevî, el-Ezkâr, JK s. 24", "Rivayette güzelce abdest alıp şehadet getiren kimse için cennetin sekiz kapısının açılacağı bildirilir."],
+["Günlük hayat", "Tuvalete girmeden önce", "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ", "Allâhümme innî eûzü bike minel-hubüsi vel-habâis.", "Allah’ım, her türlü kötülükten sana sığınırım.", "Buhârî 142 • İlgili rivayet: İbnü’s-Sünnî, Amelü’l-yevm ve’l-leyle, JK s. 18", "Gündelik bir ihtiyacı giderirken de korunma istemeye örnektir."],
+["Tövbe", "Gün içinde istiğfar", "أَسْتَغْفِرُ اللَّهَ", "Estağfirullâh.", "Allah’tan bağışlanma diliyorum.", "Müslim 2702 • İlgili rivayet: Nevevî, el-Ezkâr, JK s. 59", "Peygamberin gün içinde sık sık istiğfar etmesi, kusurlarımızı düzenli olarak gözden geçirmeye örnektir."],
+["Zikir", "Tesbih ve hamd", "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ", "Sübhânallâhi ve bi-hamdihî sübhânallâhil-azîm.", "Allah’ı överek her eksiklikten uzak tutarım. Yüce Allah’ı tesbih ederim.", "Buhârî 7563 • İlgili rivayet: Nevevî, el-Ezkâr, JK s. 13", "Hadiste bu iki ifadenin dilde kolay, mizanda ağır ve Rahmân’a sevimli olduğu bildirilir."],
+["Zikir", "Güç ve kuvvet", "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "Lâ havle ve lâ kuvvete illâ billâh.", "Güç ve kuvvet ancak Allah’ın yardımıyladır.", "Buhârî 6384 • İlgili rivayet: Nevevî, el-Ezkâr, JK s. 14", "Peygamber bu zikri Ebû Mûsâ’ya cennet hazinelerinden biri olarak tanıtmıştır."],
+["Namaz", "Secdede bağışlanma", "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ دِقَّهُ وَجِلَّهُ وَأَوَّلَهُ وَآخِرَهُ وَعَلَانِيَتَهُ وَسِرَّهُ", "Allâhümmağfir lî zenbî küllehû dikkahû ve cillehû ve evvelehû ve âhirahû ve alâniyetehû ve sirrah.", "Allah’ım, küçük büyük, ilk son, açık gizli bütün günahlarımı bağışla.", "Müslim 483 • İlgili rivayet: Nevevî, el-Ezkâr, JK s. 47", "Farkında olduğumuz ve unuttuğumuz kusurları birlikte düşünmeye çağırır."],
+["Namaz", "Rükû ve secde", "سُبُّوحٌ قُدُّوسٌ رَبُّ الْمَلَائِكَةِ وَالرُّوحِ", "Sübbûhun kuddûsün rabbül-melâiketi ver-rûh.", "Meleklerin ve Ruh’un Rabbi her kusurdan uzaktır, mukaddestir.", "Müslim 487 • İlgili rivayet: Taberânî, Kitâbü’d-Duâ, JK s. 183", "Hz. Âişe’nin naklettiği bu zikir, rükû ve secdede Allah’ın yüceliğini anmaya örnektir."],
+["Namaz", "İki secde arasında", "رَبِّ اغْفِرْ لِي رَبِّ اغْفِرْ لِي", "Rabbiğfir lî rabbiğfir lî.", "Rabbim, beni bağışla. Rabbim, beni bağışla.", "Ebû Dâvûd 874 • İlgili rivayet: Nevevî, el-Ezkâr, JK s. 48", "Kısa bir duraklamada içtenlikle af istemeyi öğretir."],
+["İlim ve ahlâk", "Güzel ahlâk", "وَاهْدِنِي لِأَحْسَنِ الْأَخْلَاقِ لَا يَهْدِي لِأَحْسَنِهَا إِلَّا أَنْتَ", "Vehdinî li-ahsenil-ahlâk lâ yehdî li-ahsenihâ illâ ent.", "Beni en güzel ahlâka yönelt. Ona ancak sen yöneltirsin.", "Müslim 771 • İlgili rivayet: Nevevî, el-Ezkâr, JK s. 35", "Namazda okunan uzun bir duanın bu bölümünde davranışların güzelleşmesi istenir."],
+["İlim ve ahlâk", "Faydasız bilgiden korunma", "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ وَمِنْ قَلْبٍ لَا يَخْشَعُ وَمِنْ نَفْسٍ لَا تَشْبَعُ وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا", "Allâhümme innî eûzü bike min ilmin lâ yenfeu ve min kalbin lâ yahşau ve min nefsin lâ teşbeu ve min da‘vetin lâ yüstecâbü lehâ.", "Allah’ım, yararsız bilgiden, ürpermeyen kalpten, doymayan nefisten ve kabul görmeyen duadan sana sığınırım.", "Müslim 2722 • İlgili rivayet: Nevevî, el-Ezkâr, JK s. 311", "Bilginin hayata kattığı iyiliği ve insanın arzularını sorgulamasına vesile olur."],
+["Rızık", "Nimetin devamı", "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ وَتَحَوُّلِ عَافِيَتِكَ وَفُجَاءَةِ نِقْمَتِكَ وَجَمِيعِ سَخَطِكَ", "Allâhümme innî eûzü bike min zevâli ni‘metik ve tehavvüli âfiyetik ve fücâeti nikmetik ve cemîi sehatik.", "Allah’ım, nimetinin gitmesinden, verdiğin esenliğin değişmesinden, ansızın gelen cezandan ve gazabının her türünden sana sığınırım.", "Müslim 2739 • İlgili rivayet: Taberânî, Kitâbü’d-Duâ, JK s. 398", "Eldeki nimetlerin değerini kaybetmeden önce fark etmeye çağırır."],
+["İlim ve ahlâk", "Öfke anında", "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ", "Eûzü billâhi mineş-şeytânir-racîm.", "Kovulmuş şeytandan Allah’a sığınırım.", "Buhârî 3282 • İlgili rivayet: Nevevî, el-Ezkâr, JK s. 237", "Peygamberin tartışma sırasında tavsiye ettiği bu söz, öfkeyle hareket etmeden önce durmayı hatırlatır."]
   ];
-  const manuscripts = [
-    ['Şemsü’l-maârif ve letâifü’l-avârif','شمس المعارف ولطائف العوارف','Bilgilerin güneşi ve incelikler. Bûnî’ye nispet edilen bu eserde harfler, sayılar ve ilâhî isimler arasındaki sembolik ilişkiler ele alınır. Nüshalar arasında farklar vardır.','Princeton','https://digital-collections.princeton.edu/i/شمس-المعارف-ولطائف-العوارف/item/60acb5cd-f5ea-4d58-b61c-1c0f985ddc52/viewer/1'],
-    ['Şümûsü’l-envâr ve künûzü’l-esrâr','شموس الأنوار وكنوز الأسرار','Nurların güneşleri ve sırların hazineleri. İbnü’l-Hâc et-Tilimsânî’ye nispet edilen eserin yazma nüshası. Harf ve vefk geleneğiyle ilgili tarihî bir kaynak.','Princeton','https://digital-collections.princeton.edu/i/كتاب-شموس-الانوار-وكنوز-الاسرار/item/567baddd-d5d4-48c9-b49f-fde3544d5809/metadata'],
-    ['Mecmûu’l-letâif ve yenbûu’z-zerâif','مجموع اللطائف وينبوع الظرائف','İncelikler derlemesi ve zarafetler pınarı. 17. yüzyıla ait bu yazmada tasavvufî dualar ve havâs metinleri bir araya getirilmiştir.','ABD Kongre Kütüphanesi','https://www.loc.gov/resource/gdcwdl.wdl_10656/?sp=1']
+  const dailyCount=pages.length;
+  const cel=[
+["Besmele", "بَدَأْتُ بِبِسْمِ اللَّهِ رُوحِي بِهِ اهْتَدَتْ\nإِلَى كَشْفِ أَسْرَارٍ بِبَاطِنِهِ انْطَوَتْ", "Bede’tü bi-bismillâhi rûhî bihî ihtedet.\nİlâ keşfi esrârin bi-bâtınihî intavet.", "Allah’ın adıyla başladım. Ruhum bu adın içinde saklı sırları keşfetmeye onunla yöneldi."],
+["Salavat", "وَصَلَّيْتُ بِالثَّانِي عَلَى خَيْرِ خَلْقِهِ\nمُحَمَّدٍ مَنْ زَاحَ الضَّلَالَةَ وَالْغَلَتْ", "Ve salleytü bi’s-sânî alâ hayri halkıhî.\nMuhammedin men zâha’d-dalâlete ve’l-galet.", "Ardından yanlışı ve sapmayı gideren, yaratılmışların hayırlısı Muhammed’e salât ettim."],
+["İlâhî isim", "إِلَهِي لَقَدْ أَقْسَمْتُ بِاسْمِكَ دَاعِيًا\nبَاجٍ وَمَاهُوجٍ جَلَتْ فَتَجَلْجَلَتْ", "İlâhî lekad aksemtü bi’smike dâiyâ.\nBâcin ve mâhûcin celet fetecelcelet.", "Allah’ım, ismini anarak sana sesleniyor, Bâc ve Mâhûc sözleriyle niyaz ediyorum."],
+["İşlerde kolaylık", "سَأَلْتُكَ بِالِاسْمِ الْمُعَظَّمِ قَدْرُهُ\nوَيَسِّرْ أُمُورِي يَا إِلَهِي بِصَلْمَهَتْ", "Seeltüke bi’l-ismi’l-muazzami kadruhû.\nVe yessir umûrî yâ ilâhî bi-salmehet.", "Değeri yüce adınla senden istedim. İlâhım, işlerimi kolaylaştır."],
+["Hayy ve Kayyûm", "وَيَا حَيُّ يَا قَيُّومُ أَدْعُوكَ رَاجِيًا\nبَاجٍ أَيُوجٍ جَلْجَلِيُّوتٍ هَلْهَلَتْ", "Ve yâ Hayyü yâ Kayyûmü ed’ûke râciyâ.\nBâcin eyûcin celceliyyûtin helhelet.", "Ey daima diri olan, varlığı ayakta tutan, ümidimi sana bağlayıp sana sesleniyorum."],
+["Ateşin sönmesi", "بِصَمْصَامٍ طَمْطَامٍ وَيَا خَيْرَ بَازِخٍ\nبِمِحْرَاشٍ مِهْرَاشٍ بِهِ النَّارُ أُخْمِدَتْ", "Bi-samsâmin tamtâmin ve yâ hayra bâzihin.\nBi-mihrâşin mihrâşin bihi’n-nâru uhmidet.", "Şair, Samsâm ve Tamtâm gibi sözlerin ardından ateşin sönüşünü anar."],
+["İcabet", "بَاجٍ أَهُوجٍ يَا إِلَهِي مُهَوِّجٍ\nوَيَا جَلْجَلُوتٍ بِالْإِجَابَةِ هَلْهَلَتْ", "Bâcin ehûcin yâ ilâhî mühevvicin.\nVe yâ celcelûtin bi’l-icâbeti helhelet.", "İlâhım, sana sesleniyor ve yakarışıma karşılık vermeni umuyorum."],
+["Kalbin dirilişi", "لِتُحْيِيَ حَيَاةَ الْقَلْبِ مِنْ دَنَسٍ بِهِ\nبِقَيُّومٍ قَامَ السِّرُّ فِيهِ وَأَشْرَقَتْ", "Li-tuhyiye hayâte’l-kalbi min denesin bihî.\nBi-Kayyûmin kâme’s-sirru fîhi ve eşrakat.", "Kalbimi üstündeki kirden arındırıp yeniden dirilt. Kayyûm adıyla içimdeki sır aydınlansın."],
+["Yüze vuran ışık", "عَلَيَّ ضِيَاءٌ مِنْ بَوَارِقِ نُورِهِ\nفَلَاحَ عَلَى وَجْهِي سَنَاءٌ وَأَبْرَقَتْ", "Aleyye diyâün min bevâriki nûrihî.\nFe-lâha alâ vechî senâün ve ebrakat.", "Nurundan çakan bir ışık üzerime düştü. Parıltısı yüzümde belirdi."],
+["Rahmet yağmuru", "وَصُبَّ عَلَى قَلْبِي شَآبِيبُ رَحْمَةٍ\nبِحِكْمَةِ مَوْلَانَا الْكَرِيمِ فَانْطَقَتْ", "Ve subbe alâ kalbî şeâbîbü rahmetin.\nBi-hikmeti mevlâne’l-kerîmi fe’ntakat.", "Kalbime sağanak sağanak merhamet yağdır. Kerem sahibi Rabbimizin hikmetiyle dilim açılsın."],
+["Heybet", "أَحَاطَتْ بِيَ الْأَنْوَارُ مِنْ كُلِّ جَانِبٍ\nوَهَيْبَةُ مَوْلَانَا الْعَظِيمِ بِنَا عَلَتْ", "Ehâtat biye’l-envâru min külli cânibin.\nVe heybetü mevlâne’l-azîmi binâ alet.", "Her yandan ışıklarla kuşatıldım. Yüce Rabbimizin heybeti bizi yükseltti."],
+["Tesbih", "فَسُبْحَانَكَ اللَّهُمَّ يَا خَيْرَ خَالِقٍ\nوَيَا خَيْرَ خَلَّاقٍ وَأَكْرَمَ مَنْ بَعَتْ", "Fe-sübhâneke Allâhümme yâ hayra hâlikin.\nVe yâ hayra hallâkin ve ekreme men beat.", "Allah’ım, yaratanların en hayırlısı ve en cömert olan, seni her eksiklikten uzak tutarım."],
+["Murada ermek", "فَبَلِّغْنِي قَصْدِي وَكُلَّ مَأْرِبِي\nبِحَقِّ حُرُوفٍ بِالْهِجَاءِ تَجَمَّعَتْ", "Fe-belliğnî kasdî ve külle me’rebî.\nBi-hakkı hurûfin bi’l-hicâi tecemmeat.", "Bir araya gelen harfleri anarak dileğime ve amaçlarıma ulaşmayı senden istiyorum."],
+["Harfler", "بِسِرِّ حُرُوفٍ أُودِعَتْ فِي عَزِيمَتِي\nبِنُورِ سَنَاءِ الِاسْمِ وَالرُّوحِ قَدْ عَلَتْ", "Bi-sirri hurûfin ûdiat fî azîmetî.\nBi-nûri senâi’l-ismi ve’r-rûhi kad alet.", "Yakarışıma yerleştirilmiş harflerin sırrı ve ismin parlaklığıyla ruhum yükseldi."],
+["Gönül aydınlığı", "أَفِضْ لِي مِنَ الْأَنْوَارِ فَيْضَةَ مُشْرِقٍ\nعَلَيَّ وَأَحْيِ مَيْتَ قَلْبِي بِطَيْطَغَتْ", "Efid lî mine’l-envâri feydate müşrikin.\nAleyye ve ahyi meyte kalbî bi-taytağat.", "Üzerime doğan ışıklardan bolca ver ve cansız kalmış gönlümü dirilt."],
+["Vakar", "أَلَا وَأَلْبِسَنِّي هَيْبَةً وَجَلَالَةً\nوَكُفَّ يَدَيِ الْأَعْدَاءِ عَنِّي بِعَلْمَهَتْ", "Elâ ve elbisenni heybeten ve celâleten.\nVe küffe yedeyi’l-a’dâi annî bi-almehet.", "Bana saygınlık ve ağırbaşlılık ver. Düşmanların ellerini benden uzak tut."],
+["Hasetten korunma", "أَلَا وَاحْجُبَنِّي مِنْ عَدُوٍّ وَحَاسِدٍ\nبِحَقِّ شَمَاخٍ أَشْمَخٍ سَلَّمَتْ سَمَتْ", "Elâ vahcübenni min adüvvin ve hâsidin.\nBi-hakkı şemâhin eşmehin sellemet semet.", "Düşmanın ve kıskanç kişinin zararına karşı bana perde ol."],
+["Karanlığın dağılması", "بِنُورِ جَلَالٍ بَازِخٍ وَشَرَنْطَخٍ\nبِقُدُّوسٍ بَرْكُوتٍ بِهِ الظُّلْمَةُ انْجَلَتْ", "Bi-nûri celâlin bâzihin ve şerantahin.\nBi-Kuddûsin berkûtin bihi’z-zulmetü’n-celet.", "Kuddûs adının geçtiği bu yakarışta yüceliğin ışığıyla karanlık dağılır."],
+["Hacet", "أَلَا وَاقْضِ يَا رَبَّاهُ بِالنُّورِ حَاجَتِي\nبِنُورِ أَشْمَخٍ جَلْيًا سَرِيعًا قَدِ انْقَضَتْ", "Elâ vakdi yâ Rabbâhü bi’n-nûri hâcetî.\nBi-nûri eşmehin celyen serîan kadi’n-kadat.", "Ey Rabbim, aydınlığınla ihtiyacımı gider. Dileğimin gecikmeden karşılanmasını istiyorum."],
+["Kolaylık", "بِيَاهٍ وَيَايُوهٍ نَمُوهٍ أَصَالِيًا\nوَيَا عَالِيًا يَسِّرْ أُمُورِي بِصَيْصَلَتْ", "Bi-yâhin ve yâyûhin nemûhin asâliyâ.\nVe yâ âliyen yessir umûrî bi-saysalet.", "Ey yüceler yücesi, yakarışımla sana yöneldim. İşlerimi kolay kıl."],
+["İlim", "وَامْنَحْنِي يَا ذَا الْجَلَالِ كَرَامَةً\nبِأَسْرَارِ عِلْمٍ يَا حَلِيمُ بِكَ انْجَلَتْ", "Vemnahnî yâ ze’l-celâli kerâmeten.\nBi-esrâri ilmin yâ Halîmü bike’n-celet.", "Ey celâl sahibi, bana ikram et. Ey Halîm, bilginin örtülü yanları seninle açılır."],
+["Güçlükten çıkış", "وَخَلِّصْنِي مِنْ كُلِّ هَوْلٍ وَشِدَّةٍ\nبِنَصِّ حَكِيمٍ قَاطِعِ السِّرِّ أَسْبَلَتْ", "Ve hallisnî min külli hevlin ve şiddetin.\nBi-nassı hakîmin kâtıi’s-sirri esbelet.", "Beni büyük korkulardan ve darlıklardan kurtar. Hikmetli sözünle bana yol aç."],
+["Kırık kalp", "وَاحْرُسْنِي يَا ذَا الْجَلَالِ بِكَافِ كُنْ\nأَيَا جَابِرَ الْقَلْبِ الْكَسِيرِ مِنَ الْخَبَتْ", "Vahrusnî yâ ze’l-celâli bi-kâfi kün.\nEyâ câbira’l-kalbi’l-kesîri mine’l-habet.", "Ey kırılmış gönlü onaran, ey celâl sahibi, “Ol” emrinle beni koru."],
+["Deniz ve kara", "وَسَلِّمْ بِبَحْرٍ وَأَعْطِنِي خَيْرَ بَرِّهَا\nفَأَنْتَ مَلَاذِي وَالْكُرُوبُ بِكَ انْجَلَتْ", "Ve sellim bi-bahrin ve a’tınî hayra berrihâ.\nFe-ente melâzî ve’l-kurûbu bike’n-celet.", "Denizde esenlik, karada hayır ver. Sığınağım sensin. Sıkıntılar seninle dağılır."],
+["Rızık", "وَصُبَّ عَلَيَّ الرِّزْقَ صَبَّةَ رَحْمَةٍ\nفَأَنْتَ رَجَاءُ الْعَالَمِينَ وَلَوْ طَغَتْ", "Ve subbe aleyye’r-rizka sabbete rahmetin.\nFe-ente recâü’l-âlemîne ve lev tağat.", "Rahmetinle bana bol rızık gönder. İnsanlar sınırı aşsa da âlemlerin ümidi sensin."],
+["Düşmanlık", "وَأَصْمِمْ وَأَبْكِمْ ثُمَّ أَعْمِ عَدُوَّنَا\nوَأَخْرِسْهُمْ يَا ذَا الْجَلَالِ بِحَوْسَمَتْ", "Ve asmim ve ebkim sümme a’mi adüvvenâ.\nVe ahrishüm yâ ze’l-celâli bi-havsemet.", "Şair düşmanın duymasını, konuşmasını ve görmesini engellemesi için Allah’a yakarır."],
+["Hatadan sakınmak", "وَفِي حَوْسَمٍ مَعَ دَوْسَمٍ وَبَرَاسَمٍ\nتَحَصَّنْتُ بِالِاسْمِ الْعَظِيمِ مِنَ الْغَلَتْ", "Ve fî havsemin mea devsemin ve berâsemin.\nTehassantü bi’l-ismi’l-azîmi mine’l-galet.", "Havsem, Devsem ve Berâsim sözlerini anarak yüce adınla yanılgıdan korunmayı diledim."],
+["Gönüllerde kabul", "وَاعْطِفْ قُلُوبَ الْعَالَمِينَ بِأَسْرِهَا\nعَلَيَّ وَأَلْبِسَنِّي قَبُولًا بِشَلْمَهَتْ", "Va’tıf kulûbe’l-âlemîne bi-esrihâ.\nAleyye ve elbisenni kabûlen bi-şelmehet.", "İnsanların kalplerini bana karşı yumuşat ve bana hüsnükabul nasip et."],
+["İzzet", "وَيَسِّرْ أُمُورِي يَا إِلَهِي وَأَعْطِنِي\nمِنَ الْعِزِّ وَالْعُلْيَا بِشَمْخٍ وَأَشْمَخَتْ", "Ve yessir umûrî yâ ilâhî ve a’tınî.\nMine’l-izzi ve’l-ulyâ bi-şemhin ve eşmehat.", "İlâhım, işlerimi kolaylaştır. Bana saygınlık ve yüksek bir mertebe ver."],
+["Kalp temizliği", "وَأَسْبِلْ عَلَيْنَا السَّتْرَ وَاشْفِ قُلُوبَنَا\nفَأَنْتَ شِفَاءٌ لِلْقُلُوبِ مِنَ الْغَشَتْ", "Ve esbil aleynâ’s-setra veşfi kulûbenâ.\nFe-ente şifâün li’l-kulûbi mine’l-ğaşet.", "Üzerimize örtünü ger ve gönüllerimize şifa ver. Kalpleri hileden arındıran sensin."],
+["Kazanç", "وَبَارِكْ لَنَا اللَّهُمَّ فِي جَمْعِ كَسْبِنَا\nوَحُلَّ عُقُودَ الْعُسْرِ بِيَايُوهٍ ارْتَحَتْ", "Ve bârik lenâ Allâhümme fî cem’i kesbinâ.\nVe hulle ukûde’l-usri bi-yâyûhin irtehat.", "Allah’ım, bütün kazancımıza bereket ver. Güçlüğün düğümlerini çöz ki rahat bulayım."],
+["Rızkın kaynağı", "بِيَاهٍ وَيَايُوهٍ وَيَا خَيْرَ بَازِخٍ\nوَيَا مَنْ لَنَا الْأَرْزَاقُ مِنْ جُودِهِ نَمَتْ", "Bi-yâhin ve yâyûhin ve yâ hayra bâzihin.\nVe yâ men lene’l-erzâku min cûdihî nemet.", "Ey rızkımızı cömertliğiyle çoğaltan, sana sesleniyorum."],
+["Savunma", "نَرُدُّ بِكَ الْأَعْدَاءَ مِنْ كُلِّ وِجْهَةٍ\nوَبِالِاسْمِ تَرْمِيهِمْ مِنَ الْبُعْدِ بِالشَّتَتْ", "Neruddü bike’l-a’dâe min külli vichetin.\nVe bi’l-ismi termîhim mine’l-bu’di bi’ş-şetet.", "Her yönden gelen düşmanı senin yardımınla geri çeviririz. Adınla onların dağılışını dileriz."],
+["Himaye", "وَاخْذُلْهُمْ يَا ذَا الْجَلَالِ بِفَضْلِ مَنْ\nإِلَيْهِ سَعَتْ ضَبُّ الْفَلَاةِ وَقَدْ شَكَتْ", "Vahzülhüm yâ ze’l-celâli bi-fadli men.\nİleyhi seat dabbu’l-felâti ve kad şeket.", "Ey celâl sahibi, çölde bir canlının kendisine sığındığı zâtın hatırına düşmanları yardımsız bırak."],
+["Ümit", "فَأَنْتَ رَجَائِي يَا إِلَهِي وَسَيِّدِي\nفَقُلَّ لَمِيمَ الْجَيْشِ إِنْ رَامَ بِي عَبَتْ", "Fe-ente recâî yâ ilâhî ve seyyidî.\nFe-kulle lemîme’l-ceyşi in râme bî abet.", "İlâhım ve efendim, ümidim sensin. Bana kötülük etmek isteyen topluluğa engel ol."],
+["Tuzağın bozulması", "وَكُفَّ جَمِيعَ الْمُضِرِّينَ كَيْدَهُمْ\nوَعَنِّي بِأَقْسَامِكَ حَتْمًا وَمَا حَوَتْ", "Ve küffe cemîa’l-mudırrîne keydehüm.\nVe annî bi-aksâmike hatmen ve mâ havet.", "Bana zarar vermek isteyenlerin düzenlerini benden uzaklaştır."],
+["Cömertlik", "فَيَا خَيْرَ مَسْئُولٍ وَأَكْرَمَ مَنْ أَعْطَى\nوَيَا خَيْرَ مَأْمُولٍ إِلَى أُمَّةٍ خَلَتْ", "Fe-yâ hayra mes’ûlin ve ekreme men a’tâ.\nVe yâ hayra me’mûlin ilâ ümmetin halet.", "Ey kendisinden istenenlerin en hayırlısı, verenlerin en cömerdi, geçmiş ümmetlerin de ümit bağladığı!"],
+["Sevinç", "أَقِدْ كَوْكَبِي بِالِاسْمِ نُورًا وَبَهْجَةً\nمَدَى الدَّهْرِ وَالْأَيَّامِ يَا نُورُ جَلْجَلَتْ", "Ekid kevkebî bi’l-ismi nûren ve behceten.\nMede’d-dehri ve’l-eyyâmi yâ Nûru celcelet.", "Ey Nur, adınla yıldızımı bütün günler boyunca ışık ve sevinçle parlat."],
+["Celâl", "بَاجٍ أَهُوجٍ جَلْمَهُوجٍ جَلَالَةٍ\nجَلِيلٍ جَلْجَلِيُّوتٍ جَمَاهٍ تَمَهْرَجَتْ", "Bâcin ehûcin celmehûcin celâletin.\nCelîlin celceliyyûtin cemâhin temehracet.", "Bâc ve Celceliyyût gibi lafızların arasında yücelik ve heybet anılır."],
+["Sembolik adlar", "بِتَعْدَادِ أَبْرُومٍ وَسِمْرَازِ أَبْرَمٍ\nوَبَهْرَةَ تِبْرِيزٍ وَأُمٍّ تَبَرَّكَتْ", "Bi-ta’dâdi ebrûmin ve simrâzi ebrem.\nVe behrate tibrîzin ve ümmin teberreket.", "Ebrûm, Semrâz ve benzeri sözlerle bereket arayışı dile getirilir."],
+["Kandil", "تُقَادُ سِرَاجُ النُّورِ سِرًّا بَيَانَةً\nتُقَادُ سِرَاجُ السُّرْجِ سِرًّا تَنَوَّرَتْ", "Tükâdü sirâcü’n-nûri sirran beyâneten.\nTükâdü sirâcü’s-sürci sirran tenevveret.", "Işığın kandili içten içe yanar. Kandillerin ışığı gizlice parıldar."],
+["Sönen ateş", "بِنُورِ جَلَالٍ بَازِخٍ وَشَرَنْطَخٍ\nبِقُدُّوسٍ بَرْكُوتٍ بِهِ النَّارُ أُخْمِدَتْ", "Bi-nûri celâlin bâzihin ve şerantahin.\nBi-Kuddûsin berkûtin bihi’n-nâru uhmidet.", "Celâlin nuru ve Kuddûs adı anılırken ateşin söndüğü anlatılır."],
+["Husumet", "بِيَاهٍ وَيَايُوهٍ نَمُوهٍ أَصَالِيًا\nبِطَمْطَامٍ مِهْرَاشٍ لِنَارِ الْعِدَا سَمَتْ", "Bi-yâhin ve yâyûhin nemûhin asâliyâ.\nBi-tamtâmin mihrâşin li-nâri’l-idâ semet.", "Şair birtakım özel lafızlarla düşmanlık ateşinin dinmesini ister."],
+["Hâl ve Ehîl", "بِهَالٍ أَهِيلٍ شَلْعٍ شَلْعُوبٍ شَالِعٍ\nطَهِيٍّ طَهُوبٍ طَيْطَهُوبٍ طَيْطَهَتْ", "Bi-hâlin ehîlin şel’in şel’ûbin şâliin.\nTahiyyin tahûbin taytahûbin taytahet.", "Bu beyit Hâl ve Ehîl ile başlayan ses dizilerinden oluşur. Kesin bir Türkçe karşılığı bilinmiyor."],
+["Yemin", "أَنُوخٍ بِيَمْلُوخٍ وَأَبْرُوخٍ أُقْسِمَتْ\nبِتَمْلِيخِ آيَاتٍ شَمُوخٍ تَشَمَّخَتْ", "Enûhin bi-yemlûhin ve ebrûhin uksimet.\nBi-temlîhi âyâtin şemûhin teşemmehat.", "Enûh, Yemlûh ve Ebrûh gibi sözlerle yemin edilir, yücelik işaretleri anılır."],
+["Özel lafızlar", "أَبَاذِيخَ بَيْذُوخٍ وَذَيْمُوخٍ بَعْدَهَا\nخَمَارُوخٍ يَشْرُوخٍ بِشَرْخٍ تَشَمَّخَتْ", "Ebâzîha beyzûhin ve zeymûhin ba’dehâ.\nHamârûhin yeşrûhin bi-şerhin teşemmehat.", "Ebâzîh, Beyzûh ve Zeymûh ile süren dizinin kelime kelime anlamı belirsizdir."],
+["Kâinat", "بِبَلْخٍ وَسِمْيَانٍ وَبَازُوخٍ بَعْدَهَا\nبِذَيْمُوخٍ أَشْمُوخٍ بِهِ الْكَوْنُ عُمِّرَتْ", "Bi-belhin ve simyânin ve bâzûhin ba’dehâ.\nBi-zeymûhin eşmûhin bihi’l-kevnü ummiret.", "Belh ve Semyân gibi ifadelerin ardından âlemin mamur oluşu zikredilir."],
+["Duanın kabulü", "بِشَلْمَخَتِ اقْبَلْ دُعَائِي وَكُنْ مَعِي\nوَكُنْ لِي مِنَ الْأَعْدَاءِ حَسْبِي فَقَدْ بَغَتْ", "Bi-şelmahat ikbel duâî ve kün maî.\nVe kün lî mine’l-a’dâi hasbî fekad bağat.", "Duamı kabul et ve yanımda ol. Bana haksızlık edenlere karşı sen bana yet."],
+["Rüzgâr", "فَيَا شَمْخَثَا يَا شَمْخَثَا أَنْتَ شَمْلَخَا\nوَيَا عَيْطَلَا هَطْلُ الرِّيَاحِ تَخَلْخَلَتْ", "Fe-yâ şemhasâ yâ şemhasâ ente şemlehâ.\nVe yâ aytalâ hatlü’r-riyâhi tehalhalet.", "Tekrarlanan hitapların sonunda rüzgârların hareketi tasvir edilir."],
+["Kapıya sığınmak", "بِكَ الْحَوْلُ وَالصَّوْلُ الشَّدِيدُ لِمَنْ أَتَى\nلِبَابِ جَنَابِكَ وَالْتَجَى ظُلْمَةُ انْجَلَتْ", "Bike’l-havlü ve’s-savlü’ş-şedîdü li-men etâ.\nLi-bâbi cenâbike ve’l-tecâ zulmetü’n-celet.", "Kapına gelip sığınan gücü sende bulur. Onun karanlığı açılır."],
+["Tâhâ ve Yâsîn", "بِطَهَ وَيَسِينَ وَطَا سِينَ كُنْ لَنَا\nبِطَسِينَ مِيمٍ لِلسَّعَادَةِ أَقْبَلَتْ", "Bi-Tâhâ ve Yâsîn ve Tâ Sîn kün lenâ.\nBi-Tâ Sîn Mîm li’s-saâdeti akbelet.", "Tâhâ, Yâsîn, Tâ Sîn ve Tâ Sîn Mîm’i anarak yardımını ve mutluluğu diliyoruz."],
+["Nazar", "وَكَافٍ وَهَا يَاءٍ وَعَيْنٍ وَصَادِهَا\nكِفَايَتُنَا مِنْ كُلِّ عَيْنٍ بِنَا حَوَتْ", "Ve kâfin ve hâ yâin ve aynin ve sâdihâ.\nKifâyetünâ min külli aynin binâ havet.", "Kâf, Hâ, Yâ, Ayn ve Sâd harfleri anılarak kuşatan bakışlara karşı korunma dilenir."],
+["Koruyucu", "بِحَا مِيمٍ عَيْنٍ ثُمَّ سِينٍ وَقَافِهَا\nحِمَايَتُنَا مِنْهَا الْجِبَالُ تَزَلْزَلَتْ", "Bi-Hâ Mîmin aynin sümme sînin ve kâfihâ.\nHimâyetünâ minhâ’l-cibâlü tezelzelet.", "Hâ Mîm, Ayn Sîn Kâf anılır. Dağları sarsan güç karşısında korunma istenir."],
+["Duhân", "بِقَافٍ وَنُونٍ ثُمَّ حَا مِيمٍ بَعْدَهَا\nوَفِي سُورَةِ الدُّخَانِ سِرًّا قَدْ أُحْكِمَتْ", "Bi-kâfin ve nûnin sümme Hâ Mîmin ba’dehâ.\nVe fî sûreti’d-Duhâni sirran kad uhkimet.", "Kâf, Nûn ve Hâ Mîm’den sonra Duhân sûresinde saklı bir hikmete işaret edilir."],
+["Sûreler", "بِأَلِفٍ وَلَامٍ وَالنِّسَا وَعُقُودِهَا\nوَفِي سُورَةِ الْأَنْعَامِ وَالنُّورِ نُوِّرَتْ", "Bi-elifin ve lâmin ve’n-Nisâ ve ukûdihâ.\nVe fî sûreti’l-En’âmi ve’n-Nûri nüvviret.", "Elif ve Lâm ile Nisâ, akitler, En‘âm ve Nûr anılarak aydınlıktan söz edilir."],
+["Elif Lâm Râ", "وَأَلِفٍ وَلَامٍ ثُمَّ رَاءٍ بِسِرِّهَا\nعَلَوْتُ بِنُورِ الِاسْمِ مِنْ كُلِّ مَا جَنَتْ", "Ve elifin ve lâmin sümme râin bi-sirrihâ.\nAlevtü bi-nûri’l-ismi min külli mâ cenet.", "Şair bu harfleri zikreder ve ismin nuruyla yükseldiğini söyler."],
+["Ruhların buluşması", "وَأَلِفٍ وَلَامٍ ثُمَّ مِيمٍ وَرَائِهَا\nإِلَى مَجْمَعِ الْأَرْوَاحِ وَالرُّوحُ قَدْ عَلَتْ", "Ve elifin ve lâmin sümme mîmin ve râihâ.\nİlâ mecmai’l-ervâhi ve’r-rûhu kad alet.", "Elif, Lâm, Mîm ve Râ anılırken ruhun, ruhların buluştuğu yere yükselişi anlatılır."],
+["Hâ Mîm sûreleri", "بِسِرِّ حَوَامِيمِ الْكِتَابِ جَمِيعِهَا\nعَلَيْكَ بِفَضْلِ النُّورِ يَا نُورُ أُقْسِمَتْ", "Bi-sirri havâmîmi’l-kitâbi cemîihâ.\nAleyke bi-fadli’n-nûri yâ Nûru uksimet.", "Ey Nur, Hâ Mîm ile başlayan sûrelerin hepsini ve ışığın lütfunu anarak sana yöneldim."],
+["Gökyüzü", "بِعَمَّ عَبَسَ وَالنَّازِعَاتِ وَطَارِقٍ\nوَفِي وَالسَّمَاءِ ذَاتِ الْبُرُوجِ وَزُلْزِلَتْ", "Bi-Amme Abese ve’n-Nâziâti ve Târıkın.\nVe fî ve’s-semâi zâti’l-burûci ve zülzilet.", "Amme, Abese, Nâziât, Târık, burçlarla dolu gök ve yerin sarsılması anılır."],
+["Mülk ve diğer sûreler", "بِحَقِّ تَبَارَكَ ثُمَّ نُونٍ وَسَائِلٍ\nوَفِي سُورَةِ التَّهْمِيزِ وَالشَّمْسِ كُوِّرَتْ", "Bi-hakkı Tebâreke sümme Nûnin ve Sâilin.\nVe fî sûreti’t-tehmîzi ve’ş-şemsi küvviret.", "Tebâreke, Nûn, isteyen kişi, Hümeze ve güneşin dürülmesi ifadelerine yer verilir."],
+["Yakınlık", "وَبِالذَّارِيَاتِ الذَّرِّ وَالنَّجْمِ إِذْ هَوَى\nوَبِاقْتَرَبَتْ لِيَ الْأُمُورُ تَقَرَّبَتْ", "Ve bi’z-Zâriyâti’z-zerri ve’n-Necmi iz hevâ.\nVe bi’kterebet liye’l-umûru tekarrebet.", "Zâriyât, kayan yıldız ve yaklaşan saat anılır. Uzak görünen işlerim bana yakınlaştı."],
+["Tilâvet", "وَفِي سُوَرِ الْقُرْآنِ حِزْبًا وَآيَةً\nعَدَدَ مَا قَرَأَ الْقَارِي وَمَا قَدْ تَنَزَّلَتْ", "Ve fî süveri’l-Kur’âni hizben ve âyeten.\nAdede mâ karae’l-kârî ve mâ kad tenezzelet.", "Kur’an’ın sûrelerini, bölümlerini ve âyetlerini, okunan ve indirilenlerin sayısınca anıyorum."],
+["Kitaplar", "فَأَسْأَلُكَ يَا مَوْلَايَ فِي فَضْلِكَ الَّذِي\nعَلَى كُلِّ مَا أَنْزَلْتَ كُتُبًا تَفَضَّلَتْ", "Fe-es’elüke yâ Mevlâye fî fadlike’llezî.\nAlâ külli mâ enzelte kütüben tefaddalet.", "Efendim, indirdiğin kitaplara değer katan lütfundan bana da vermeni diliyorum."],
+["Kadim hitaplar", "بَاهِيًّا شَرَاهِيًّا أَذُونَايِ صَبْوَةٍ\nأَصْبَاوُثٍ إِلِ شَدَّايَ أَقْسَمْتُ بِطَيْطَغَتْ", "Bâhiyyen şerâhiyyen ezûnâyi sabvetin.\nEsbâvûsin ili Şeddâye aksemtü bi-taytağat.", "Ehiyâ ve Şerâhiyâ gibi farklı dil geleneklerinden gelen hitaplarla yemin edilir."],
+["Fetih", "بِسِرِّ بُدُوحٍ أَجْهَزَطٍ بَطَدٍ زَهَجٍ\nبِوَاحِ الْوَاحَا بِالْفَتْحِ وَالنَّصْرِ أَسْرَعَتْ", "Bi-sirri budûhin echezetin betadin zehecin.\nBi-vâhi’l-vâhâ bi’l-fethi ve’n-nasri esraat.", "Bedûh ve harf kümeleriyle açılış ve yardımın çabuk gelmesi umulur."],
+["Ani sıkıntı", "بِنُورِ فَجَشٍ مَعَ ثَطْخَزٍ يَا سَيِّدِي\nوَبِالْآيَةِ الْكُبْرَى آمِنِّي مِنَ الْفَجَتْ", "Bi-nûri feceşin mea sethazin yâ seyyidî.\nVe bi’l-âyeti’l-kübrâ âminnî mine’l-fecet.", "Efendim, anılan harflerin nuru ve büyük işaretle beni ansızın gelen korkudan koru."],
+["Dağınıklık", "بِحَقِّ فَقَجٍ مَعَ مَخْمَةٍ يَا إِلَهَنَا\nبِأَسْمَائِكَ الْحُسْنَى أَجِرْنِي مِنَ الشَّتَتْ", "Bi-hakkı fekacin mea mahmetin yâ ilâhenâ.\nBi-esmâike’l-hüsnâ ecirnî mine’ş-şetet.", "Allah’ımız, güzel isimlerinle beni dağılıp parçalanmaktan koru."],
+["Mûsâ’nın asası", "حُرُوفٌ لِبَهْرَامٍ عَلَتْ وَتَشَامَخَتْ\nوَاسْمُ عَصَا مُوسَى بِهِ الظُّلْمَةُ انْجَلَتْ", "Hurûfun li-Behrâmin alet ve teşâmehat.\nVe’smü asâ Mûsâ bihi’z-zulmetü’n-celet.", "Behrâm’a ait harfler ile Mûsâ’nın asasının adı anılır, karanlığın dağılışı anlatılır."],
+["Alçak gönüllülük", "تَوَسَّلْتُ يَا رَبِّ إِلَيْكَ بِسِرِّهَا\nتَوَسُّلَ ذِي ذُلٍّ بِهِ النَّاسُ اهْتَدَتْ", "Tevesseltü yâ Rabbi ileyke bi-sirrihâ.\nTevessüle zî züllin bihi’n-nâsü ihtedet.", "Rabbim, aczini bilen bir kul olarak bunların sırrıyla sana yaklaştım."],
+["Harflerin değeri", "حُرُوفٌ بِمَعْنَاهَا لَهَا الْفَضْلُ شُرِّفَتْ\nمَدَى الدَّهْرِ وَالْأَيَّامِ يَا رَبِّ انْحَنَتْ", "Hurûfun bi-ma’nâhâ lehe’l-fadlü şürrifet.\nMede’d-dehri ve’l-eyyâmi yâ Rabbi inhanet.", "Şair, harflerin anlamlarıyla şereflendiğini ve zaman boyunca Rabbine boyun eğdiğini söyler."],
+["Âyetlerle dua", "دَعَوْتُكَ يَا اللَّهُ حَقًّا وَإِنَّنِي\nتَوَسَّلْتُ بِالْآيَاتِ جَمْعًا بِمَا حَوَتْ", "Deavtüke yâ Allâhu hakkan ve innenî.\nTevesseltü bi’l-âyâti cem’an bimâ havet.", "Allah’ım, sana içtenlikle seslendim. Bütün âyetleri ve taşıdıkları anlamları vesile kıldım."],
+["Hayrın tamamlanması", "فَتِلْكَ حُرُوفُ النُّورِ فَاجْمَعْ خَوَاصَّهَا\nوَحَقِّقْ مَعَانِيهَا بِهَا الْخَيْرُ تُمِّمَتْ", "Fe-tilke hurûfu’n-nûri fecma’ havâssahâ.\nVe hakkik meânîhâ bihe’l-hayru tümmimet.", "Bu nur harflerinin özelliklerini bir araya getir. Anlamlarını gerçekleştir ve hayrı tamamla."],
+["Yardımcı dileği", "فَأَحْضِرْنِي عَوْنًا خَدِيمًا مُسَخَّرًا\nطُهَيْمَفَيَائِيلُ بِهِ الْكُرْبَةُ انْجَلَتْ", "Fe-ahdırnî avnen hadîmen müsehharâ.\nTuheymefeyâîlü bihi’l-kürbetü’n-celet.", "Şair sıkıntısını gidereceğini düşündüğü, adını verdiği bir yardımcının kendisine gönderilmesini ister."],
+["Ümmü’l-kitâb", "فَسَخِّرْ لِي فِيهَا خَدِيمًا يُطِيعُنِي\nبِفَضْلِ حُرُوفِ أُمِّ الْكِتَابِ وَمَا تَلَتْ", "Fe-sahhir lî fîhâ hadîmen yutîunî.\nBi-fadli hurûfi ümmi’l-kitâbi ve mâ telet.", "Fâtiha’nın ve ardından gelenin harfleriyle, kendisine itaat edecek bir yardımcı ister."],
+["Yüce isim", "وَأَسْأَلُكَ يَا مَوْلَايَ فِي اسْمِكَ الَّذِي\nبِهِ إِذَا دُعِيَ جَمْعُ الْأُمُورِ تَيَسَّرَتْ", "Ve es’elüke yâ Mevlâye fî’smike’llezî.\nBihî izâ düiye cem’u’l-umûri teyesseret.", "Efendim, kendisiyle sana seslenildiğinde işlerin kolaylaştığı adınla senden istiyorum."],
+["Acziyet", "إِلَهِي فَارْحَمْ ضَعْفِي وَاغْفِرْ لِي زَلَّتِي\nبِمَا قَدْ دَعَتْكَ الْأَنْبِيَاءُ وَتَوَسَّلَتْ", "İlâhî ferham da’fî vağfir lî zelletî.\nBimâ kad daatke’l-enbiyâü ve tevesselet.", "Allah’ım, peygamberlerin sana yakarışlarını anarak zayıflığıma merhamet etmeni ve hatamı affetmeni diliyorum."],
+["Teslimiyet", "أَيَا خَالِقِي يَا سَيِّدِي اقْضِ حَاجَتِي\nإِلَيْكَ أُمُورِي يَا إِلَهِي تَسَلَّمَتْ", "Eyâ hâlikî yâ seyyidî ikdi hâcetî.\nİleyke umûrî yâ ilâhî tesellemet.", "Yaratıcım, efendim, ihtiyacımı karşıla. İlâhım, bütün işlerimi sana bıraktım."],
+["Güzel isimler", "تَوَسَّلْتُ يَا رَبِّ إِلَيْكَ بِأَحْمَدَا\nوَأَسْمَائِكَ الْحُسْنَى الَّتِي هِيَ جُمِّعَتْ", "Tevesseltü yâ Rabbi ileyke bi-Ahmedâ.\nVe esmâike’l-hüsne’lletî hiye cümmiat.", "Rabbim, Ahmed’i ve bütün güzellikleri toplayan isimlerini vesile ederek sana yöneldim."],
+["Tövbe", "فَجُدْ وَاعْفُ وَاصْفَحْ يَا إِلَهِي بِتَوْبَةٍ\nعَلَى عَبْدِكَ الْمِسْكِينِ مِنْ نَظْرَةٍ عَبَتْ", "Fe-cüd va’fü vasfah yâ ilâhî bi-tevbetin.\nAlâ abdike’l-miskîni min nazratin abet.", "Allah’ım, muhtaç kuluna cömert davran. Tövbesini kabul et ve kusurlu bakışını bağışla."],
+["Doğruluk", "وَوَفِّقْنِي لِلْخَيْرِ وَالصِّدْقِ وَالتُّقَى\nوَأَسْكِنِّي الْفِرْدَوْسَ مَعَ فِرْقَةٍ عَلَتْ", "Ve veffiknî li’l-hayri ve’s-sıdkı ve’t-tukâ.\nVe eskinnî’l-firdevse mea firkatin alet.", "Beni iyiliğe, dürüstlüğe ve takvâya yönelt. Yüksek mertebelilerle birlikte Firdevs’e yerleştir."],
+["Hayat ve ölüm", "وَكُنْ بِي رَؤُوفًا فِي حَيَاتِي وَبَعْدَمَا\nأَمُوتُ وَأَلْقَى ظُلْمَةَ الْقَبْرِ انْجَلَتْ", "Ve kün bî raûfen fî hayâtî ve ba’demâ.\nEmûtü ve elkâ zulmete’l-kabri’n-celet.", "Yaşarken de öldükten sonra da bana şefkat göster. Kabrin karanlığı dağılsın."],
+["Hesap", "وَفِي الْحَشْرِ بَيِّضْ يَا إِلَهِي صَحِيفَتِي\nوَثَقِّلْ مَوَازِينِي بِلُطْفِكَ إِنْ أَرَدْتَ", "Ve fi’l-haşri beyyid yâ ilâhî sahîfetî.\nVe sekkıl mevâzînî bi-lutfike in eredt.", "Allah’ım, diriliş gününde amel defterimi ak et. Lütfunla iyiliklerimin tartısını ağırlaştır."],
+["Sırat", "وَجَوِّزْنِي حَدَّ الصِّرَاطِ مُهَرْوِلًا\nوَاحْمِنِي مِنْ حَرِّ نَارٍ وَمَا حَوَتْ", "Ve cevviznî hadde’s-sırâti mühervilen.\nVahminî min harri nârin ve mâ havet.", "Sırattan hızla geçmeyi nasip et. Ateşin sıcaklığından ve içindekilerden beni koru."],
+["Büyük günahlar", "وَسَامِحْنِي مِنْ كُلِّ ذَنْبٍ جَنَيْتُهُ\nوَاغْفِرْ خَطِيئَاتِي الْعِظَامِ وَإِنْ عَلَتْ", "Ve sâmihnî min külli zenbin ceneytühû.\nVağfir hatîâtî’l-izâmi ve in alet.", "İşlediğim her günahı affet. Hatalarım ne kadar büyük olursa olsun beni bağışla."],
+["Yüce ada sığınma", "فَيَا حَامِلَ الِاسْمِ الَّذِي جَلَّ قَدْرُهُ\nتَوَقَّ بِهِ كُلَّ الْأُمُورِ تَسَلَّمَتْ", "Fe-yâ hâmile’l-ismi’llezî celle kadruhû.\nTevekka bihî külle’l-umûri tesellemet.", "Şair, değeri büyük ismi taşıyan kişiye her işinde o adla korunmayı öğütler."],
+["Cesaret", "فَقَاتِلْ وَلَا تَخْشَ وَحَارِبْ وَلَا تَخَفْ\nوَدُسْ كُلَّ أَرْضٍ بِالْوُحُوشِ تَعَمَّرَتْ", "Fe-kâtil ve lâ tahşe ve hârib ve lâ tehaf.\nVe düs külle ardin bi’l-vuhûşi teammeret.", "Şair savaş ve yaban hayatı imgeleriyle korkuya teslim olmama çağrısı yapar."],
+["Sebat", "وَأَقْبِلْ وَلَا تَهْرَبْ وَخَاصِمْ مَنْ تَشَاءُ\nوَلَا تَخْشَ بَأْسًا لِلْمُلُوكِ وَلَوْ حَوَتْ", "Ve akbil ve lâ tehrab ve hâsim men teşâü.\nVe lâ tahşe be’sen li’l-mülûki ve lev havet.", "Karşılaşmadan kaçmamak ve hükümdarların gücü karşısında yılmamak anlatılır."],
+["Tehlike imgeleri", "فَلَا حَيَّةٌ تَخْشَى وَلَا عَقْرَبٌ تَرَى\nوَلَا أَسَدٌ يَأْتِي إِلَيْكَ بِهَمْهَمَتْ", "Fe-lâ hayyetün tahşâ ve lâ akrebün terâ.\nVe lâ esedün ye’tî ileyke bi-hemhemet.", "Yılan, akrep ve aslan karşısında korkudan uzak olma tasviri yapılır."],
+["Korkusuzluk", "وَلَا تَخْشَ مِنْ سَيْفٍ وَلَا طَعْنِ خَنْجَرٍ\nوَلَا تَخْشَ مِنْ رُمْحٍ وَلَا شَرِّ أَسْهُمَتْ", "Ve lâ tahşe min seyfin ve lâ ta’ni hancerin.\nVe lâ tahşe min rumhin ve lâ şerri eshemet.", "Şair kesici ve delici silahlardan duyulan korkuyu şiir diliyle ele alır."],
+["Şefaat ümidi", "جَزَا مَنْ قَرَا هَذَا شَفَاعَةُ أَحْمَدَا\nوَيُحْشَرُ فِي الْجَنَّاتِ مَعَ حُورٍ صُفِّفَتْ", "Cezâ men karâ hâzâ şefâatü Ahmedâ.\nVe yuhşeru fi’l-cennâti mea hûrin suffifet.", "Kasidenin okuyucusu için Ahmed’in şefaati ve cennette diriliş umudu dile getirilir."],
+["Mustafa", "وَاعْلَمْ بِأَنَّ الْمُصْطَفَى خَيْرُ مُرْسَلٍ\nوَأَفْضَلُ خَلْقِ اللَّهِ مَنْ قَدْ تَفَرَّقَتْ", "Va’lem bi-enne’l-Mustafâ hayru mürselin.\nVe efdalü halkıllâhi men kad teferrakat.", "Mustafa’nın elçilerin en hayırlısı ve yaratılanların en faziletlisi olduğu söylenir."],
+["Zulümden kurtuluş", "وَصَدِّرْ بِهِ مِنْ جَاهِهِ كُلَّ حَاجَةٍ\nوَسَلْهُ لِكَيْ تَنْجُوَ مِنَ الْجَوْرِ وَالطَّغَتْ", "Ve saddir bihî min câhihî külle hâcetin.\nVe selhü li-key tencû mine’l-cevri ve’t-tağat.", "Her ihtiyacı dile getirirken onun makamını anmak ve haksızlıktan kurtulmayı istemek öğütlenir."],
+["Her vakit salât", "وَصَلِّ إِلَهِي كُلَّ يَوْمٍ وَسَاعَةٍ\nعَلَى الْمُصْطَفَى الْمُخْتَارِ مَا نَسْمَةٌ سَمَتْ", "Ve salli ilâhî külle yevmin ve sâatin.\nAle’l-Mustafe’l-muhtâri mâ nesmetün semet.", "İlâhım, her gün ve her saat, bir nefes yükseldikçe seçilmiş Mustafa’ya salât eyle."],
+["Aileye salât", "وَصَلِّ عَلَى الْمُخْتَارِ وَالْآلِ كُلِّهِمْ\nكَعَدِّ نَبَاتِ الْأَرْضِ وَالرِّيحِ مَا سَرَتْ", "Ve salli ale’l-muhtâri ve’l-âli küllihim.\nKe-addi nebâti’l-ardı ve’r-rîhi mâ seret.", "Yerdeki bitkiler sayısınca ve rüzgâr estikçe seçilmiş Peygamber’e ve bütün ailesine salât eyle."],
+["Göğü dolduran salât", "وَصَلِّ صَلَاةً تَمْلَأُ الْأَرْضَ وَالسَّمَاءَ\nكَوَبْلِ غَمَامٍ مَعَ رُعُودٍ تَجَلْجَلَتْ", "Ve salli salâten temleü’l-arda ve’s-semâe.\nKe-vebli ğamâmin mea ruûdin tecelcelet.", "Gök gürültüsüyle inen sağanak gibi yeri ve göğü dolduran bir salât ihsan et."],
+["Meleklerin selâmı", "فَيَكْفِيكَ أَنَّ اللَّهَ صَلَّى بِنَفْسِهِ\nوَأَمْلَاكُهُ صَلَّتْ عَلَيْهِ وَسَلَّمَتْ", "Fe-yekfîke enne’llâhe sallâ bi-nefsihî.\nVe emlâkühû sallet aleyhi ve sellemet.", "Allah’ın ona salât etmesi ve meleklerin salât ve selâm sunması sana yeter."],
+["Devamlı selâm", "وَسَلِّمْ عَلَيْهِ دَائِمًا مُتَوَسِّلًا\nمَدَى الدَّهْرِ وَالْأَيَّامِ مَا شَمْسٌ أَشْرَقَتْ", "Ve sellim aleyhi dâimen mütevessilen.\nMede’d-dehri ve’l-eyyâmi mâ şemsün eşrakat.", "Güneş doğdukça ve günler sürdükçe ona sürekli selâm gönder."],
+["Hâşimoğulları", "وَسَلِّمْ عَلَى الْأَطْهَارِ مِنْ آلِ هَاشِمٍ\nعَدَدَ مَا حَجَّ الْحَجِيجُ وَسَلَّمَتْ", "Ve sellim ale’l-athâri min âli Hâşimin.\nAdede mâ hacce’l-hacîcü ve sellemet.", "Hacca gelenlerin sayısınca Hâşim ailesinin temiz fertlerine selâm olsun."],
+["Dört halife", "وَارْضَ يَا إِلَهِي عَنْ أَبِي بَكْرٍ مَعَ عُمَرَ\nوَارْضَ عَلَى عُثْمَانَ مَعَ حَيْدَرِ الثَّبَتْ", "Varda yâ ilâhî an Ebî Bekrin mea Ömer.\nVarda alâ Osmâne mea Hayderi’s-sebet.", "Allah’ım, Ebû Bekir, Ömer, Osman ve kararlı Haydar’dan razı ol."],
+["Sâlihler", "كَذَا الْآلُ وَالْأَصْحَابُ جَمْعًا جَمِيعُهُمْ\nمَعَ الْأَوْلِيَاءِ وَالصَّالِحِينَ وَمَا حَوَتْ", "Kezâ’l-âlü ve’l-ashâbü cem’an cemîuhüm.\nMea’l-evliyâi ve’s-sâlihîne ve mâ havet.", "Ailesinin ve arkadaşlarının tamamından, velilerden ve iyilerden de razı ol."],
+["Kapanış", "مَقَالُ عَلِيٍّ وَابْنِ عَمِّ مُحَمَّدٍ\nوَسِرُّ عُلُومٍ لِلْخَلَائِقِ جُمِّعَتْ", "Makâlü Aliyyin ve’bni ammi Muhammedin.\nVe sirru ulûmin li’l-halâiki cümmiat.", "Son beyit, sözleri Muhammed’in amcasının oğlu Ali’ye bağlar ve ilimlerin sırrının burada toplandığını söyler."]
   ];
-  // Aynı duanın ilgili rivayeti. Lafızlar baskıya göre değişebilir.
-  const refs = [[0,16],[1,650],[2,146],[0,26],[1,134],[0,145],[1,429],[1,409],[0,188],[0,223],[0,106],[2,205],[1,106],[2,416],[2,377],[1,475],[2,352],[0,235],[0,24],[1,18],[0,59],[0,13],[0,14],[0,47],[2,183],[0,48],[0,35],[0,311],[2,398],[0,237]];
-  const prayers = `Sabah uyanınca|Buhârî 6324|الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ|Elhamdü lillâhillezî ahyânâ ba‘de mâ emâtenâ ve ileyhin-nüşûr.|Bizi öldürdükten sonra dirilten Allah’a hamdolsun. Yeniden diriliş O’nadır.|Uyanmayı yeni bir imkân olarak görüp güne şükürle başlamayı öğretir.
-Uyumadan önce|Buhârî 6324|بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا|Bismikellâhümme emûtü ve ahyâ.|Allah’ım, senin adınla ölür ve dirilirim.|Günü Allah’ı anarak tamamlamak için kısa bir yakarıştır.
-Evden çıkarken|Ebû Dâvûd 5095|بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ|Bismillâhi tevekkeltü alallâh lâ havle ve lâ kuvvete illâ billâh.|Allah’ın adıyla, Allah’a güvendim. Güç ve kuvvet ancak Allah’ın yardımıyladır.|Yola çıkarken insanın gücünün sınırlı olduğunu hatırlatır.
-Mescide girerken|Müslim 713|اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ|Allâhümmeftah lî ebvâbe rahmetik.|Allah’ım, bana rahmetinin kapılarını aç.|İbadete başlarken gönlü rahmet beklentisine yöneltir.
-Mescitten çıkarken|Müslim 713|اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ|Allâhümme innî es’elüke min fadlik.|Allah’ım, lütfundan isterim.|İbadetin ardından günlük işlere dönerken Allah’ı anmaya devam etmeye örnektir.
-Yağmur yağarken|Buhârî 1032|اللَّهُمَّ صَيِّبًا نَافِعًا|Allâhümme sayyiben nâfiâ.|Allah’ım, faydalı bir yağmur ver.|Yağmurun insanlara ve diğer canlılara yarar getirmesini dileriz.
-İftar|Ebû Dâvûd 2357|ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ|Zehebez-zamaü vebtelletil-urûku ve sebetel-ecru in şâallâh.|Susuzluk gitti, damarlar ıslandı ve Allah dilerse ecir kesinleşti.|Orucu açarken suyun kıymetini ve mükâfat ümidini hatırlatır.
-Yemekte besmeleyi unutunca|Ebû Dâvûd 3767|بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ|Bismillâhi evvelehû ve âhirah.|Başında da sonunda da Allah’ın adıyla.|Unutulan bir iyiliğe hatırlar hatırlamaz dönmeyi öğretir.
-Misafirlikte ev sahibine dua|Müslim 2042|اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ|Allâhümme bârik lehüm fîmâ razaktehüm vağfir lehüm verhamhüm.|Allah’ım, onlara verdiğin rızkı bereketlendir, onları bağışla ve onlara merhamet et.|İkram sahibinin emeğine güzel bir duayla karşılık vermeye örnektir.
-Evlilik tebriği|Ebû Dâvûd 2130|بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ|Bârekallâhü leke ve bâreke aleyke ve cemea beynekümâ fî hayr.|Allah sana bereket versin, üzerine bereket indirsin ve ikinizi hayırda birleştirsin.|Yeni evliler için birlikte iyilik yapacakları bir hayat istenir.
-Şifa dileği|Buhârî 5743|اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ اشْفِ أَنْتَ الشَّافِي لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا|Allâhümme rabben-nâs ezhibil-be’s işfi enteş-şâfî lâ şifâe illâ şifâüke şifâen lâ yuğâdiru sekamâ.|Allah’ım, insanların Rabbi, sıkıntıyı gider. Şifa ver, şifa veren sensin. Senin şifandan başka şifa yoktur. Hastalık bırakmayan bir şifa ver.|Hasta için içtenlikle iyileşme dilemeye örnektir. Tedaviyle birlikte dua edilebilir.
-Namazın ardından|Müslim 591|اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ|Allâhümme entes-selâmü ve minkes-selâm tebârekte yâ zel-celâli vel-ikrâm.|Allah’ım, esenlik kaynağı sensin ve esenlik sendendir. Ey celâl ve ikram sahibi, yücesin.|Selâmın ardından esenliğin kaynağını anmayı öğretir.
-İbadette yardım|Ebû Dâvûd 1522|اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ|Allâhümme einnî alâ zikrike ve şükrike ve husni ibâdetik.|Allah’ım, seni anmam, sana şükretmem ve güzelce ibadet etmem için bana yardım et.|Muâz’a öğretilen bu duada ibadetin güzelliği için de yardım istenir.
-Hidayet ve iffet|Müslim 2721|اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى|Allâhümme innî es’elükel-hüdâ vet-tükâ vel-afâfe vel-gınâ.|Allah’ım, senden doğru yol, takvâ, iffet ve gönül zenginliği isterim.|Doğruyu bilmekle birlikte ölçülü ve kanaatkâr yaşamayı da dile getirir.
-Kalpte sebat|Tirmizî 2140|يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ|Yâ mukallibel-kulûb sebbit kalbî alâ dînik.|Ey kalpleri çeviren, kalbimi dininde sabit tut.|Duygular değişirken inançta kararlılığı korumak için yardım istenir.
-Bir yerde konaklarken|Müslim 2708|أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ|Eûzü bi-kelimâtillâhit-tâmmâti min şerri mâ halak.|Yarattıklarının şerrinden Allah’ın eksiksiz sözlerine sığınırım.|Yolculukta mola verildiğinde güven içinde olma dileğini ifade eder.
-Cenaze duasından|Müslim 963|اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ|Allâhümmağfir lehû verhamhü ve âfihî va‘fü anh.|Allah’ım, onu bağışla, ona merhamet et, esenlik ver ve onu affet.|Vefat eden kişi için rahmet dilemeye örnektir. Bu bölümde Arapça erkek zamiri kullanılır.
-Meclisten ayrılırken|Tirmizî 3433|سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ|Sübhânekellâhümme ve bi-hamdik eşhedü en lâ ilâhe illâ ente estağfiruke ve etûbü ileyk.|Allah’ım, seni hamdinle tesbih ederim. Senden başka ilâh olmadığına şahitlik ederim. Senden af diler ve sana tövbe ederim.|Bir sohbetin sonunda söylenen sözleri gözden geçirip bağışlanma dilemeye çağırır.
-Abdestten sonra|Müslim 234|أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ|Eşhedü en lâ ilâhe illallâhü vahdehû lâ şerîke leh ve eşhedü enne Muhammeden abdühû ve resûlüh.|Allah’tan başka ilâh olmadığına, O’nun tek ve ortaksız olduğuna, Muhammed’in O’nun kulu ve elçisi olduğuna şahitlik ederim.|Rivayette güzelce abdest alıp şehadet getiren kimse için cennetin sekiz kapısının açılacağı bildirilir.
-Tuvalete girmeden önce|Buhârî 142|اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ|Allâhümme innî eûzü bike minel-hubüsi vel-habâis.|Allah’ım, her türlü kötülükten sana sığınırım.|Gündelik bir ihtiyacı giderirken de korunma istemeye örnektir.
-Gün içinde istiğfar|Müslim 2702|أَسْتَغْفِرُ اللَّهَ|Estağfirullâh.|Allah’tan bağışlanma diliyorum.|Peygamberin gün içinde sık sık istiğfar etmesi, kusurlarımızı düzenli olarak gözden geçirmeye örnektir.
-Tesbih ve hamd|Buhârî 7563|سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ|Sübhânallâhi ve bi-hamdihî sübhânallâhil-azîm.|Allah’ı överek her eksiklikten uzak tutarım. Yüce Allah’ı tesbih ederim.|Hadiste bu iki ifadenin dilde kolay, mizanda ağır ve Rahmân’a sevimli olduğu bildirilir.
-Güç ve kuvvet|Buhârî 6384|لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ|Lâ havle ve lâ kuvvete illâ billâh.|Güç ve kuvvet ancak Allah’ın yardımıyladır.|Peygamber bu zikri Ebû Mûsâ’ya cennet hazinelerinden biri olarak tanıtmıştır.
-Secdede bağışlanma|Müslim 483|اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ دِقَّهُ وَجِلَّهُ وَأَوَّلَهُ وَآخِرَهُ وَعَلَانِيَتَهُ وَسِرَّهُ|Allâhümmağfir lî zenbî küllehû dikkahû ve cillehû ve evvelehû ve âhirahû ve alâniyetehû ve sirrah.|Allah’ım, küçük büyük, ilk son, açık gizli bütün günahlarımı bağışla.|Farkında olduğumuz ve unuttuğumuz kusurları birlikte düşünmeye çağırır.
-Rükû ve secde|Müslim 487|سُبُّوحٌ قُدُّوسٌ رَبُّ الْمَلَائِكَةِ وَالرُّوحِ|Sübbûhun kuddûsün rabbül-melâiketi ver-rûh.|Meleklerin ve Ruh’un Rabbi her kusurdan uzaktır, mukaddestir.|Hz. Âişe’nin naklettiği bu zikir, rükû ve secdede Allah’ın yüceliğini anmaya örnektir.
-İki secde arasında|Ebû Dâvûd 874|رَبِّ اغْفِرْ لِي رَبِّ اغْفِرْ لِي|Rabbiğfir lî rabbiğfir lî.|Rabbim, beni bağışla. Rabbim, beni bağışla.|Kısa bir duraklamada içtenlikle af istemeyi öğretir.
-Güzel ahlâk|Müslim 771|وَاهْدِنِي لِأَحْسَنِ الْأَخْلَاقِ لَا يَهْدِي لِأَحْسَنِهَا إِلَّا أَنْتَ|Vehdinî li-ahsenil-ahlâk lâ yehdî li-ahsenihâ illâ ent.|Beni en güzel ahlâka yönelt. Ona ancak sen yöneltirsin.|Namazda okunan uzun bir duanın bu bölümünde davranışların güzelleşmesi istenir.
-Faydasız bilgiden korunma|Müslim 2722|اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ وَمِنْ قَلْبٍ لَا يَخْشَعُ وَمِنْ نَفْسٍ لَا تَشْبَعُ وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا|Allâhümme innî eûzü bike min ilmin lâ yenfeu ve min kalbin lâ yahşau ve min nefsin lâ teşbeu ve min da‘vetin lâ yüstecâbü lehâ.|Allah’ım, yararsız bilgiden, ürpermeyen kalpten, doymayan nefisten ve kabul görmeyen duadan sana sığınırım.|Bilginin hayata kattığı iyiliği ve insanın arzularını sorgulamasına vesile olur.
-Nimetin devamı|Müslim 2739|اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ وَتَحَوُّلِ عَافِيَتِكَ وَفُجَاءَةِ نِقْمَتِكَ وَجَمِيعِ سَخَطِكَ|Allâhümme innî eûzü bike min zevâli ni‘metik ve tehavvüli âfiyetik ve fücâeti nikmetik ve cemîi sehatik.|Allah’ım, nimetinin gitmesinden, verdiğin esenliğin değişmesinden, ansızın gelen cezandan ve gazabının her türünden sana sığınırım.|Eldeki nimetlerin değerini kaybetmeden önce fark etmeye çağırır.
-Öfke anında|Buhârî 3282|أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ|Eûzü billâhi mineş-şeytânir-racîm.|Kovulmuş şeytandan Allah’a sığınırım.|Peygamberin tartışma sırasında tavsiye ettiği bu söz, öfkeyle hareket etmeden önce durmayı hatırlatır.`.split('\n').map(line=>line.split('|'));
-  const root=document.createElement('details');
+  const cev=[
+["Rahmet", "يا اَللهُ يا رَحْمنُ", "Yâ Allah, yâ Rahmân.", "Allah’ım, ey merhameti herkesi kuşatan!", "Yardımı yalnız tanıdıklarımızla sınırlamamayı düşündürür."],
+["Duanın karşılığı", "يا سَيِّدَ السّاداتِ يا مُجيبَ الدَّعَواتِ", "Yâ seyyides-sâdât, yâ mücîbed-daavât.", "Ey efendilerin efendisi, dualara cevap veren!", "İhtiyacı dile getirmek ile karşılığını sabırla beklemek bir aradadır."],
+["Yeni başlangıç", "يا خَيْرَ الْغافِرينَ يا خَيْرَ الْفاتِحينَ", "Yâ hayral-gâfirîn, yâ hayral-fâtihîn.", "Ey bağışlayanların en hayırlısı, kapıları açanların en hayırlısı!", "Af dilemek, yanlışın ardından yeni bir başlangıç yapmaya kapı açar."],
+["Güzellik ve güç", "يا مَنْ لَهُ الْعِزَّةُ وَالْجَمالُ يا مَنْ لَهُ الْقُدْرَةُ وَالْكَمالُ", "Yâ men lehül-izzetü vel-cemâl, yâ men lehül-kudretü vel-kemâl.", "Ey izzet ve güzellik, kudret ve yetkinlik sahibi!", "Gücü güzellikle birlikte anmak, güç kullanırken inceliği hatırlatır."],
+["Şefkat", "يا حَنّانُ يا مَنّانُ", "Yâ hannân, yâ Mennân.", "Ey çok şefkatli, karşılıksız ihsan eden!", "Bir iyiliğe karşılık beklemeden el uzatmayı düşündürür."],
+["Tevazu", "يا مَنْ تَواضَعَ كُلُّ شَيْءٍ لِعَظَمَتِهِ يا مَنِ اسْتَسْلَمَ كُلُّ شَيْءٍ لِقُدْرَتِهِ", "Yâ men tevâdaa küllü şey’in li-azametih, yâ men istesleme küllü şey’in li-kudretih.", "Ey her şeyin büyüklüğü önünde eğildiği, kudretine teslim olduğu!", "Başarıyı yalnız kendinden bilme eğilimini sorgulatır."],
+["Musibet", "يا غافِرَ الْخَطايا يا كاشِفَ الْبَلايا", "Yâ gâfiral-hatâyâ, yâ kâşifel-belâyâ.", "Ey hataları affeden, belaları gideren!", "Zor zamanda hem bağışlanma hem ferahlık istenebilir."],
+["Övgü", "يا ذَا الْحَمْدِ وَالثَّناءِ يا ذَا الْفَخْرِ وَاْلبَهاءِ", "Yâ zel-hamdi ves-senâ, yâ zel-fahri vel-behâ.", "Ey hamd ve övgüye lâyık, ululuk ve güzellik sahibi!", "Şükrü dile dökmeye örnektir."],
+["Korunma", "يا مانِعُ يا دافِعُ", "Yâ mâni‘, yâ Dâfi‘.", "Ey engel olan, zararı uzaklaştıran!", "Karşılaşmadığımız tehlikeler için de şükretmeyi hatırlatır."],
+["Yaratılış", "يا صانِعَ كُلِّ مَصْنُوعٍ يا خالِقَ كُلِّ مَخْلُوقٍ", "Yâ sânia külli masnû‘, yâ hâlika külli mahlûk.", "Ey her eseri var eden, her yaratılmışın yaratıcısı!", "Bir yaprağın veya bir canlının ayrıntılarını düşünmeye çağırır."],
+["Kayıp anında", "يا عُدَّتي عِنْدَ شِدَّتي يا رَجائي عِنْدَ مُصيبَتي", "Yâ uddetî inde şiddetî, yâ recâî inde musîbetî.", "Ey zorlukta dayanağım, musibette ümidim!", "Yas içindeki insanın umudunu söze döker."],
+["Saklı kusurlar", "يا عَلاّمَ الْغُيُوبِ يا غَفّارَ الذُّنُوبِ", "Yâ allâmel-guyûb, yâ gaffârez-zünûb.", "Ey gizlilikleri bilen, günahları çokça bağışlayan!", "Kimsenin bilmediği hatalar için de tövbe edilebileceğini hatırlatır."],
+["Heybet ve güzellik", "يا جَليلُ يا جَميلُ", "Yâ celîl, yâ Cemîl.", "Ey ululuk sahibi, güzel olan!", "Saygı ile sevgiyi birlikte besleyen iki hitaptır."],
+["Kararsızlık", "يا دَليلَ الْمُتَحَيِّرينَ يا غِياثَ الْمُسْتَغيثينَ", "Yâ delîlel-mütehayyirîn, yâ gıyâsel-müsteğîsîn.", "Ey şaşıranlara yol gösteren, yardım dileyenlerin imdadına yetişen!", "Karar öncesi yardım ve doğru yön arayışını anlatır."],
+["Cömertlik", "يا ذَا الْجُودِ وَالاْحْسانِ يا ذَا الْفَضْلِ وَالاْمْتِنانِ", "Yâ zel-cûdi vel-ihsân, yâ zel-fadli vel-imtinân.", "Ey cömertlik ve iyilik sahibi, lütuf ve nimet veren!", "Bir nimetin bize hangi yollarla ulaştığını düşünmeye çağırır."],
+["Kulluk", "يا مَنْ هُوَ رَبُّ كُلِّ شَيْءٍ يا مَنْ هُوَ اِلـهُ كُلِّ شَيءٍ", "Yâ men hüve rabbü külli şey’, yâ men hüve ilâhü külli şey’.", "Ey her şeyin Rabbi ve ilâhı olan!", "Hayatın her alanında aynı Rabbe yönelmeyi ifade eder."],
+["Güven", "يا مُؤْمِنُ يا مُهَيْمِنُ", "Yâ mü’min, yâ Müheymin.", "Ey güven veren, gözetip koruyan!", "Korku anında korunma dileğine eşlik eder."],
+["Kalıcı hüküm", "يا مَنْ هُوَ في مُلْكِهِ مُقيمٌ يا مَنْ هُوَ في سُلْطانِهِ قَديمٌ", "Yâ men hüve fî mülkihî mukîm, yâ men hüve fî sultânihî kadîm.", "Ey mülkü daim, saltanatı başlangıçsız olan!", "İnsana verilen makamların geçiciliğini hatırlatır."],
+["Af ümidi", "يا مَنْ لا يُرْجى إلاّ فَضْلُهُ يا مَنْ لا يُسْأَلُ إلاّ عَفْوُهُ", "Yâ men lâ yürcâ illâ fadlüh, yâ men lâ yüs’elü illâ afvüh.", "Ey lütfu umulan, affına başvurulan!", "Umudu yapılan iyiliklerin sayısına bağlamamayı öğretir."],
+["Ferahlık", "يا فارِجَ الْهَمِّ يا كاشِفَ الْغَمِّ", "Yâ fâricel-hemm, yâ kâşifel-gamm.", "Ey kaygıyı gideren, kederi kaldıran!", "Gelecek kaygısı ve yaşanmış acılar için birlikte yakarılır."],
+["Vefa", "يا عَلِيُّ يا وَفِيُّ", "Yâ aliyy, yâ Vefiyy.", "Ey yüce olan, sözünü tutan!", "Verdiğimiz sözleri yerine getirmenin değerini düşündürür."],
+["Kusuru örtmek", "يا مَنْ اَظْهَرَ الْجَميلَ يا مَنْ سَتَرَ الْقَبيحَ", "Yâ men azharal-cemîl, yâ men seteral-kabîh.", "Ey güzeli ortaya çıkaran, çirkini örten!", "Başkalarının mahremiyetini korumayı ve iyiliklerini anmayı hatırlatır."],
+["Bolluk", "يا ذَا النِّعْمَةِ السّابِغَةِ يا ذَا الرَّحْمَةِ الْواسِعَةِ", "Yâ zen-ni‘metis-sâbiğa, yâ zer-rahmetil-vâsia.", "Ey bol nimet ve geniş rahmet sahibi!", "Bollukta unutulabilen şükrü hatırlatır."],
+["Gökler", "يا بَديعَ السَّماواتِ يا جاعِلَ الظُّلُماتِ", "Yâ bedîas-semâvât, yâ câilez-zulumât.", "Ey gökleri örneksiz yaratan, karanlıkları var eden!", "Gece göğüne bakarken yaratılışı düşünmeye davet eder."],
+["Ölçü", "يا مُصَوِّرُ يا مُقَدِّرُ", "Yâ musavvir, yâ Mukaddir.", "Ey şekil veren, ölçü belirleyen!", "İnsanların farklı görünüşlerine saygıyla yaklaşmayı düşündürür."],
+["Hac ve ziyaret", "يا رَبَّ الْبَيْتِ الْحَرامِ يا رَبَّ الشَّهْرِ الْحَرامِ", "Yâ rabbel-beytil-harâm, yâ rabbeş-şehril-harâm.", "Ey kutsal evin ve hürmet edilen ayın Rabbi!", "Kutsal mekân ve zamanlara gösterilen özeni hatırlatır."],
+["Adalet", "يا اَحْكَمَ الْحاكِمينَ يا اَعْدَلَ الْعادِلينَ", "Yâ ahkemel-hâkimîn, yâ a‘delel-âdilîn.", "Ey en hikmetli hükmü veren, en âdil olan!", "Hüküm verirken önyargıyı fark etmeye çağırır."],
+["Kimsesizlik", "يا عِمادَ مَنْ لا عِمادَ لَهُ يا سَنَدَ مَنْ لا سَنَدَ لَهُ", "Yâ imâde men lâ imâde leh, yâ senede men lâ senede leh.", "Ey dayanağı olmayanın dayanağı, desteği olmayanın desteği!", "Yalnız kalan kişiye destek olma sorumluluğunu düşündürür."],
+["Himaye", "يا عاصِمُ يا قائِمُ", "Yâ âsım, yâ Kâim.", "Ey koruyan, her şeyi ayakta tutan!", "Güven içinde sürdürülen hayatın kıymetini anlatır."],
+["Merhamet arayışı", "يا عاصِمَ مَنِ اسْتَعْصَمَهُ يا راحِمَ مَنِ اسْتَرْحَمَهُ", "Yâ âsıme men ista‘sameh, yâ râhime men isterhameh.", "Ey kendisine sığınanı koruyan, merhamet dileyeni esirgeyen!", "İhtiyacını söylemekte zorlanan kişiye bir yakarış örneğidir."],
+["İzzet ve incelik", "يا عَزيزاً لا يُضامُ يا لَطيفاً لا يُرامُ", "Yâ azîzen lâ yudâm, yâ latîfen lâ yürâm.", "Ey haksızlığa boyun eğmeyen aziz, künhüne erişilmeyen latif!", "Allah’ın gücünü ve insan kavrayışının sınırını birlikte anar."],
+["Birlik", "يا اَحَدُ يا واحِدُ", "Yâ ehad, yâ Vâhid.", "Ey eşsiz ve bir olan!", "Tevhid inancını iki kısa hitapla ifade eder."],
+["İkram", "يا اَعْظَمَ مِنْ كُلِّ عَظيمٍ يا اَكْرَمَ مِنْ كُلِّ كَريمٍ", "Yâ a‘zama min külli azîm, yâ ekrame min külli kerîm.", "Ey her büyükten büyük, her cömertten cömert!", "İstenecek iyiliği kendi imkânlarımızla sınırlamamayı hatırlatır."],
+["Bağışlama", "يا كَريمَ الصَّفْحِ يا عَظيمَ الْمَنِّ", "Yâ kerîmes-safh, yâ azîmel-menn.", "Ey affı güzel, ihsanı büyük olan!", "Bağışladıktan sonra kusuru başa kakmamayı düşündürür."],
+["Sözünde durmak", "يا مَنْ هُوَ في عَهْدِهِ وَفِيٌّ يا مَنْ هُوَ في وَفائِهِ قَوِيٌّ", "Yâ men hüve fî ahdihî vefiyy, yâ men hüve fî vefâihî kaviyy.", "Ey ahdine sadık, vefasında güçlü olan!", "Güvenin tutarlı davranışlarla oluştuğunu hatırlatır."],
+["Şifa", "يا كافي يا شافي", "Yâ kâfî, yâ Şâfî.", "Ey yetip artan, şifa veren!", "Hastalık sırasında tedaviyi sürdürürken dile getirilebilecek bir yakarıştır."],
+["Huşû", "يا مَنْ كُلُّ شَيْءٍ خاضِعٌ لَهُ يا مَنْ كُلُّ شَيْءٍ خاشِعٌ لَهُ", "Yâ men küllü şey’in hâdıun leh, yâ men küllü şey’in hâşiun leh.", "Ey her şeyin boyun eğdiği ve saygıyla yöneldiği!", "İbadette dikkati toplamaya çağırır."],
+["Sığınak", "يا مَنْ لا مَفَرَّ إلاّ اِلَيْهِ يا مَنْ لا مَفْزَعَ إلاّ اِلَيْهِ", "Yâ men lâ meferra illâ ileyh, yâ men lâ mefzea illâ ileyh.", "Ey kendisinden başka kaçıp sığınılacak yer olmayan!", "Çaresizliğini itiraf etmek için sade bir hitaptır."],
+["Korku ve ümit", "يا خَيْرَ الْمَرْهُوبينَ يا خَيْرَ الْمَرْغُوبينَ", "Yâ hayral-merhûbîn, yâ hayral-mergûbîn.", "Ey saygıyla çekinilmeye ve ümitle yönelmeye en lâyık olan!", "Sorumluluk duygusuyla umudu dengede tutar."],
+["Mahremiyet", "يا غافِرُ يا ساتِرُ", "Yâ gâfir, yâ Sâtir.", "Ey bağışlayan, örten!", "Affedilme arzusunu başkalarının ayıbını yaymama davranışıyla buluşturur."],
+["Yol bulma", "يا مَنْ خَلَقَ فَسَوّى يا مَنْ قَدَّرَ فَهَدى", "Yâ men halaka fe-sevvâ, yâ men kaddera fe-hedâ.", "Ey yaratıp düzenleyen, ölçü verip yol gösteren!", "Canlıların hayatlarını sürdürebilmek için sahip olduğu imkânları düşündürür."],
+["Yolculuk", "يا مَنْ فيِ الْبَرِّ وَالْبَحْرِ سَبيلُهُ يا مَنْ فِي الاْفاقِ اياتُهُ", "Yâ men fil-berri vel-bahri sebîlüh, yâ men fil-âfâkı âyâtüh.", "Ey karada ve denizde yolu, ufuklarda işaretleri olan!", "Yolculuğu çevremizdeki güzelliklere dikkat etme fırsatı olarak görür."],
+["Pişmanlık", "يا مَنْ اِلَيْهِ يَهْرَبُ الْخائِفُونَ يا مَنْ اِلَيْهِ يَفْزَعُ الْمُذْنِبُونَ", "Yâ men ileyhi yehrabül-hâifûn, yâ men ileyhi yefzeul-müznibûn.", "Ey korkanların koştuğu, günah işleyenlerin sığındığı!", "Hatanın ardından uzaklaşmak yerine Allah’a yönelmeyi anlatır."],
+["Gönül yarası", "يا حَبيبُ يا طَبيبُ", "Yâ habîb, yâ Tabîb.", "Ey sevgili, dertlere deva veren!", "Kırgınlığını dile getirmek isteyen kişiye iki kısa hitap sunar."],
+["Yakınlık", "يا اَقَرَبَ مِنْ كُلِّ قَريبٍ يا اَحَبَّ مِنْ كُلِّ حَبيبٍ", "Yâ akrabe min külli karîb, yâ ehabbe min külli habîb.", "Ey her yakından yakın, her sevilenden sevgili!", "Gurbette veya yalnızlıkta Allah’a yakınlık duygusunu hatırlatır."],
+["Kudret", "يا غالِباً غَيْرَ مَغْلُوبٍ يا صانِعاً غَيْرَ مَصْنُوعٍ", "Yâ gâliben gayra mağlûb, yâ sânian gayra masnû‘.", "Ey yenilmeyen galip, yaratılmamış yaratıcı!", "Yaratan ile yaratılanın farkını dile getirir."],
+["Nur", "يا نُورَ النُّورِ يا مُنَوِّرَ النُّورِ", "Yâ nûran-nûr, yâ münevviran-nûr.", "Ey nurun nuru, ışığı aydınlatan!", "Aydınlığı doğruyu seçebilmek için bir benzetme olarak düşündürür."],
+["Zarafet", "يا مَنْ عَطاؤُهُ شَريفٌ يا مَنْ فِعْلُهُ لَطيفٌ", "Yâ men atâühû şerîf, yâ men fi‘lühû latîf.", "Ey ihsanı değerli, işi incelikli olan!", "Yardım ederken karşıdakini incitmemenin önemini hatırlatır."],
+["Kolaylık", "يا مُسَهِّلُ يا مُفَصِّلُ", "Yâ müsehhil, yâ Mufassıl.", "Ey kolaylaştıran, ayrıntıları açıklayan!", "Karmaşık bir işe başlamadan önce açıklık ve kolaylık dilenir."],
+["Görülmeyeni anmak", "يا مَنْ يَرى وَلا يُرى يا مَنْ يَخْلُقُ وَلا يُخْلَقُ", "Yâ men yerâ ve lâ yürâ, yâ men yahluku ve lâ yuhlak.", "Ey gören fakat görülmeyen, yaratan fakat yaratılmayan!", "Kimsenin görmediği yerde de dürüst davranmayı düşündürür."],
+["Derdini açmak", "يا نِعْمَ الْحَسيبُ يا نِعْمَ الطَّبيبُ", "Yâ ni‘mel-hasîb, yâ ni‘met-tabîb.", "Ne güzel hesap gören, ne güzel deva veren!", "Yakınmalarımızı ve haksızlık duygumuzu Allah’a açmaya örnektir."],
+["Sevgi", "يا سُرُورَ الْعارِفينَ يا مُنَى الْمحِبّينَ", "Yâ sürûrel-ârifîn, yâ münel-muhibbîn.", "Ey seni tanıyanların sevinci, sevenlerin arzusu!", "Duanın sevinçle de yapılabileceğini anlatır."],
+["Birlikte dua", "يا رَبَّنا يا اِلهَنا", "Yâ rabbenâ, yâ ilâhenâ.", "Ey rabbimiz, ilâhımız!", "Çoğul hitap, başkalarını da duaya katmayı hatırlatır."],
+["İyilerle beraberlik", "يا رَبَّ النَّبيّينَ وَالاْبْرارِ يا رَبَّ الصِّدّيقينَ وَالاْخْيارِ", "Yâ rabben-nebiyyîne vel-ebrâr, yâ rabbes-sıddîkîne vel-ahyâr.", "Ey peygamberlerin ve iyilerin, doğruların ve hayırlıların Rabbi!", "Güzel örnekleri hayatımıza taşıma arzusunu ifade eder."],
+["Kuşatan bilgi", "يا مَنْ نَفَذَ في كُلِّ شَيْءٍ اَمْرُهُ يا مَنْ لَحِقَ بِكُلِّ شَيْءٍ عِلْمُهُ", "Yâ men nefeze fî külli şey’in emruh, yâ men lahika bi-külli şey’in ilmüh.", "Ey emri her şeye geçen, bilgisi her şeye ulaşan!", "Gözden kaçan ayrıntıların Allah tarafından bilindiğini hatırlatır."],
+["Üstün sıfatlar", "يا مَنْ لَهُ الْمَثَلُ الاْعْلى يا مَنْ لَهُ الصِّفاتُ الْعُلْيا", "Yâ men lehül-meselül-a‘lâ, yâ men lehüs-sıfâtül-ulyâ.", "Ey en yüce nitelikler ve en üstün sıfatlar kendisine ait olan!", "Allah’ı överken insanlara özgü sınırların ötesini düşünmeye çağırır."],
+["Af dileği", "يا عَفُوُّ يا غَفُورُ", "Yâ afüvv, yâ Gafûr.", "Ey affeden, çok bağışlayan!", "Tekrarlanan bir hatanın ardından yeniden tövbeye yönelmeyi teşvik eder."],
+["Tabiat", "يا مَنْ فِي السَّماءِ عَظَمَتُهُ يا مَنْ فِي الاْرْضِ آياتُهُ", "Yâ men fis-semâi azametüh, yâ men fil-ardı âyâtüh.", "Ey gökte azameti, yerde işaretleri görülen!", "Yeryüzündeki hayat ile gökyüzünü birlikte düşünmeye çağırır."],
+["Hasta ve yalnız", "يا حَبيبَ مَنْ لا حَبيبَ لَهُ يا طَبيبَ مَنْ لا طَبيبَ لَهُ", "Yâ habîbe men lâ habîbe leh, yâ tabîbe men lâ tabîbe leh.", "Ey seveni olmayanın sevgilisi, hekimi olmayanın şifa kaynağı!", "Yalnız hastaları ziyaret etmenin değerini düşündürür."],
+["Rehberlik", "يا كافِيَ مَنِ اسْتَكْفاهُ يا هادِيَ مَنِ اسْتَهْداهُ", "Yâ kâfiye men istekfâh, yâ hâdiye men istehdâh.", "Ey kendisine güvenene yeten, yol isteyene rehber olan!", "Bir karar verirken bilgi edinip doğruyu istemeye örnektir."],
+["Geçim", "يا خالِقُ يا رازِقُ", "Yâ hâlık, yâ Râzık.", "Ey yaratan, rızık veren!", "Hayatın başlamasıyla sürmesi arasındaki bağı hatırlatır."],
+["Gece ve gündüz", "يا مَنْ يُقَلِّبُ اللَّيْلَ وَالنَّهارَ يا مَنْ جَعَلَ الظُّلُماتِ وَالأَنْوارَ", "Yâ men yukallibül-leyle ven-nehâr, yâ men cealez-zulumâti vel-envâr.", "Ey geceyi ve gündüzü çeviren, karanlıkları ve ışıkları var eden!", "Günün değişen saatlerinde çalışma ve dinlenme imkânına şükredilir."],
+["Sessiz dua", "يا مَنْ يَعْلَمُ مُرادَ الْمُريدينَ يا مَنْ يَعْلَمُ ضَميرَ الصّامِتينَ", "Yâ men ya‘lemü murâdel-mürîdîn, yâ men ya‘lemü damîras-sâmitîn.", "Ey dileyenlerin muradını, susanların içinden geçeni bilen!", "Duygularını kelimelere dökemeyen kişinin hâlini anlatır."],
+["İşitilmek", "يا دائِمَ الْبَقاءِ يا سامِعَ الدُّعاءِ", "Yâ dâimel-bekâ, yâ sâmiad-duâ.", "Ey varlığı daim olan, duayı işiten!", "Zaman geçse de dua etmeyi sürdürme ümidini besler."],
+["Hatadan dönüş", "يا سَتّارُ يا غَفّارُ", "Yâ settâr, yâ Gaffâr.", "Ey kusurları örten, tekrar tekrar bağışlayan!", "Gizli kalmış bir hatayı telafi etme imkânını hatırlatır."],
+["Yetişmek", "يا مَنْ خَلَقَني وَسَوّاني يا مَنْ رَزَقَني وَرَبّاني", "Yâ men halekanî ve sevvânî, yâ men razekanî ve rabbânî.", "Ey beni yaratıp biçimlendiren, bana rızık verip beni yetiştiren!", "Büyürken gördüğümüz emeğe ve bakıma şükretmeyi düşündürür."],
+["Hak ve tövbe", "يا مَنْ يُحِقُّ الْحَقَّ بِكَلِماتِهِ يا مَنْ يَقْبَلُ التَّوْبَةَ عَنْ عِبادِهِ", "Yâ men yuhikkul-hakka bi-kelimâtih, yâ men yakbelüt-tevbete an ibâdih.", "Ey sözleriyle hakkı ortaya koyan, kullarının tövbesini kabul eden!", "Hakkı teslim etmekle yanlıştan dönmeyi buluşturur."],
+["Yeryüzü", "يا مَنْ جَعَلَ الاْرْضَ مِهاداً يا مَنْ جَعَلَ الْجِبالَ اَوْتاداً", "Yâ men cealel-arda mihâdâ, yâ men cealel-cibâle evtâdâ.", "Ey yeri döşek, dağları kazıklar kılan!", "Üzerinde yaşadığımız toprağa özen göstermeyi hatırlatır."],
+["İşiten", "يا سَميعُ يا شَفيعُ", "Yâ semî‘, yâ Şefî‘.", "Ey işiten, şefaatin sahibi!", "Kısık sesle edilen duanın da işitildiğini düşündürür."],
+["Hayat", "يا حَيّاً قَبْلَ كُلِّ حَيٍّ يا حَيّاً بَعْدَ كُلِّ حَيٍّ", "Yâ hayyen kable külli hayy, yâ hayyen ba‘de külli hayy.", "Ey her canlıdan önce ve her canlıdan sonra diri olan!", "Ölüm karşısında kalıcı olanı anmaya vesile olur."],
+["Sönmeyen ışık", "يا مَنْ لَهُ ذِكْرٌ لا يُنْسى يا مَنْ لَهُ نُورٌ لا يُطْفى", "Yâ men lehû zikrun lâ yünsâ, yâ men lehû nûrun lâ yutfâ.", "Ey zikri unutulmayan, nuru söndürülmeyen!", "Gündelik yoğunlukta Allah’ı anmaya zaman ayırmayı hatırlatır."],
+["Hesap günü", "يا رَبَّ الْعالَمينَ يا مالِكَ يَوْمِ الدّينِ", "Yâ rabbel-âlemîn, yâ mâlike yevmid-dîn.", "Ey âlemlerin Rabbi, hesap gününün sahibi!", "Günün sonunda davranışlarımızı gözden geçirmeye çağırır."],
+["Yumuşaklık", "يا شَفيقُ يا رَفيقُ", "Yâ şefîk, yâ Refîk.", "Ey şefkatli, yumuşaklıkla muamele eden!", "Sert bir söz söylemeden önce nezaketi seçmeyi düşündürür."],
+["Eşsizlik", "يا مَنْ هُوَ اَحَدٌ بِلا ضِدٍّ يا مَنْ هُوَ فَرْدٌ بِلا نِدٍّ", "Yâ men hüve ehadün bilâ dıdd, yâ men hüve ferdün bilâ nidd.", "Ey karşıtı olmayan bir, dengi olmayan tek!", "Tevhidi karşıt ve denk kavramları üzerinden ifade eder."],
+["Zikir ve şükür", "يا مَنْ ذِكْرُهُ شَرَفٌ لِلذّاكِرينَ يا مَنْ شُكْرُهُ فَوْزٌ لِلشّاكِرينَ", "Yâ men zikruhû şerefun liz-zâkirîn, yâ men şükruhû fevzün liş-şâkirîn.", "Ey kendisini anmak ananlara şeref, kendisine şükretmek şükredenlere kurtuluş olan!", "Gün içinde fark edilen bir nimeti sözle anmaya davet eder."],
+["Yücelik", "يا مَنْ تَبارَكَ اسْمُهُ يا مَنْ تَعالى جَدُّهُ", "Yâ men tebârekesmüh, yâ men teâlâ ceddüh.", "Ey adı mübarek, şanı yüce olan!", "Duanın başlangıcında saygıyla övgü sunmaya örnektir."],
+["Yardım", "يا مُعينُ يا اَمينُ", "Yâ muîn, yâ Emîn.", "Ey yardım eden, güvenilen!", "Zor bir göreve başlarken güven tazelemeye vesile olur."],
+["Doğru söz", "يا ذَا الْعَرْشِ الْمجيدِ يا ذَا الْقَوْلِ السَّديدِ", "Yâ zel-arşil-mecîd, yâ zel-kavlis-sedîd.", "Ey yüce arşın sahibi, doğru söz sahibi!", "Söz söylerken doğruluğu gözetmeyi hatırlatır."],
+["Ortak koşmamak", "يا مَنْ لا شَريكَ لَهُ وَلا وَزيرَ يا مَنْ لا شَبيهَ لَهُ وَلا نَظيرَ", "Yâ men lâ şerîke lehû ve lâ vezîr, yâ men lâ şebîhe lehû ve lâ nazîr.", "Ey ortağı ve yardımcısı, benzeri ve dengi olmayan!", "Yaratanın hiçbir desteğe muhtaç olmadığını anlatır."],
+["Nimeti paylaşmak", "يا ذَا الْجُودِ وَالنِّعَمِ يا ذَا الْفَضْلِ وَالْكَرَمِ", "Yâ zel-cûdi ven-niam, yâ zel-fadli vel-kerem.", "Ey cömertlik ve nimetler sahibi, lütuf ve ikram sahibi!", "Sofradaki nimeti paylaşmayı düşündürür."],
+["Var etmek", "يا فاعِلُ يا جاعِلُ", "Yâ fâil, yâ Câil.", "Ey yapan, var eden!", "Bir işin gerçekleşmesi için bir araya gelen sebepleri düşündürür."],
+["İhsan", "يا مَنْ اَنْعَمَ بِطَوْلِهِ يا مَنْ اَكْرَمَ بِجُودِهِ", "Yâ men en‘ame bi-tavlih, yâ men ekrame bi-cûdih.", "Ey lütfuyla nimet veren, cömertliğiyle ikram eden!", "Kazanmadığımız hâlde bize ulaşan iyilikleri hatırlatır."],
+["İrade", "يا مَنْ يَخْلُقُ ما يَشاءُ يا مَنْ يَفْعَلُ ما يَشاءُ", "Yâ men yahluku mâ yeşâ, yâ men yef‘alü mâ yeşâ.", "Ey dilediğini yaratan, dilediğini yapan!", "Planlar değiştiğinde insanın kontrolünün sınırlarını kabul etmeye çağırır."],
+["Takdir", "يا مَنْ لَمْ يَتَّخِذْ صاحِبَةً وَلا وَلَداً يا مَنْ جَعَلَ لِكُلِّ شَيْءٍ قَدْراً", "Yâ men lem yettehız sâhibeten ve lâ veledâ, yâ men ceale li-külli şey’in kadrâ.", "Ey eş ve çocuk edinmeyen, her şeye ölçü koyan!", "Yaratıcıyı insan ilişkilerine ait tanımlardan uzak tutar."],
+["Başlangıç ve son", "يا اَوَّلُ يا اخِرُ", "Yâ evvel, yâ Âhir.", "Ey ilk ve son olan!", "Bir işi hem başlatırken hem tamamlarken Allah’ı anmaya vesile olur."],
+["İbadet", "يا خَيْرَ مَعْرُوفٍ عُرِفَ يا اَفْضَلَ مَعْبُودٍ عُبِدَ", "Yâ hayra ma‘rûfin urif, yâ efdale ma‘bûdin ubid.", "Ey bilinenlerin en hayırlısı, ibadete en lâyık olan!", "Bilginin ibadetle nasıl ilişkilendiğini düşündürür."],
+["Gözyaşı", "يا حَبيبَ الْباكينَ يا سَيِّدَ الْمُتَوَكِّلينَ", "Yâ habîbel-bâkîn, yâ seyyidel-mütevekkilîn.", "Ey ağlayanların sevgilisi, tevekkül edenlerin efendisi!", "Ağlamanın güven ve teslimiyetle bir arada olabileceğini anlatır."],
+["Hükümranlık", "يا مَنْ عَلا فَقَهَرَ يا مَنْ مَلَكَ فَقَدَرَ", "Yâ men alâ fe-kahar, yâ men meleke fe-kader.", "Ey yücelip üstün gelen, hükümran olup gücü yeten!", "Dünyevî gücün sınırını hatırlatır."],
+["Koruyup yaratmak", "يا حافِظُ يا بارِئُ", "Yâ hâfız, yâ Bâri’.", "Ey koruyan, örneksiz var eden!", "Hayatın var oluşu kadar korunmasına da dikkat çeker."],
+["Bilinmeyen gelecek", "يا مَنْ لا يَعْلَمُ الْغَيْبَ إلاّ هُوَ يا مَنْ لا يَصْرِفُ السُّوءَ إلاّ هُوَ", "Yâ men lâ ya‘lemül-gaybe illâ hû, yâ men lâ yasrifüs-sûe illâ hû.", "Ey gaybı yalnız kendisi bilen, kötülüğü gideren!", "Geleceğe dair kesinlik iddialarına karşı ihtiyatı hatırlatır."],
+["Gurbet", "يا مُعينَ الْضُعَفاءِ يا صاحِبَ الْغُرَباءِ", "Yâ muîned-duafâ, yâ sâhibel-gurabâ.", "Ey güçsüzlerin yardımcısı, gariplerin yoldaşı!", "Yeni bir yere gelen kişiye dostluk göstermeyi düşündürür."],
+["Dayanak", "يا كافِياً مِنْ كُلِّ شَيْءٍ يا قائِماً عَلى كُلِّ شَيْءٍ", "Yâ kâfiyen min külli şey’, yâ kâimen alâ külli şey’.", "Ey her şeye yeten, her şeyi gözeten!", "Sorumluluklar ağır geldiğinde dayanma gücü istemeye eşlik eder."],
+["Sofra", "يا مُكْرِمُ يا مُطْعِمُ", "Yâ mükrim, yâ Mut‘im.", "Ey ikram eden, doyuran!", "Yemekten önce açlık çekenleri hatırlamaya çağırır."],
+["Mülk", "يا اَوَّلَ كُلِّ شَيْءٍ وَآخِرَهُ يا اِلـهَ كُلِّ شَيْءٍ وَمَليكَهُ", "Yâ evvele külli şey’in ve âhirah, yâ ilâhe külli şey’in ve melîkeh.", "Ey her şeyin ilki ve sonu, her şeyin ilâhı ve hükümdarı!", "Sahip olduğumuz şeylerin geçici birer emanet olduğunu düşündürür."],
+["Karşılık", "يا خَيْرَ ذاكِرٍ وَمَذْكُورٍ يا خَيْرَ شاكِرٍ وَمَشْكُورٍ", "Yâ hayra zâkirin ve mezkûr, yâ hayra şâkirin ve meşkûr.", "Ey ananların ve anılanların, iyiliğe karşılık verenlerin ve şükredilenlerin en hayırlısı!", "Küçük iyilikleri fark edip teşekkür etmeyi hatırlatır."],
+["Çağrı", "يا مَنْ هُوَ لِمَنْ دَعاهُ مُجيبٌ يا مَنْ هُوَ لِمَنْ اَطاعَهُ حَبيبٌ", "Yâ men hüve li-men deâhü mücîb, yâ men hüve li-men etâahû habîb.", "Ey kendisine dua edene karşılık veren, itaat edene sevgili olan!", "Duayla davranış arasında bağ kurmaya çağırır."],
+["Sebepler", "يا مُسَبِّبُ يا مُرَغِّبُ", "Yâ müsebbib, yâ Mürağğib.", "Ey sebepleri var eden, isteklendiren!", "İyi bir niyeti gerçekleştirmek için gereken araçları aramayı düşündürür."],
+["Vaat", "يا مَنْ عِلْمُهُ سابِقٌ يا مَنْ وَعْدُهُ صادِقٌ", "Yâ men ilmühû sâbık, yâ men va‘dühû sâdık.", "Ey ilmi her şeyden önce gelen, vaadi doğru olan!", "Beklerken duyulan güvensizliği Allah’a açmaya vesile olur."],
+["Aynı anda işitmek", "يا مَنْ لا يَشْغَلُهُ سَمْعٌ عَنْ سَمْعٍ يا مَنْ لا يَمْنَعُهُ فِعْلٌ عَنْ فِعْلٍ", "Yâ men lâ yeşgalühû sem‘un an sem‘, yâ men lâ yemneuhû fi‘lün an fi‘l.", "Ey bir sesi işitmek diğerini işitmesine, bir iş diğerine engel olmayan!", "Kalabalık içinde dahi kişinin duasının işitildiğini anlatır."],
+["Acele etmemek", "يا حَليماً لا يَعْجَلُ يا جَواداً لا يَبْخَلُ", "Yâ halîmen lâ ya‘cel, yâ cevâden lâ yebhal.", "Ey acele etmeyen halim, cimrilik etmeyen cömert!", "Öfkeyi erteleyip iyiliği geciktirmemeyi düşündürür."]
+  ];
+  function context(n){
+    if(n<4)return 'Açılışta besmele, salavat ve niyaz sıralanır. Bunlar kasidenin dua üslubunu kurar.';
+    if(n<13)return 'Kalbin canlanması ve aydınlık, manevî yenilenme imgeleridir.';
+    if(n<25)return 'Bu bölümde gönül dirilişi, vakar ve korunma için yardım istenir.';
+    if(n<38)return 'Geçim, huzur ve düşmanlık temaları birlikte işlenir. Sert ifadeler kasidenin tarihî dilini yansıtır.';
+    if(n<51)return 'Buradaki özel lafızların okunuşu nüshalara göre değişir. Kesin anlamı bilinmeyen sesler için Türkçe karşılık varsayılmadı.';
+    if(n<63)return 'Şair sûre adları ve bazı sûrelerin başındaki harflerle Kur’an’a göndermeler yapar.';
+    if(n<73)return 'Harflerin sembolik yorumuna dayanan bir bölümdür. Bu yorumlar kesin dinî hükümler değildir.';
+    if(n<75)return 'Yardımcı varlık tasviri havâs edebiyatına aittir. Tarihî metni anlamak için aktarılmıştır.';
+    if(n<81)return 'Şair aczini dile getirir ve ihtiyacını Allah’a açar. Bağışlanma isteğini iyi davranma arzusuyla birleştirir.';
+    if(n<85)return 'Ölüm, hesap ve bağışlanma birlikte düşünülür. Korkuya rahmet ümidi eşlik eder.';
+    if(n<91)return 'Şiirdeki korunma ve mükâfat tasvirleri güvenlik veya sevap garantisi değildir.';
+    if(n<99)return 'Kapanışta salât ve selâm doğa ve zaman imgeleriyle anlatılır.';
+    return 'Kasidenin sonunda sahâbe ve aile anılır. Hz. Ali’ye nispeti tarihî olarak kesinleşmiş değildir.';
+  }
+  cel.forEach(([t,a,o,m],i)=>pages.push(['Celcelûtiye',(i+1)+'. beyit • '+t,a,o,m,
+    'Celcelûtiye • 101 beyitlik tertip, '+(i+1)+'. beyit • Hz. Ali’ye nispet edilir. Arapça ve okunuş için Sezen Medya nüshası esas alındı.',context(i+1)]));
+  cev.forEach(([t,a,o,m,e],i)=>pages.push(['Cevşen',(i+1)+'. bölüm • '+t,a,o,m,
+    'Cevşen-i Kebîr • '+(i+1)+'. bölümden ilk iki hitap • Arapça metin sırası: Arabic Radio, 126789.',e]));
+  const root=document.createElement('div');
   root.id='dua-kitap';
   root.className='card gold noact';
-  root.innerHTML=`<summary style="cursor:pointer;color:var(--gold);font-weight:bold">Dua ve Havâs Kitaplığı</summary>
-    <style>
-      #dua-kitap{overflow-wrap:anywhere}
-      #dua-kitap summary{padding:8px 0}
-      #dua-kitap nav{position:static;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;background:none}
-      #dua-kitap button{white-space:normal;padding:9px 12px;min-height:44px}
-      #dua-kitap button[aria-pressed=true]{background:var(--gold);color:#072a1d}
-      #dua-kitap a,#dua-kitap h3{color:var(--gold)}
-      #dua-kitap article{border-top:1px solid var(--ln);padding:12px 0;line-height:1.65}
-      #dua-kitap .dk-ar{font:25px/2 serif;direction:rtl;text-align:right;white-space:pre-line}
-      #dua-kitap input[type=search]{width:100%;box-sizing:border-box}
-      #dua-kitap .dk-hit{display:block;text-align:start;width:100%;margin:6px 0}
-    </style>
-    <nav aria-label="Kitaplık bölümleri"></nav><div id="dk-body"></div>`;
+  root.innerHTML=`<style>
+    #dua-kitap{scroll-margin-top:150px;overflow-wrap:anywhere;line-height:1.55}
+    #dk-body{scroll-margin-top:155px}
+    #dk-body>strong{display:block}
+    #dua-kitap h2,#dua-kitap h3,#dua-kitap strong{color:var(--gold);margin:4px 0 10px}
+    #dua-kitap h2{font-size:1.25rem}
+    #dua-kitap .dk-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:10px 0}
+    #dua-kitap input,#dua-kitap select{box-sizing:border-box;min-width:0;flex:1 1 165px;width:100%}
+    #dua-kitap button{white-space:normal;padding:8px 11px;min-height:43px}
+    #dua-kitap button[aria-pressed=true]{background:var(--gold);color:#072a1d}
+    #dua-kitap button:disabled{opacity:.48}
+    #dua-kitap .dk-ar{font:clamp(24px,4vw,32px)/2 serif;direction:rtl;text-align:right;white-space:pre-line;margin:16px 0}
+    #dua-kitap .dk-line{white-space:pre-line;margin:3px 0 16px}
+    #dua-kitap .dk-rule{border-top:1px solid var(--ln);padding-top:12px;margin-top:12px}
+    #dua-kitap .dk-item{display:block;text-align:left;width:100%;margin:6px 0}
+    #dua-kitap small{display:block;opacity:.9;margin:5px 0}
+    #dua-kitap summary{cursor:pointer;color:var(--gold)}
+  </style>
+  <h2>Dua ve Havâs Kitabı</h2>
+  <small>${pages.length} okuma sayfası · 101 beyit Celcelûtiye · 100 Cevşen seçkisi</small>
+  <div class="dk-row" id="dk-quick"></div>
+  <div class="dk-row"><select aria-label="Dua bölümü"></select><input type="search" placeholder="Tüm kitapta ara…" aria-label="Dua veya konu ara"></div>
+  <div id="dk-body" class="dk-rule"></div>`;
   document.getElementById('p-sd').prepend(root);
-  const body=root.querySelector('#dk-body'), nav=root.querySelector('nav');
-  const button=(el,title,fn)=>{
-    const b=document.createElement('button');
-    b.type='button'; b.textContent=title; b.onclick=fn; el.append(b);
-    return b;
-  };
-  const fold=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\p{M}ـ]/gu,'').replace(/ı/g,'i').replace(/[’‘']/g,'');
-  const today=()=>{
+  const find=s=>root.querySelector(s), body=find('#dk-body'),quick=find('#dk-quick'),category=find('select'),search=find('input');
+  const normalize=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\p{M}ـ’‘'\s-]/gu,'').replace(/ı/g,'i');
+  const index=pages.map(p=>normalize(p.join(' ')));
+  const ids=pages.map((_,i)=>i);
+  const groups=[...new Set(pages.map(p=>p[0]))];
+  category.add(new Option('Tüm bölümler',''));
+  groups.forEach(g=>category.add(new Option(g+' ('+pages.filter(p=>p[0]===g).length+')',g)));
+  function el(parent,tag,txt,cls){
+    const n=document.createElement(tag);
+    if(cls)n.className=cls;
+    n.textContent=txt;
+    parent.append(n);
+    return n;
+  }
+  function btn(parent,txt,fn,cls){
+    const b=el(parent,'button',txt,cls);
+    b.type='button';b.onclick=fn;return b;
+  }
+  function today(){
     const d=new Date();
     return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
-  };
-  let mode=0, day=today(), request=0;
-  const memory=new Map();
-  function link(title,url){
-    return `<a target="_blank" rel="noopener noreferrer" href="${url}">${title} ↗</a>`;
   }
-  function prayer(i){
-    const [title,source,ar,reading,meaning,note]=prayers[i], [k,p]=refs[i];
-    const card=document.createElement('article');
-    card.innerHTML=`<h3>${title}</h3><small>${source}</small><p class="dk-ar" lang="ar">${ar}</p>
-      <p class="tl">${reading}</p><b>Anlamı</b><p>${meaning}</p>
-      <b>Fazilet ve açıklama</b><p>${note}</p><small>İlgili rivayet · Lafız farklı olabilir</small><br>`;
-    button(card,books[k][0]+' · s. '+p,()=>read(k,p));
-    return card;
+  let day=today(),daily=false,results=ids,mark=null;
+  try{mark=JSON.parse(localStorage.getItem('zf.dua.kitap.v2'))}catch{}
+  function reset(g=''){
+    category.value=g;search.value='';
+    results=ids.filter(i=>!g||pages[i][0]===g);
   }
-  function menu(n){
-    mode=n; request++;
-    [...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+  function shortcuts(){
+    quick.replaceChildren();
+    const add=(name,fn,on)=>btn(quick,name,fn).setAttribute('aria-pressed',!!on);
+    add('Günün duası',openDay,daily);
+    for(const g of ['İsm-i Âzam','Celcelûtiye','Cevşen','Havâs','Salavat']){
+      add(g,()=>{reset(g);show(results[0])},!daily&&category.value===g);
+    }
+    if(Number.isInteger(mark)&&pages[mark])add('Devam et · '+(mark+1),()=>{reset(pages[mark][0]);show(mark)},false);
+  }
+  function openDay(){
+    day=today();reset();
+    show(day%dailyCount,true);
+  }
+  function list(){
+    daily=false;body.replaceChildren();shortcuts();
+    const q=normalize(search.value);
+    results=ids.filter(i=>(!category.value||pages[i][0]===category.value)&&index[i].includes(q));
+    el(body,'strong',results.length?results.length+' sayfa':'Sonuç yok. Başka bir kelime deneyin.');
+    btn(body,'Tümünü göster',()=>{reset();list()});
+    let limit=0;
+    function more(){
+      const end=Math.min(limit+20,results.length);
+      while(limit<end){
+        const i=results[limit++];
+        btn(body,(i+1)+' · '+pages[i][0]+' / '+pages[i][1],()=>show(i,false,true),'dk-item');
+      }
+      if(limit<results.length){
+        const next=btn(body,'Daha fazla',()=>{next.remove();more()});
+      }
+    }
+    more();
+  }
+  function show(i,isDay=false,scroll=false){
+    daily=isDay;
+    const [g,t,a,o,m,s,e]=pages[i];
     body.replaceChildren();
-    if(n===0){
-      day=today();
-      body.textContent=new Date().toLocaleDateString('tr-TR',{dateStyle:'long'})+' · Günün duası';
-      body.append(prayer(day%prayers.length));
-    }
-    if(n===1){
-      body.innerHTML='<input type="search" aria-label="Dualarda ara" placeholder="Konu, okunuş veya Arapça ara"><p></p><div></div>';
-      const [input,count,list]=body.children;
-      input.oninput=()=>{
-        const q=fold(input.value.trim());
-        list.replaceChildren();
-        prayers.forEach((row,i)=>{
-          if(!fold(row.join(' ')).includes(q)) return;
-          const entry=document.createElement('details');
-          entry.innerHTML='<summary>'+row[0]+'</summary>';
-          entry.append(prayer(i)); list.append(entry);
-        });
-        count.textContent=list.childElementCount+' dua · Türkçe okunuşlar yaklaşık verilmiştir.';
-      };
-      input.oninput();
-    }
-    if(n===2){
-      body.innerHTML='<p>Arapça asıllar · 1.600’ü aşkın sayfa</p><p>İlk açılışta internet gerekir. Metinler harekesizdir. Türkçe açıklamalar Seçkiler bölümündedir. Her rivayetin sıhhati aynı değildir.</p>';
-      books.forEach(([title,,id,ar,note],i)=>{
-        const card=document.createElement('article');
-        card.innerHTML=`<h3>${title}</h3><p class="dk-ar" lang="ar">${ar}</p><p>${note}</p>`;
-        button(card,'Baştan oku',()=>read(i,1));
-        let p;
-        try{p=Number(localStorage.getItem(id))}catch{}
-        if(p>1) button(card,'Devam et · s. '+p,()=>read(i,p));
-        body.append(card);
-      });
-      body.insertAdjacentHTML('beforeend','<small>OpenITI · JK metinleri · '+link('CC BY-NC-SA 4.0','https://creativecommons.org/licenses/by-nc-sa/4.0/')+' · Sayfa ve biçim işaretleri okuma için düzenlendi.</small>');
-    }
-    if(n===3){
-      body.innerHTML='<p>Arapça yazmalar kütüphane sitesinde açılır. Tarihî metinlerdeki özel sayılar ve etkiler geleneksel kabullerdir. Bunlara kesin sonuç veya dinî fazilet atfedilemez.</p>'+link('TDV · Havâs ilmi','https://islamansiklopedisi.org.tr/havas-ilmi');
-      manuscripts.forEach(([title,ar,note,lib,url])=>body.insertAdjacentHTML('beforeend',`<article><h3>${title}</h3><div class="dk-ar" lang="ar">${ar}</div><p>${note}</p>${link(lib+' · Yazmayı incele',url)}</article>`));
-      body.insertAdjacentHTML('beforeend','<h3>Esmâ ile dua</h3><p>Bu yedi kısa dua uygulama için hazırlanmıştır. Yazmalardan alıntı veya hadis değildir. Açıklamalar isimlerin anlamı üzerine düşünmek içindir.</p>');
-      const examples=[
-        ['يَا فَتَّاحُ افْتَحْ لَنَا أَبْوَابَ الْخَيْرِ','Yâ Fettâh, iftah lenâ ebvâbel-hayr.','Ey kapıları açan, bize hayır kapılarını aç.'],
-        ['يَا رَزَّاقُ ارْزُقْنَا رِزْقًا حَلَالًا طَيِّبًا','Yâ Rezzâk, ürzuknâ rızkan halâlen tayyibâ.','Ey rızık veren, bize helâl ve temiz rızık ver.'],
-        ['يَا وَدُودُ أَلِّفْ بَيْنَ قُلُوبِنَا','Yâ Vedûd, ellif beyne kulûbinâ.','Ey seven, kalplerimizi kaynaştır.'],
-        ['يَا حَفِيظُ احْفَظْنَا مِنْ كُلِّ سُوءٍ','Yâ Hafîz, ihfaznâ min külli sû’.','Ey koruyan, bizi her kötülükten koru.'],
-        ['يَا لَطِيفُ الْطُفْ بِنَا','Yâ Latîf, ültuf binâ.','Ey lütuf sahibi, bize lütfunla davran.'],
-        ['يَا سَلَامُ ارْزُقْنَا السَّلَامَةَ','Yâ Selâm, ürzuknes-selâme.','Ey esenlik kaynağı, bize esenlik ver.'],
-        ['يَا مُجِيبُ تَقَبَّلْ دُعَاءَنَا','Yâ Mucîb, tekabbel duâenâ.','Ey dualara karşılık veren, duamızı kabul et.']
-      ];
-      examples.forEach(([ar,reading,meaning],i)=>{
-        const [name,intent]=HV[i], index=ES.findIndex(([n])=>n===name);
-        const entry=document.createElement('details');
-        entry.innerHTML=`<summary>${name} · ${intent}</summary><p class="dk-ar" lang="ar">${ar}</p><p class="tl">${reading}</p><p>${meaning}</p><p>${IC.ESMA_T[index]}</p>`;
-        body.append(entry);
-      });
-    }
+    shortcuts();
+    const pos=results.indexOf(i);
+    const controls=el(body,'div','','dk-row');
+    btn(controls,'İçindekiler',list);
+    const select=el(controls,'select','');
+    select.setAttribute('aria-label','Sayfaya git');
+    results.forEach(j=>select.add(new Option((j+1)+' · '+pages[j][1],j)));
+    select.value=i;
+    select.onchange=()=>show(+select.value);
+    const date=daily?new Date().toLocaleDateString('tr-TR',{dateStyle:'long'})+' · ':'';
+    el(body,'small',date+g+' · Sayfa '+(i+1)+' / '+pages.length);
+    el(body,'h3',t);
+    if(g==='Celcelûtiye')el(body,'small','Kasidenin özel lafızları farklı okunabilir. Türkçe bölüm beyitlerin anlam özetidir.');
+    if(g==='Cevşen')el(body,'small','Bu sayfada bölümün ilk iki hitabı yer alır.');
+    if(g==='Havâs')el(body,'small','Tarihî metinden seçki • Geleneksel yorum ve sayılar hadis hükmü taşımaz.');
+    el(body,'p',a,'dk-ar').lang='ar';
+    el(body,'strong','Türkçe okunuş');
+    el(body,'p',o,'dk-line');
+    el(body,'strong',g==='Celcelûtiye'?'Anlam özeti':'Türkçe anlamı');
+    el(body,'p',m,'dk-line');
+    el(body,'strong',['Celcelûtiye','Cevşen','Havâs'].includes(g)?'Açıklama':'Fazilet ve açıklama');
+    el(body,'p',e,'dk-line');
+    el(body,'small','Kaynak · '+s,'dk-rule');
+    const note=el(body,'details','');
+    el(note,'summary','Okuma ve kaynak notu');
+    el(note,'small','Türkçe okunuş yaklaşık verilmiştir. Bazı sayfalarda uzun bir duadan bölümler yer alır. Rivayetlerde lafız farklılıkları olabilir. Açıklamalar anlamı düşünmeye yöneliktir. Özel bir sevap, vakit veya sayı yalnız kaynağında geçtiğinde aktarılır.');
+    if(g==='Havâs')el(note,'small','Şemsü’l-Maârif Ahmed el-Bûnî’ye nispet edilir. Sayfa numaraları ABLibrary dijital nüshalarına aittir (10942 ve 10932).');
+    if(g==='İsm-i Âzam')el(note,'small','İsm-i Âzam’ın hangi isim olduğu hakkında farklı görüşler vardır. İlk iki metin bu konudaki rivayetlerdir. Hayy ve Kayyûm ise sıkıntıda okunan ilgili bir yakarıştır.');
+    const actions=el(body,'div','','dk-row');
+    btn(actions,'‹ Önceki',()=>show(results[pos-1],false,true)).disabled=pos===0;
+    const save=btn(actions,mark===i?'Yerim kaydedildi':'Yerimi kaydet',()=>{
+      try{
+        localStorage.setItem('zf.dua.kitap.v2',JSON.stringify(i));mark=i;
+        save.textContent='Yerim kaydedildi';shortcuts();
+      }catch{save.textContent='Kayıt yapılamadı'}
+    });
+    btn(actions,'Sonraki ›',()=>show(results[pos+1],false,true)).disabled=pos===results.length-1;
+    if(results.length<pages.length)btn(actions,'Kitabın tamamı',()=>{reset();show(i,false,true)});
+    if(scroll)body.scrollIntoView({block:'start',behavior:'instant'});
   }
-  async function loadBook(id,url){
-    if(memory.has(id)) return memory.get(id);
-    let cache, res;
-    try{
-      cache=await caches.open('dua-books-v1');
-      res=await cache.match(url);
-    }catch{}
-    const fresh=!res;
-    if(fresh) res=await fetch(url,{credentials:'omit'});
-    if(!res.ok) throw Error();
-    const raw=await res.text();
-    const text=raw.split('#META#Header#End#')[1];
-    if(!text) throw Error();
-    const pages=new Map();
-    for(const [,chunk,num] of text.matchAll(/([\s\S]*?)PageV01P(\d+)/g)){
-      const clean=chunk.replace(/\bms\d+\b/g,'').replace(/\r?\n~~/g,' ')
-        .replace(/^[# |+*$]+/gm,'').replace(/\n{3,}/g,'\n\n').trim();
-      if(clean) pages.set(+num,((pages.get(+num)||'')+'\n'+clean).trim());
-    }
-    if(pages.size<300) throw Error();
-    if(fresh && cache) cache.put(url,new Response(raw)).catch(()=>{});
-    const data=[...pages].sort((a,b)=>a[0]-b[0]);
-    memory.set(id,data);
-    return data;
-  }
-  async function read(k,page){
-    const token=++request;
-    mode=4;
-    const [title,year,id]=books[k], [author,work]=id.split('.');
-    const url='https://raw.githubusercontent.com/OpenITI/'+year+'AH/master/data/'+author+'/'+author+'.'+work+'/'+id;
-    body.innerHTML='<h3>'+title+'</h3><p role="status">Kitap açılıyor…</p>';
-    nav.scrollIntoView({block:'center'});
-    let data;
-    try{data=await loadBook(id,url)}catch{
-      if(request!==token)return;
-      body.querySelector('p').textContent='Kitap açılamadı. İnternet bağlantısını kontrol edin.';
-      button(body,'Tekrar dene',()=>read(k,page));
-      return;
-    }
-    if(request!==token)return;
-    body.innerHTML='<h3>'+title+'</h3><input type="search" dir="auto" placeholder="Arapça metinde ara" aria-label="Kitapta ara"><div></div><nav aria-label="Sayfa"></nav><div class="dk-ar" lang="ar"></div><nav aria-label="Okumaya devam"></nav><small></small>';
-    const [,search,hits,top,content,bottom,credit]=body.children;
-    const pick=document.createElement('select');
-    pick.setAttribute('aria-label','Sayfaya git');
-    data.forEach(([p],i)=>pick.add(new Option('s. '+p,i)));
-    const previous=button(top,'‹ Önceki',()=>show(index-1));
-    top.append(pick);
-    const next=button(top,'Sonraki ›',()=>show(index+1));
-    const forward=button(bottom,'Sonraki sayfa ›',()=>show(index+1));
-    button(bottom,'Kitaplara dön',()=>{menu(2);nav.scrollIntoView({block:'center'})});
-    credit.innerHTML=link('OpenITI · '+id,url);
-    let index;
-    function show(i){
-      index=i; pick.value=i;
-      previous.disabled=!i;
-      next.disabled=forward.disabled=i===data.length-1;
-      const [p,text]=data[i];
-      content.textContent=text;
-      try{localStorage.setItem(id,p)}catch{}
-      hits.replaceChildren();
-      if(top.getBoundingClientRect().top<100)nav.scrollIntoView({block:'center'});
-    }
-    pick.onchange=()=>show(+pick.value);
-    let corpus;
-    search.oninput=()=>{
-      hits.replaceChildren();
-      const q=fold(search.value.trim());
-      if(!q)return;
-      corpus??=data.map(([,t])=>fold(t));
-      const matches=[];
-      corpus.forEach((t,i)=>{if(t.includes(q))matches.push(i)});
-      hits.textContent=matches.length+' sayfa bulundu';
-      matches.slice(0,12).forEach(i=>{
-        const pos=corpus[i].indexOf(q);
-        button(hits,'s. '+data[i][0]+' · '+corpus[i].slice(Math.max(0,pos-18),pos+55),()=>{
-          search.value='';show(i);
-        }).className='dk-hit';
-      });
-      if(matches.length>12)hits.append('İlk 12 sonuç gösteriliyor. Aramayı daraltabilirsiniz.');
-    };
-    show(Math.max(0,data.findIndex(([p])=>p===page)));
-  }
-  ['Bugün','Seçkiler','Kitaplar','Havâs'].forEach((name,i)=>button(nav,name,()=>menu(i)));
-  menu(0);
-  function refresh(){
-    if(mode===0 && today()!==day)menu(0);
-  }
-  root.addEventListener('toggle',refresh);
+  category.onchange=()=>{search.value='';list()};
+  search.oninput=()=>{category.value='';list()};
+  function refresh(){if(daily&&today()!==day)openDay()}
   document.addEventListener('visibilitychange',refresh);
   setInterval(refresh,30000);
+  openDay();
 })();
 </script>
 </body>
