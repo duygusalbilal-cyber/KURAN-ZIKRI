@@ -373,5 +373,244 @@ setInterval(nextV,3e4);
 <script src="esma2.js"></script>
 <script src="ek.js"></script>
 <script src="mobil.js"></script>
+<script>
+/* Dua kitaplığı — metinler yalnızca okuyucu açıldığında istenir. */
+;(()=>{
+  const books = [
+    ['Nevevî · el-Ezkâr', '0700', '0676Nawawi.Adhkar.JK001249-ara1', 'الأذكار', 'Zikirler. Gündelik ibadetler, yolculuk, hastalık ve insan ilişkileri için rivayetler ve Nevevî’nin açıklamaları.'],
+    ['İbnü’s-Sünnî · Amelü’l-yevm ve’l-leyle', '0375', '0364IbnSunniDinawari.CamalYawmWaLayl.JK000943-ara1', 'عمل اليوم والليلة', 'Gündüz ve gece yapılacak işler. Uyanıştan uykuya kadar farklı durumlarda söylenen sözleri rivayet zincirleriyle derler.'],
+    ['Taberânî · Kitâbü’d-Duâ', '0375', '0360Tabarani.Duca.JK000675-ara1', 'كتاب الدعاء', 'Dua kitabı. Dua adabı, Allah’a sığınma ve farklı vesilelerle yapılan yakarışlar. Bir duanın farklı rivayetleri bulunabilir.']
+  ];
+  const manuscripts = [
+    ['Şemsü’l-maârif ve letâifü’l-avârif','شمس المعارف ولطائف العوارف','Bilgilerin güneşi ve incelikler. Bûnî’ye nispet edilen bu eserde harfler, sayılar ve ilâhî isimler arasındaki sembolik ilişkiler ele alınır. Nüshalar arasında farklar vardır.','Princeton','https://digital-collections.princeton.edu/i/شمس-المعارف-ولطائف-العوارف/item/60acb5cd-f5ea-4d58-b61c-1c0f985ddc52/viewer/1'],
+    ['Şümûsü’l-envâr ve künûzü’l-esrâr','شموس الأنوار وكنوز الأسرار','Nurların güneşleri ve sırların hazineleri. İbnü’l-Hâc et-Tilimsânî’ye nispet edilen eserin yazma nüshası. Harf ve vefk geleneğiyle ilgili tarihî bir kaynak.','Princeton','https://digital-collections.princeton.edu/i/كتاب-شموس-الانوار-وكنوز-الاسرار/item/567baddd-d5d4-48c9-b49f-fde3544d5809/metadata'],
+    ['Mecmûu’l-letâif ve yenbûu’z-zerâif','مجموع اللطائف وينبوع الظرائف','İncelikler derlemesi ve zarafetler pınarı. 17. yüzyıla ait bu yazmada tasavvufî dualar ve havâs metinleri bir araya getirilmiştir.','ABD Kongre Kütüphanesi','https://www.loc.gov/resource/gdcwdl.wdl_10656/?sp=1']
+  ];
+  // Aynı duanın ilgili rivayeti. Lafızlar baskıya göre değişebilir.
+  const refs = [[0,16],[1,650],[2,146],[0,26],[1,134],[0,145],[1,429],[1,409],[0,188],[0,223],[0,106],[2,205],[1,106],[2,416],[2,377],[1,475],[2,352],[0,235],[0,24],[1,18],[0,59],[0,13],[0,14],[0,47],[2,183],[0,48],[0,35],[0,311],[2,398],[0,237]];
+  const prayers = `Sabah uyanınca|Buhârî 6324|الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ|Elhamdü lillâhillezî ahyânâ ba‘de mâ emâtenâ ve ileyhin-nüşûr.|Bizi öldürdükten sonra dirilten Allah’a hamdolsun. Yeniden diriliş O’nadır.|Uyanmayı yeni bir imkân olarak görüp güne şükürle başlamayı öğretir.
+Uyumadan önce|Buhârî 6324|بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا|Bismikellâhümme emûtü ve ahyâ.|Allah’ım, senin adınla ölür ve dirilirim.|Günü Allah’ı anarak tamamlamak için kısa bir yakarıştır.
+Evden çıkarken|Ebû Dâvûd 5095|بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ|Bismillâhi tevekkeltü alallâh lâ havle ve lâ kuvvete illâ billâh.|Allah’ın adıyla, Allah’a güvendim. Güç ve kuvvet ancak Allah’ın yardımıyladır.|Yola çıkarken insanın gücünün sınırlı olduğunu hatırlatır.
+Mescide girerken|Müslim 713|اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ|Allâhümmeftah lî ebvâbe rahmetik.|Allah’ım, bana rahmetinin kapılarını aç.|İbadete başlarken gönlü rahmet beklentisine yöneltir.
+Mescitten çıkarken|Müslim 713|اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ|Allâhümme innî es’elüke min fadlik.|Allah’ım, lütfundan isterim.|İbadetin ardından günlük işlere dönerken Allah’ı anmaya devam etmeye örnektir.
+Yağmur yağarken|Buhârî 1032|اللَّهُمَّ صَيِّبًا نَافِعًا|Allâhümme sayyiben nâfiâ.|Allah’ım, faydalı bir yağmur ver.|Yağmurun insanlara ve diğer canlılara yarar getirmesini dileriz.
+İftar|Ebû Dâvûd 2357|ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ|Zehebez-zamaü vebtelletil-urûku ve sebetel-ecru in şâallâh.|Susuzluk gitti, damarlar ıslandı ve Allah dilerse ecir kesinleşti.|Orucu açarken suyun kıymetini ve mükâfat ümidini hatırlatır.
+Yemekte besmeleyi unutunca|Ebû Dâvûd 3767|بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ|Bismillâhi evvelehû ve âhirah.|Başında da sonunda da Allah’ın adıyla.|Unutulan bir iyiliğe hatırlar hatırlamaz dönmeyi öğretir.
+Misafirlikte ev sahibine dua|Müslim 2042|اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ|Allâhümme bârik lehüm fîmâ razaktehüm vağfir lehüm verhamhüm.|Allah’ım, onlara verdiğin rızkı bereketlendir, onları bağışla ve onlara merhamet et.|İkram sahibinin emeğine güzel bir duayla karşılık vermeye örnektir.
+Evlilik tebriği|Ebû Dâvûd 2130|بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ|Bârekallâhü leke ve bâreke aleyke ve cemea beynekümâ fî hayr.|Allah sana bereket versin, üzerine bereket indirsin ve ikinizi hayırda birleştirsin.|Yeni evliler için birlikte iyilik yapacakları bir hayat istenir.
+Şifa dileği|Buhârî 5743|اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ اشْفِ أَنْتَ الشَّافِي لَا شِفَاءَ إِلَّا شِفَاؤُكَ شِفَاءً لَا يُغَادِرُ سَقَمًا|Allâhümme rabben-nâs ezhibil-be’s işfi enteş-şâfî lâ şifâe illâ şifâüke şifâen lâ yuğâdiru sekamâ.|Allah’ım, insanların Rabbi, sıkıntıyı gider. Şifa ver, şifa veren sensin. Senin şifandan başka şifa yoktur. Hastalık bırakmayan bir şifa ver.|Hasta için içtenlikle iyileşme dilemeye örnektir. Tedaviyle birlikte dua edilebilir.
+Namazın ardından|Müslim 591|اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ|Allâhümme entes-selâmü ve minkes-selâm tebârekte yâ zel-celâli vel-ikrâm.|Allah’ım, esenlik kaynağı sensin ve esenlik sendendir. Ey celâl ve ikram sahibi, yücesin.|Selâmın ardından esenliğin kaynağını anmayı öğretir.
+İbadette yardım|Ebû Dâvûd 1522|اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ|Allâhümme einnî alâ zikrike ve şükrike ve husni ibâdetik.|Allah’ım, seni anmam, sana şükretmem ve güzelce ibadet etmem için bana yardım et.|Muâz’a öğretilen bu duada ibadetin güzelliği için de yardım istenir.
+Hidayet ve iffet|Müslim 2721|اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى|Allâhümme innî es’elükel-hüdâ vet-tükâ vel-afâfe vel-gınâ.|Allah’ım, senden doğru yol, takvâ, iffet ve gönül zenginliği isterim.|Doğruyu bilmekle birlikte ölçülü ve kanaatkâr yaşamayı da dile getirir.
+Kalpte sebat|Tirmizî 2140|يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ|Yâ mukallibel-kulûb sebbit kalbî alâ dînik.|Ey kalpleri çeviren, kalbimi dininde sabit tut.|Duygular değişirken inançta kararlılığı korumak için yardım istenir.
+Bir yerde konaklarken|Müslim 2708|أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ|Eûzü bi-kelimâtillâhit-tâmmâti min şerri mâ halak.|Yarattıklarının şerrinden Allah’ın eksiksiz sözlerine sığınırım.|Yolculukta mola verildiğinde güven içinde olma dileğini ifade eder.
+Cenaze duasından|Müslim 963|اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ|Allâhümmağfir lehû verhamhü ve âfihî va‘fü anh.|Allah’ım, onu bağışla, ona merhamet et, esenlik ver ve onu affet.|Vefat eden kişi için rahmet dilemeye örnektir. Bu bölümde Arapça erkek zamiri kullanılır.
+Meclisten ayrılırken|Tirmizî 3433|سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ|Sübhânekellâhümme ve bi-hamdik eşhedü en lâ ilâhe illâ ente estağfiruke ve etûbü ileyk.|Allah’ım, seni hamdinle tesbih ederim. Senden başka ilâh olmadığına şahitlik ederim. Senden af diler ve sana tövbe ederim.|Bir sohbetin sonunda söylenen sözleri gözden geçirip bağışlanma dilemeye çağırır.
+Abdestten sonra|Müslim 234|أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ|Eşhedü en lâ ilâhe illallâhü vahdehû lâ şerîke leh ve eşhedü enne Muhammeden abdühû ve resûlüh.|Allah’tan başka ilâh olmadığına, O’nun tek ve ortaksız olduğuna, Muhammed’in O’nun kulu ve elçisi olduğuna şahitlik ederim.|Rivayette güzelce abdest alıp şehadet getiren kimse için cennetin sekiz kapısının açılacağı bildirilir.
+Tuvalete girmeden önce|Buhârî 142|اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ|Allâhümme innî eûzü bike minel-hubüsi vel-habâis.|Allah’ım, her türlü kötülükten sana sığınırım.|Gündelik bir ihtiyacı giderirken de korunma istemeye örnektir.
+Gün içinde istiğfar|Müslim 2702|أَسْتَغْفِرُ اللَّهَ|Estağfirullâh.|Allah’tan bağışlanma diliyorum.|Peygamberin gün içinde sık sık istiğfar etmesi, kusurlarımızı düzenli olarak gözden geçirmeye örnektir.
+Tesbih ve hamd|Buhârî 7563|سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ|Sübhânallâhi ve bi-hamdihî sübhânallâhil-azîm.|Allah’ı överek her eksiklikten uzak tutarım. Yüce Allah’ı tesbih ederim.|Hadiste bu iki ifadenin dilde kolay, mizanda ağır ve Rahmân’a sevimli olduğu bildirilir.
+Güç ve kuvvet|Buhârî 6384|لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ|Lâ havle ve lâ kuvvete illâ billâh.|Güç ve kuvvet ancak Allah’ın yardımıyladır.|Peygamber bu zikri Ebû Mûsâ’ya cennet hazinelerinden biri olarak tanıtmıştır.
+Secdede bağışlanma|Müslim 483|اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ دِقَّهُ وَجِلَّهُ وَأَوَّلَهُ وَآخِرَهُ وَعَلَانِيَتَهُ وَسِرَّهُ|Allâhümmağfir lî zenbî küllehû dikkahû ve cillehû ve evvelehû ve âhirahû ve alâniyetehû ve sirrah.|Allah’ım, küçük büyük, ilk son, açık gizli bütün günahlarımı bağışla.|Farkında olduğumuz ve unuttuğumuz kusurları birlikte düşünmeye çağırır.
+Rükû ve secde|Müslim 487|سُبُّوحٌ قُدُّوسٌ رَبُّ الْمَلَائِكَةِ وَالرُّوحِ|Sübbûhun kuddûsün rabbül-melâiketi ver-rûh.|Meleklerin ve Ruh’un Rabbi her kusurdan uzaktır, mukaddestir.|Hz. Âişe’nin naklettiği bu zikir, rükû ve secdede Allah’ın yüceliğini anmaya örnektir.
+İki secde arasında|Ebû Dâvûd 874|رَبِّ اغْفِرْ لِي رَبِّ اغْفِرْ لِي|Rabbiğfir lî rabbiğfir lî.|Rabbim, beni bağışla. Rabbim, beni bağışla.|Kısa bir duraklamada içtenlikle af istemeyi öğretir.
+Güzel ahlâk|Müslim 771|وَاهْدِنِي لِأَحْسَنِ الْأَخْلَاقِ لَا يَهْدِي لِأَحْسَنِهَا إِلَّا أَنْتَ|Vehdinî li-ahsenil-ahlâk lâ yehdî li-ahsenihâ illâ ent.|Beni en güzel ahlâka yönelt. Ona ancak sen yöneltirsin.|Namazda okunan uzun bir duanın bu bölümünde davranışların güzelleşmesi istenir.
+Faydasız bilgiden korunma|Müslim 2722|اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ وَمِنْ قَلْبٍ لَا يَخْشَعُ وَمِنْ نَفْسٍ لَا تَشْبَعُ وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا|Allâhümme innî eûzü bike min ilmin lâ yenfeu ve min kalbin lâ yahşau ve min nefsin lâ teşbeu ve min da‘vetin lâ yüstecâbü lehâ.|Allah’ım, yararsız bilgiden, ürpermeyen kalpten, doymayan nefisten ve kabul görmeyen duadan sana sığınırım.|Bilginin hayata kattığı iyiliği ve insanın arzularını sorgulamasına vesile olur.
+Nimetin devamı|Müslim 2739|اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ وَتَحَوُّلِ عَافِيَتِكَ وَفُجَاءَةِ نِقْمَتِكَ وَجَمِيعِ سَخَطِكَ|Allâhümme innî eûzü bike min zevâli ni‘metik ve tehavvüli âfiyetik ve fücâeti nikmetik ve cemîi sehatik.|Allah’ım, nimetinin gitmesinden, verdiğin esenliğin değişmesinden, ansızın gelen cezandan ve gazabının her türünden sana sığınırım.|Eldeki nimetlerin değerini kaybetmeden önce fark etmeye çağırır.
+Öfke anında|Buhârî 3282|أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ|Eûzü billâhi mineş-şeytânir-racîm.|Kovulmuş şeytandan Allah’a sığınırım.|Peygamberin tartışma sırasında tavsiye ettiği bu söz, öfkeyle hareket etmeden önce durmayı hatırlatır.`.split('\n').map(line=>line.split('|'));
+  const root=document.createElement('details');
+  root.id='dua-kitap';
+  root.className='card gold noact';
+  root.innerHTML=`<summary style="cursor:pointer;color:var(--gold);font-weight:bold">Dua ve Havâs Kitaplığı</summary>
+    <style>
+      #dua-kitap{overflow-wrap:anywhere}
+      #dua-kitap summary{padding:8px 0}
+      #dua-kitap nav{position:static;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;background:none}
+      #dua-kitap button{white-space:normal;padding:9px 12px;min-height:44px}
+      #dua-kitap button[aria-pressed=true]{background:var(--gold);color:#072a1d}
+      #dua-kitap a,#dua-kitap h3{color:var(--gold)}
+      #dua-kitap article{border-top:1px solid var(--ln);padding:12px 0;line-height:1.65}
+      #dua-kitap .dk-ar{font:25px/2 serif;direction:rtl;text-align:right;white-space:pre-line}
+      #dua-kitap input[type=search]{width:100%;box-sizing:border-box}
+      #dua-kitap .dk-hit{display:block;text-align:start;width:100%;margin:6px 0}
+    </style>
+    <nav aria-label="Kitaplık bölümleri"></nav><div id="dk-body"></div>`;
+  document.getElementById('p-sd').prepend(root);
+  const body=root.querySelector('#dk-body'), nav=root.querySelector('nav');
+  const button=(el,title,fn)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.textContent=title; b.onclick=fn; el.append(b);
+    return b;
+  };
+  const fold=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\p{M}ـ]/gu,'').replace(/ı/g,'i').replace(/[’‘']/g,'');
+  const today=()=>{
+    const d=new Date();
+    return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
+  };
+  let mode=0, day=today(), request=0;
+  const memory=new Map();
+  function link(title,url){
+    return `<a target="_blank" rel="noopener noreferrer" href="${url}">${title} ↗</a>`;
+  }
+  function prayer(i){
+    const [title,source,ar,reading,meaning,note]=prayers[i], [k,p]=refs[i];
+    const card=document.createElement('article');
+    card.innerHTML=`<h3>${title}</h3><small>${source}</small><p class="dk-ar" lang="ar">${ar}</p>
+      <p class="tl">${reading}</p><b>Anlamı</b><p>${meaning}</p>
+      <b>Fazilet ve açıklama</b><p>${note}</p><small>İlgili rivayet · Lafız farklı olabilir</small><br>`;
+    button(card,books[k][0]+' · s. '+p,()=>read(k,p));
+    return card;
+  }
+  function menu(n){
+    mode=n; request++;
+    [...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+    body.replaceChildren();
+    if(n===0){
+      day=today();
+      body.textContent=new Date().toLocaleDateString('tr-TR',{dateStyle:'long'})+' · Günün duası';
+      body.append(prayer(day%prayers.length));
+    }
+    if(n===1){
+      body.innerHTML='<input type="search" aria-label="Dualarda ara" placeholder="Konu, okunuş veya Arapça ara"><p></p><div></div>';
+      const [input,count,list]=body.children;
+      input.oninput=()=>{
+        const q=fold(input.value.trim());
+        list.replaceChildren();
+        prayers.forEach((row,i)=>{
+          if(!fold(row.join(' ')).includes(q)) return;
+          const entry=document.createElement('details');
+          entry.innerHTML='<summary>'+row[0]+'</summary>';
+          entry.append(prayer(i)); list.append(entry);
+        });
+        count.textContent=list.childElementCount+' dua · Türkçe okunuşlar yaklaşık verilmiştir.';
+      };
+      input.oninput();
+    }
+    if(n===2){
+      body.innerHTML='<p>Arapça asıllar · 1.600’ü aşkın sayfa</p><p>İlk açılışta internet gerekir. Metinler harekesizdir. Türkçe açıklamalar Seçkiler bölümündedir. Her rivayetin sıhhati aynı değildir.</p>';
+      books.forEach(([title,,id,ar,note],i)=>{
+        const card=document.createElement('article');
+        card.innerHTML=`<h3>${title}</h3><p class="dk-ar" lang="ar">${ar}</p><p>${note}</p>`;
+        button(card,'Baştan oku',()=>read(i,1));
+        let p;
+        try{p=Number(localStorage.getItem(id))}catch{}
+        if(p>1) button(card,'Devam et · s. '+p,()=>read(i,p));
+        body.append(card);
+      });
+      body.insertAdjacentHTML('beforeend','<small>OpenITI · JK metinleri · '+link('CC BY-NC-SA 4.0','https://creativecommons.org/licenses/by-nc-sa/4.0/')+' · Sayfa ve biçim işaretleri okuma için düzenlendi.</small>');
+    }
+    if(n===3){
+      body.innerHTML='<p>Arapça yazmalar kütüphane sitesinde açılır. Tarihî metinlerdeki özel sayılar ve etkiler geleneksel kabullerdir. Bunlara kesin sonuç veya dinî fazilet atfedilemez.</p>'+link('TDV · Havâs ilmi','https://islamansiklopedisi.org.tr/havas-ilmi');
+      manuscripts.forEach(([title,ar,note,lib,url])=>body.insertAdjacentHTML('beforeend',`<article><h3>${title}</h3><div class="dk-ar" lang="ar">${ar}</div><p>${note}</p>${link(lib+' · Yazmayı incele',url)}</article>`));
+      body.insertAdjacentHTML('beforeend','<h3>Esmâ ile dua</h3><p>Bu yedi kısa dua uygulama için hazırlanmıştır. Yazmalardan alıntı veya hadis değildir. Açıklamalar isimlerin anlamı üzerine düşünmek içindir.</p>');
+      const examples=[
+        ['يَا فَتَّاحُ افْتَحْ لَنَا أَبْوَابَ الْخَيْرِ','Yâ Fettâh, iftah lenâ ebvâbel-hayr.','Ey kapıları açan, bize hayır kapılarını aç.'],
+        ['يَا رَزَّاقُ ارْزُقْنَا رِزْقًا حَلَالًا طَيِّبًا','Yâ Rezzâk, ürzuknâ rızkan halâlen tayyibâ.','Ey rızık veren, bize helâl ve temiz rızık ver.'],
+        ['يَا وَدُودُ أَلِّفْ بَيْنَ قُلُوبِنَا','Yâ Vedûd, ellif beyne kulûbinâ.','Ey seven, kalplerimizi kaynaştır.'],
+        ['يَا حَفِيظُ احْفَظْنَا مِنْ كُلِّ سُوءٍ','Yâ Hafîz, ihfaznâ min külli sû’.','Ey koruyan, bizi her kötülükten koru.'],
+        ['يَا لَطِيفُ الْطُفْ بِنَا','Yâ Latîf, ültuf binâ.','Ey lütuf sahibi, bize lütfunla davran.'],
+        ['يَا سَلَامُ ارْزُقْنَا السَّلَامَةَ','Yâ Selâm, ürzuknes-selâme.','Ey esenlik kaynağı, bize esenlik ver.'],
+        ['يَا مُجِيبُ تَقَبَّلْ دُعَاءَنَا','Yâ Mucîb, tekabbel duâenâ.','Ey dualara karşılık veren, duamızı kabul et.']
+      ];
+      examples.forEach(([ar,reading,meaning],i)=>{
+        const [name,intent]=HV[i], index=ES.findIndex(([n])=>n===name);
+        const entry=document.createElement('details');
+        entry.innerHTML=`<summary>${name} · ${intent}</summary><p class="dk-ar" lang="ar">${ar}</p><p class="tl">${reading}</p><p>${meaning}</p><p>${IC.ESMA_T[index]}</p>`;
+        body.append(entry);
+      });
+    }
+  }
+  async function loadBook(id,url){
+    if(memory.has(id)) return memory.get(id);
+    let cache, res;
+    try{
+      cache=await caches.open('dua-books-v1');
+      res=await cache.match(url);
+    }catch{}
+    const fresh=!res;
+    if(fresh) res=await fetch(url,{credentials:'omit'});
+    if(!res.ok) throw Error();
+    const raw=await res.text();
+    const text=raw.split('#META#Header#End#')[1];
+    if(!text) throw Error();
+    const pages=new Map();
+    for(const [,chunk,num] of text.matchAll(/([\s\S]*?)PageV01P(\d+)/g)){
+      const clean=chunk.replace(/\bms\d+\b/g,'').replace(/\r?\n~~/g,' ')
+        .replace(/^[# |+*$]+/gm,'').replace(/\n{3,}/g,'\n\n').trim();
+      if(clean) pages.set(+num,((pages.get(+num)||'')+'\n'+clean).trim());
+    }
+    if(pages.size<300) throw Error();
+    if(fresh && cache) cache.put(url,new Response(raw)).catch(()=>{});
+    const data=[...pages].sort((a,b)=>a[0]-b[0]);
+    memory.set(id,data);
+    return data;
+  }
+  async function read(k,page){
+    const token=++request;
+    mode=4;
+    const [title,year,id]=books[k], [author,work]=id.split('.');
+    const url='https://raw.githubusercontent.com/OpenITI/'+year+'AH/master/data/'+author+'/'+author+'.'+work+'/'+id;
+    body.innerHTML='<h3>'+title+'</h3><p role="status">Kitap açılıyor…</p>';
+    nav.scrollIntoView({block:'center'});
+    let data;
+    try{data=await loadBook(id,url)}catch{
+      if(request!==token)return;
+      body.querySelector('p').textContent='Kitap açılamadı. İnternet bağlantısını kontrol edin.';
+      button(body,'Tekrar dene',()=>read(k,page));
+      return;
+    }
+    if(request!==token)return;
+    body.innerHTML='<h3>'+title+'</h3><input type="search" dir="auto" placeholder="Arapça metinde ara" aria-label="Kitapta ara"><div></div><nav aria-label="Sayfa"></nav><div class="dk-ar" lang="ar"></div><nav aria-label="Okumaya devam"></nav><small></small>';
+    const [,search,hits,top,content,bottom,credit]=body.children;
+    const pick=document.createElement('select');
+    pick.setAttribute('aria-label','Sayfaya git');
+    data.forEach(([p],i)=>pick.add(new Option('s. '+p,i)));
+    const previous=button(top,'‹ Önceki',()=>show(index-1));
+    top.append(pick);
+    const next=button(top,'Sonraki ›',()=>show(index+1));
+    const forward=button(bottom,'Sonraki sayfa ›',()=>show(index+1));
+    button(bottom,'Kitaplara dön',()=>{menu(2);nav.scrollIntoView({block:'center'})});
+    credit.innerHTML=link('OpenITI · '+id,url);
+    let index;
+    function show(i){
+      index=i; pick.value=i;
+      previous.disabled=!i;
+      next.disabled=forward.disabled=i===data.length-1;
+      const [p,text]=data[i];
+      content.textContent=text;
+      try{localStorage.setItem(id,p)}catch{}
+      hits.replaceChildren();
+      if(top.getBoundingClientRect().top<100)nav.scrollIntoView({block:'center'});
+    }
+    pick.onchange=()=>show(+pick.value);
+    let corpus;
+    search.oninput=()=>{
+      hits.replaceChildren();
+      const q=fold(search.value.trim());
+      if(!q)return;
+      corpus??=data.map(([,t])=>fold(t));
+      const matches=[];
+      corpus.forEach((t,i)=>{if(t.includes(q))matches.push(i)});
+      hits.textContent=matches.length+' sayfa bulundu';
+      matches.slice(0,12).forEach(i=>{
+        const pos=corpus[i].indexOf(q);
+        button(hits,'s. '+data[i][0]+' · '+corpus[i].slice(Math.max(0,pos-18),pos+55),()=>{
+          search.value='';show(i);
+        }).className='dk-hit';
+      });
+      if(matches.length>12)hits.append('İlk 12 sonuç gösteriliyor. Aramayı daraltabilirsiniz.');
+    };
+    show(Math.max(0,data.findIndex(([p])=>p===page)));
+  }
+  ['Bugün','Seçkiler','Kitaplar','Havâs'].forEach((name,i)=>button(nav,name,()=>menu(i)));
+  menu(0);
+  function refresh(){
+    if(mode===0 && today()!==day)menu(0);
+  }
+  root.addEventListener('toggle',refresh);
+  document.addEventListener('visibilitychange',refresh);
+  setInterval(refresh,30000);
+})();
+</script>
 </body>
 </html>
