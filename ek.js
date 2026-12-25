@@ -134,7 +134,7 @@ mod('ara',()=>{
     try{
       const r=await fetch(`https://api.alquran.cloud/v1/search/${encodeURIComponent(t)}/all/${S.meal}`);
       const d=await r.json();const m=(d.data&&d.data.matches)||[];
-      h+=m.length?`<h3 style="color:var(--gold)">Kur’an’da (${d.data.count})</h3>`+m.slice(0,30).map(x=>`<article class="card">${chip('ayet')}<span class="tag">${E(x.surah.englishName)} · ${x.numberInSurah}. Ayet</span><p class="ml">${E(x.text)}</p></article>`).join(''):'<p class="c">Kur’an mealinde sonuç bulunamadı.</p>';
+      h+=m.length?`<h3 style="color:var(--gold)">Kur’an’da (${d.data.count})</h3>`+m.slice(0,30).map(x=>`<article class="card">${chip('ayet')}<span class="tag">${E(nm(x.surah.number))} · ${x.numberInSurah}. Ayet</span><p class="ml">${E(x.text)}</p></article>`).join(''):'<p class="c">Kur’an mealinde sonuç bulunamadı.</p>';
     }catch(e){h+='<p class="c">Kur’an araması yapılamadı. İnternet bağlantınızı kontrol edin.</p>'}
     q('#ar1').innerHTML=h||'<p class="c">Sonuç bulunamadı.</p>';
   }
@@ -236,7 +236,7 @@ mod('sw',()=>{if('serviceWorker' in navigator&&/^https?:$/.test(location.protoco
 
 /* ---------- Bildirimler ---------- */
 async function toNotif(it){
-  if(it.tip=='ayet'){try{const d=(await(await fetch(`https://api.alquran.cloud/v1/ayah/${it.ref}/${S.meal}`)).json()).data;return {title:`${d.surah.englishName} ${d.numberInSurah}. Ayet`,body:d.text}}catch(e){delete S.seen[it.id];return null}}
+  if(it.tip=='ayet'){try{const d=(await(await fetch(`https://api.alquran.cloud/v1/ayah/${it.ref}/${S.meal}`)).json()).data;return {title:`${nm(d.surah.number)} ${d.numberInSurah}. Ayet`,body:d.text}}catch(e){delete S.seen[it.id];return null}}
   if(it.tip=='hadis')return {title:'Hadis-i Şerif · '+(it.d||'Sahih'),body:`${it.t} (${it.s})`};
   if(it.tip=='nasihat')return {title:'Gönül sözü',body:it.t};
   if(it.tip=='esma')return {title:'Günün esması',body:it.t};

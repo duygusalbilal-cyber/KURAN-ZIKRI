@@ -118,7 +118,11 @@ $('#tabs').onclick=e=>{if(e.target.dataset.t)tab(e.target.dataset.t)};
 const norm=t=>t.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/ٱ/g,'ا');
 const strip=t=>{const w=t.split(' ');return norm(w.slice(0,4).join(' '))=='بسم الله الرحمن الرحيم'?w.slice(4).join(' '):t};
 const isB=(n,a)=>S.bm.some(x=>x[0]==n&&x[1]==a);
-const nm=n=>SL[n-1]?SL[n-1].englishName:'Sure '+n;
+/* Sure adları API'den İngilizce gelir; Türkçe adlar burada */
+const SAD="Fâtiha,Bakara,Âl-i İmrân,Nisâ,Mâide,En'âm,A'râf,Enfâl,Tevbe,Yûnus,Hûd,Yûsuf,Ra'd,İbrâhîm,Hicr,Nahl,İsrâ,Kehf,Meryem,Tâhâ,Enbiyâ,Hac,Mü'minûn,Nûr,Furkân,Şuarâ,Neml,Kasas,Ankebût,Rûm,Lokmân,Secde,Ahzâb,Sebe',Fâtır,Yâsîn,Sâffât,Sâd,Zümer,Mü'min,Fussilet,Şûrâ,Zuhruf,Duhân,Câsiye,Ahkâf,Muhammed,Fetih,Hucurât,Kâf,Zâriyât,Tûr,Necm,Kamer,Rahmân,Vâkıa,Hadîd,Mücâdele,Haşr,Mümtehine,Saf,Cum'a,Münâfikûn,Tegâbün,Talâk,Tahrîm,Mülk,Kalem,Hâkka,Meâric,Nûh,Cin,Müzzemmil,Müddessir,Kıyâme,İnsân,Mürselât,Nebe',Nâziât,Abese,Tekvîr,İnfitâr,Mutaffifîn,İnşikâk,Bürûc,Târık,A'lâ,Gâşiye,Fecr,Beled,Şems,Leyl,Duhâ,İnşirâh,Tîn,Alak,Kadir,Beyyine,Zilzâl,Âdiyât,Kâria,Tekâsür,Asr,Hümeze,Fîl,Kureyş,Mâûn,Kevser,Kâfirûn,Nasr,Tebbet,İhlâs,Felak,Nâs".split(',');
+const nm=n=>SAD[n-1]||'Sure '+n;
+/* Aramada şapka, kesme, tire ve büyük/küçük harf farkı önemsenmez: "yasin" = "Yâsîn" */
+const sade=x=>String(x).toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/['’\s-]/g,'');
 async function load(n){
   S.sure=n;save();stop();$('#sure').value=n;
   $('#ayahs').innerHTML='<p class="c">Yükleniyor…</p>';
@@ -140,7 +144,7 @@ $('#ayahs').onclick=e=>{
 };
 function fillSures(f=''){
   const q=f.trim().toLowerCase();
-  $('#sure').innerHTML=SL.filter(s=>!q||(s.number+' '+s.englishName+' '+s.englishNameTranslation).toLowerCase().includes(q)||String(s.number)==q).map(s=>`<option value="${s.number}">${s.number}. ${s.englishName} (${s.numberOfAyahs} Ayet)</option>`).join('');
+  $('#sure').innerHTML=SL.filter(s=>!q||sade(nm(s.number)+'|'+s.englishName+'|'+s.englishNameTranslation).includes(sade(q))||String(s.number)==q).map(s=>`<option value="${s.number}">${s.number}. ${nm(s.number)} (${s.numberOfAyahs} Ayet)</option>`).join('');
   if($('#sure').options.length)$('#sure').value=SL.some(s=>s.number==S.sure&&$('#sure').querySelector(`[value="${S.sure}"]`))?S.sure:$('#sure').options[0].value;
 }
 function labels(){$('#tg-t').textContent='Okunuş: '+(S.t?'Açık':'Kapalı');$('#tg-m').textContent='Meal: '+(S.m?'Açık':'Kapalı')}
@@ -243,7 +247,7 @@ async function ay(ref,note,x){
   try{
     const d=(await(await fetch(`https://api.alquran.cloud/v1/ayah/${ref}/editions/quran-uthmani,${S.meal}`)).json()).data,a=d[0],s=a.surah.number;
     const ar=a.numberInSurah==1&&s>1?strip(a.text):a.text;
-    return `<article class="card gold">${note?`<p><b>${note}</b></p>`:''}<span class="kt k-ayet">Ayet</span><span class="tag">${a.surah.englishName} · ${a.numberInSurah}. Ayet</span><p class="ar" style="font-size:${S.fs}px">${ar}</p><p class="tl">${okunus(ar)}</p><p class="ml">${d[1].text}</p>${x?`<p class="ex"><b>Bilimsel bakış:</b> ${x}</p>`:''}<button class="lis" data-r="${s}:${a.numberInSurah}">▶ Dinle</button></article>`;
+    return `<article class="card gold">${note?`<p><b>${note}</b></p>`:''}<span class="kt k-ayet">Ayet</span><span class="tag">${nm(a.surah.number)} · ${a.numberInSurah}. Ayet</span><p class="ar" style="font-size:${S.fs}px">${ar}</p><p class="tl">${okunus(ar)}</p><p class="ml">${d[1].text}</p>${x?`<p class="ex"><b>Bilimsel bakış:</b> ${x}</p>`:''}<button class="lis" data-r="${s}:${a.numberInSurah}">▶ Dinle</button></article>`;
   }catch(e){return '<p class="c">İçerik yüklenemedi. İnternet bağlantınızı kontrol edin.</p>'}
 }
 function day(id,arr,fn,title){
